@@ -1,4 +1,4 @@
-// Generated from prisma/sql/001_rules.sql (SIGNAL codes) + API-level codes from Arch §4. Keep in sync.
+// Generated from prisma/sql/001_rules.sql (SIGNAL codes) + API-level codes registered in Arch §4 Errors. Keep in sync.
 export const DB_ERROR_CODES = [
   'ALREADY_ENROLLED',
   'ATTEMPT_DELETE_FORBIDDEN',

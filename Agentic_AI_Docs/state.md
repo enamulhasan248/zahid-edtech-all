@@ -5,7 +5,7 @@ Last updated: 2026-12-01
 Phase 2 — building. Backlog section 0 (Foundation) DONE. Next: section 1 (Kit + shells).
 
 ## Done
-- Phase 0/1 docs; decisions D-001…D-031.
+- Phase 0/1 docs; decisions D-001…D-031 (all approved).
 - FE-001…FE-010 (commits on `main`): workspace (`apps/*`), Next 16.4.6 app `apps/web` (`@shikhi/web`), theme tokens (prototype palette, radius 0, Archivo + Noto Sans Bengali), next-intl en/bn with `proxy.ts` + `next/root-params`, formatters, typed API client (refresh single-flight, idempotency, request id), mock transport + catalog/auth mocks, error-code → en/bn messages, Query provider + sonner toasts, session context, permissions + `RequireArea` guard.
 - Checks: `pnpm --filter @shikhi/web check` = lint + typecheck + 29 Jest tests + build, all green.
 
@@ -23,9 +23,9 @@ Phase 2 — building. Backlog section 0 (Foundation) DONE. Next: section 1 (Kit 
 FE-011: restyle shadcn/Radix primitives to tokens (Button, Input, Select, Checkbox, Radio, Switch, Tabs, Dialog, Dropdown, Accordion). Take exact styles from prototype `edu-kit.js` (`btn`, `inp`, `field`, `chk`, `SwC`, `SegC`, `TabsC`, `AccC`, `modal`) — see prototype-map.md.
 
 ## Open questions / blockers
-- Confirm Bangla brand "শিখি" (D-019) and proposed D-027…D-030.
+- Bangla brand name: "Shikhi" for now (D-019); revisit later.
 - Bangla error copy in `messages/bn.json` is a draft (Brief Q10: client reviews).
-- Needs BE later: teacher headline, reviews, restore requests, certificates, contact messages; API-level error codes (D-030).
+- Needs BE later: teacher headline, reviews, restore requests, certificates, contact messages.
 - Mock limits (`lib/api/mock/transport.ts` shortcut): data in memory, server and browser copies separate, reset on reload.
 - `app/[locale]/not-found.tsx` not built yet (FE-015); guards currently show Next's default 404.
 

@@ -124,6 +124,24 @@ Every request passes the same chain, in this order:
 
 Database rules raise `SQLSTATE 45000` with messages like `COUPON_EXHAUSTED: …`. The global filter (`mapDbError()` from the database design) turns the code into an HTTP status (409, 422, 403 …) and keeps the code, which the web app translates through `packages/shared`. Duplicate-key errors become 409, CHECK violations 422, anything unknown 500 and goes to Sentry.
 
+**API-level error codes.** Besides the database codes, the API raises these codes itself. The web app already translates them (`apps/web/lib/api/error-codes.ts`, to move to `packages/shared`), so the API must use exactly these names and statuses.
+
+| Code | HTTP | When | `details` |
+|---|---|---|---|
+| `VALIDATION_FAILED` | 422 | ValidationPipe rejects the body or query | `{ fields: { <field>: <code> } }` |
+| `UNAUTHORIZED` | 401 | No or invalid access token (web app then refreshes once) | — |
+| `NOT_FOUND` | 404 | Missing resource, or one the caller may not see (hidden areas never answer 403) | — |
+| `STALE_WRITE` | 409 | Optimistic lock failed (see Concurrency) | — |
+| `RATE_LIMITED` | 429 | Throttler limit hit | — |
+| `INVALID_CREDENTIALS` | 401 | Wrong email or password at login; never says which | — |
+| `ACCOUNT_LOCKED` | 423 | Too many failed logins (5 tries → 15 min) | `{ lockedUntil }` (ISO date) |
+| `ACCOUNT_SUSPENDED` | 403 | Login by a suspended user | — |
+| `EMAIL_TAKEN` | 409 | Sign-up or email change to an email already in use | — |
+| `TEMP_PASSWORD_EXPIRED` | 403 | Teacher logs in with an expired temporary password | — |
+| `INTERNAL_ERROR` | 500 | Anything unexpected; also sent to Sentry | — |
+
+`NETWORK_ERROR` is web-only (no response reached the browser); the API never sends it. Auth routes also reuse the database codes `USER_NOT_ACTIVE` (403), `SESSION_EXPIRED` and `SESSION_REVOKED` (401).
+
 ### Concurrency
 
 - **Optimistic locking** on courses, nodes and drafts: `UPDATE … WHERE lock_version = n`; zero rows updated → 409 `STALE_WRITE`, and the builder asks the teacher to reload.
