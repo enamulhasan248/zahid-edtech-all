@@ -3,17 +3,17 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 
 | ID | Status | Module | Endpoint(s) / job | Test | Slice |
 |---|---|---|---|---|---|
-| V-01 | todo | courses | `GET /courses`, `GET /search` | | 3 |
-| V-02 | todo | courses | `GET /courses/:slug` | | 3 |
-| V-03 | todo | content | `GET /courses/:slug/outline` | | 3 |
-| V-04 ✂6 | todo | content, media | `GET /nodes/:id`, `GET /media/:id/url` (free preview) | | 3 |
+| V-01 | done | courses | `GET /courses`, `GET /search` | `test/learning.api.ts` | 3 |
+| V-02 | done | courses | `GET /courses/:slug` | `test/learning.api.ts` | 3 |
+| V-03 | done | content | `GET /courses/:slug/outline` | `test/learning.api.ts` | 3 |
+| V-04 ✂6 | done | content, media | `GET /nodes/:id`, `GET /media/:id/url` (free preview) | `test/learning.api.ts` | 3 |
 | V-05 | done | auth | `POST /auth/register`, `/verify-email`, `/resend-verification`, `/login` | `test/auth.api.ts`, `test/emails.api.ts` | 1 |
 | S-01 | done | auth, users | `/auth/login`, `/forgot`, `/reset`, `/change-password`, `GET/PATCH /me` | `test/auth.api.ts`, `test/users.api.ts` | 1 |
 | S-02 | todo | commerce, payments | `POST /coupons/check`, `POST /orders`, `/orders/:id/pay`, SSLCommerz handlers | | 4 |
-| S-03 | todo | learning, content | `GET /me/courses`, `GET /nodes/:id` | | 3 |
-| S-04 | todo | media | `GET /media/:id/url` (text, PDF, video, image) | | 3 |
-| S-05 | todo | quizzes | `/quizzes/:id[/attempts]`, `/attempts/:id[/answers,/submit]`, `GET /me/attempts` | | 3 |
-| S-06 | todo | learning | `PUT /me/progress/:nodeId`, `GET /me/courses/:id/progress` | | 3 |
+| S-03 | done | learning, content | `GET /me/courses`, `GET /nodes/:id` | `test/learning.api.ts` | 3 |
+| S-04 | done | media | `GET /media/:id/url` (text, PDF, video, image) | `test/learning.api.ts` | 3 |
+| S-05 | done | quizzes | `/quizzes/:id[/attempts]`, `/attempts/:id[/answers,/submit]`, `GET /me/attempts` | `test/learning.api.ts`, `attempts.spec.ts` | 3 |
+| S-06 | done | learning | `PUT /me/progress/:nodeId`, `GET /me/courses/:id/progress` | `test/learning.api.ts` | 3 |
 | S-07 | todo | commerce | `GET /me/orders`, `GET /orders/:id` | | 4 |
 | T-01 | done | auth, users | `POST /admin/teachers`, `/auth/login` (`TEMP_PASSWORD_EXPIRED`), `/auth/change-password` | `test/auth.api.ts`, `test/users.api.ts` | 1 |
 | T-02 | done | courses | `POST /courses`, `PATCH /courses/:id`, `GET /studio/courses[/:id]` | `test/courses.api.ts` | 2 |
@@ -38,7 +38,7 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | A-08 ✂4 | todo | payouts | `/admin/revenue-shares`, `/admin/payouts`, adjustments, `/admin/ledger`, `/studio/earnings` | | 5 |
 | X-01 | todo | payments | `/orders/:id/pay`, `/payments/sslcommerz/*`, `payments.reconcile` | | 4 |
 | X-02 | todo | payments (DB) | IPN / success handler → DB `VALIDATED` → enrollment; `PURCHASE_NOT_PAID` | | 4 |
-| X-03 | doing | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | `test/media.api.ts` (signed reads: slice 3) | 2, 3 |
+| X-03 | done | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | `test/media.api.ts`, `test/learning.api.ts` | 2, 3 |
 | X-04 | doing | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/pipeline.api.ts`, `src/common/guards.spec.ts` | 0–6 |
 | X-05 | n/a BE | — | web only | — | — |
 | X-06 | doing | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | `test/auth.api.ts` (order touch: slice 4) | 1, 4 |
@@ -62,4 +62,4 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | 9 ✂1 | todo | engagement | distinct `lesson_progress.last_viewed_at` per week | | 5 |
 | 10 ✂1 | todo | sales | students with 2+ PAID orders | | 5 |
 | 11 ✂1 | todo | engagement | `audit_logs` (publishes, nodes created) | | 5 |
-| 12 ✂1 | todo | engagement | `search_logs`, zero-result first | | 3, 5 |
+| 12 ✂1 | doing | engagement | `search_logs`, zero-result first | `test/learning.api.ts` (logging; dashboard slice 5) | 3, 5 |

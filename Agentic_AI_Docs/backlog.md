@@ -118,10 +118,10 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 | BE-2.4 | Media: presigned POST / provider URL, complete, webhook, course media list / delete, `media.cleanup` hourly | done |
 | BE-2.5 | Quiz builder: settings, questions, options; validation at publish | done |
 | BE-2.6 | Course coupons (CA): list / create / edit | done |
-| BE-3.1 | Catalog, course page, outline (Redis 10 min + bust), search + `search_logs`, teachers directory | todo |
-| BE-3.2 | `GET /nodes/:id`, `GET /media/:id/url` (fn_can_access_node, access log, signed URL/token) | todo |
-| BE-3.3 | Progress PUT (highest wins), `/me/courses`, `/me/courses/:id/progress` | todo |
-| BE-3.4 | Quiz taking: start / resume, save answers, submit + grade, attempts | todo |
+| BE-3.1 | Catalog, course page, outline (Redis 10 min + bust), search + `search_logs`, teachers directory | done |
+| BE-3.2 | `GET /nodes/:id`, `GET /media/:id/url` (fn_can_access_node, access log, signed URL/token) | done |
+| BE-3.3 | Progress PUT (highest wins), `/me/courses`, `/me/courses/:id/progress` | done |
+| BE-3.4 | Quiz taking: start / resume, save answers, submit + grade, attempts | done |
 | BE-4.1 | Idempotency interceptor (Redis 24 h); `POST /coupons/check`, `POST /orders` (0 BDT), `GET /me/orders`, `GET /orders/:id` | todo |
 | BE-4.2 | SSLCommerz adapter (sandbox + fixtures), `/orders/:id/pay`, IPN + success/fail/cancel shared handler | todo |
 | BE-4.3 | Jobs: `orders.expire`, `payments.reconcile`; receipt email (dedupe) | todo |
