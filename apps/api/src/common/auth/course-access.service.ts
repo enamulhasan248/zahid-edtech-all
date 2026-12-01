@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../infra/prisma.service';
+import { AppError } from '../errors';
 import { RedisService } from '../../infra/redis';
 import type { CourseResource, CourseRoleName } from './decorators';
 
@@ -53,6 +54,22 @@ export class CourseAccessService {
           : null;
     await this.redis.client.set(key(courseId, userId), role ?? 'NONE', 'EX', TTL_SECONDS).catch((e) => this.log.warn(`role cache: ${e}`));
     return role;
+  }
+
+  /**
+   * X-03 / X-04: the DB decides (fn_can_access_node). Returns 'OK' or a deny reason:
+   * NODE_NOT_FOUND, NODE_NOT_VISIBLE, LOGIN_REQUIRED, NOT_ENROLLED, USER_NOT_ACTIVE.
+   */
+  async canAccessNode(userId: string | null, nodeId: string): Promise<string> {
+    const [row] = await this.prisma.db.$queryRaw<{ r: string | null }[]>`SELECT fn_can_access_node(${userId}, ${nodeId}) AS r`;
+    return row?.r ?? 'NODE_NOT_FOUND';
+  }
+
+  /** Deny reason → API error (error-codes.md: hidden = 404, paywall = 403 NOT_ENROLLED). */
+  static denyError(reason: string): AppError {
+    if (reason === 'USER_NOT_ACTIVE') return new AppError('USER_NOT_ACTIVE');
+    if (reason === 'LOGIN_REQUIRED' || reason === 'NOT_ENROLLED') return new AppError('NOT_ENROLLED');
+    return new AppError('NOT_FOUND');
   }
 
   /** Call after any course_teachers / course admin change. */

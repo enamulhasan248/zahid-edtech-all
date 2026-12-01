@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { withAudit, withSystem } from '@shikhi/db';
 import type { Job } from 'bullmq';
+import { CourseAccessService } from '../../common/auth/course-access.service';
 import { AppError } from '../../common/errors';
 import { uuidv7 } from '../../common/ids';
 import type { RequestCtx } from '../../common/request-context';
@@ -39,6 +40,7 @@ export class MediaService implements OnModuleInit {
   constructor(
     private readonly prisma: PrismaService,
     private readonly registry: JobRegistry,
+    private readonly access: CourseAccessService,
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStorage,
     @Inject(VIDEO_PROVIDER) private readonly video: VideoProvider,
   ) {}
@@ -147,6 +149,46 @@ export class MediaService implements OnModuleInit {
       }
     }
     return { removed };
+  }
+
+  // ---- reads (X-03) ----
+  /**
+   * Signed, short-lived URL for one file of one lesson: the file must belong to that lesson's live revision (or its
+   * draft, for the course's teachers), and fn_can_access_node must say OK. Every request is logged; nothing is cached.
+   */
+  async signedUrl(ctx: RequestCtx, mediaId: string, nodeId: string) {
+    const a = await this.prisma.db.mediaAsset.findUnique({ where: { id: mediaId } });
+    const log = (granted: boolean, denyReason: string | null, urlExpiresAt: Date | null) =>
+      withAudit(this.prisma.db, ctx, (tx) =>
+        tx.mediaAccessLog.create({ data: { userId: ctx.userId, mediaAssetId: mediaId, nodeId, courseId: a?.courseId ?? null, granted, denyReason, ip: ctx.ip, userAgent: ctx.userAgent?.slice(0, 500), urlExpiresAt } }),
+      );
+    const deny = async (reason: string, err: AppError) => {
+      if (a) await log(false, reason, null);
+      throw err;
+    };
+    if (!a || a.status === 'DELETED') throw new AppError('NOT_FOUND');
+    const reason = await this.access.canAccessNode(ctx.userId, nodeId);
+    if (reason !== 'OK') return deny(reason, CourseAccessService.denyError(reason));
+    const isTeacher = ctx.userId ? !!(await this.access.roleOf(ctx.userId, a.courseId ?? '')) || ctx.role === 'PLATFORM_ADMIN' : false;
+    const statuses: ('PUBLISHED' | 'DRAFT')[] = isTeacher ? ['PUBLISHED', 'DRAFT'] : ['PUBLISHED'];
+    const used = await this.prisma.db.contentRevision.count({
+      where: { nodeId, status: { in: statuses }, OR: [{ mediaAssetId: mediaId }, { attachments: { some: { mediaAssetId: mediaId } } }] },
+    });
+    if (!used) return deny('NOT_IN_LESSON', new AppError('NOT_FOUND'));
+    if (a.status !== 'READY') return deny('MEDIA_NOT_READY', new AppError('MEDIA_NOT_READY'));
+    const signed =
+      a.kind === 'VIDEO'
+        ? await this.video.playback(a.storageKey, { ip: ctx.ip }) // 2 h, bound to the video
+        : await this.storage.presignGet(a.storageKey, { downloadName: a.kind === 'FILE' ? a.originalFilename : undefined }); // 5 min
+    await log(true, null, signed.expiresAt);
+    return { kind: a.kind, mimeType: a.mimeType, url: signed.url, expiresAt: signed.expiresAt };
+  }
+
+  /** Thumbnails / avatars only (visibility PUBLIC, images: DB CHECK). Stable link → fresh 5-minute URL. */
+  async publicImage(mediaId: string) {
+    const a = await this.prisma.db.mediaAsset.findUnique({ where: { id: mediaId } });
+    if (!a || a.visibility !== 'PUBLIC' || a.status !== 'READY') throw new AppError('NOT_FOUND');
+    return (await this.storage.presignGet(a.storageKey)).url;
   }
 
   view(a: { id: string; courseId: string | null; kind: string; provider: string; originalFilename: string; mimeType: string; sizeBytes: bigint | null; status: string; durationSeconds: number | null; pageCount: number | null; errorMessage: string | null; createdAt: Date }) {

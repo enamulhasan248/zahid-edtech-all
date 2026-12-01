@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { withAudit, type Prisma } from '@shikhi/db';
+import { CourseAccessService } from '../../common/auth/course-access.service';
 import { AppError } from '../../common/errors';
 import type { RequestCtx } from '../../common/request-context';
 import { PrismaService } from '../../infra/prisma.service';
@@ -42,6 +43,7 @@ export class ContentService {
     private readonly prisma: PrismaService,
     private readonly courses: CoursesService,
     private readonly quizzes: QuizzesService,
+    private readonly access: CourseAccessService,
   ) {}
 
   async tree(courseId: string): Promise<StudioNode[]> {
@@ -221,6 +223,43 @@ export class ContentService {
     );
     await this.courses.dropOutline(n.courseId);
     return this.node(id);
+  }
+
+  // ---- learner side (S-03, S-04, V-04) ----
+  /** One lesson or quiz as a student sees it: live revision only, access decided by fn_can_access_node. */
+  async learnerView(ctx: RequestCtx, id: string, outlineOf: (courseId: string) => Promise<{ id: string; nodeType: string; children: unknown[] }[]>) {
+    const reason = await this.access.canAccessNode(ctx.userId, id);
+    if (reason !== 'OK') throw CourseAccessService.denyError(reason);
+    const n = await this.prisma.db.contentNode.findUniqueOrThrow({
+      where: { id },
+      include: {
+        revisions: { where: { status: 'PUBLISHED' }, include: { attachments: { orderBy: { sortOrder: 'asc' }, include: { mediaAsset: { select: { kind: true, originalFilename: true, mimeType: true, sizeBytes: true } } } } } },
+        quiz: { select: { id: true } },
+      },
+    });
+    if (n.nodeType !== 'LESSON' && n.nodeType !== 'QUIZ') throw new AppError('NOT_FOUND');
+    const r = n.revisions[0];
+    // prev / next in reading order over the visible outline (lessons and quizzes only).
+    const flat: string[] = [];
+    const walk = (nodes: { id: string; nodeType: string; children: unknown[] }[]) => {
+      for (const x of nodes) {
+        if (x.nodeType === 'LESSON' || x.nodeType === 'QUIZ') flat.push(x.id);
+        walk(x.children as typeof nodes);
+      }
+    };
+    walk(await outlineOf(n.courseId));
+    const i = flat.indexOf(id);
+    return {
+      node: { id: n.id, courseId: n.courseId, parentId: n.parentId, nodeType: n.nodeType, title: n.title, isFreePreview: n.isFreePreview, quizId: n.quiz?.id ?? null },
+      revision: r
+        ? {
+            contentKind: r.contentKind, title: r.title, body: r.body, mediaAssetId: r.mediaAssetId, estimatedMinutes: r.estimatedMinutes, publishedAt: r.publishedAt,
+            attachments: r.attachments.map((a) => ({ mediaAssetId: a.mediaAssetId, label: a.label, kind: a.mediaAsset.kind, filename: a.mediaAsset.originalFilename, mimeType: a.mediaAsset.mimeType, sizeBytes: a.mediaAsset.sizeBytes == null ? null : Number(a.mediaAsset.sizeBytes) })),
+          }
+        : null,
+      prevId: i > 0 ? flat[i - 1] : null,
+      nextId: i >= 0 && i < flat.length - 1 ? flat[i + 1] : null,
+    };
   }
 
   // ---- helpers ----

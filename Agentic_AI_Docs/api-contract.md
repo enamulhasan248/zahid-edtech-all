@@ -33,8 +33,9 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /me/courses` | Any | → `MyEnrollment[]` + course summary | `fn_course_progress` | S-03, S-06 · A
 - `GET /me/courses/:courseId/progress` | Own enrollment | → `{percent,lastNodeId,tree:[OutlineNode+{status,completedAt}]}` (works for unpublished course) | `NOT_ENROLLED` | S-06 · A
 - `PUT /me/progress/:nodeId` | Enr | `{positionSeconds?,positionPage?,timeSpentSeconds?,completed?}` → progress | keeps highest; `NOT_ENROLLED`, `PROGRESS_NODE_NOT_LESSON`; updates resume pointer | S-06 · A
-- `GET /nodes/:id` | Enr (or free preview) | → `{node, revision{contentKind,body,mediaAssetId,attachments[]}, prev,next}` | `fn_can_access_node`: 404 / `NOT_ENROLLED` | S-03, S-04, V-04 · A
-- `GET /media/:id/url` | Enr | `?nodeId` → `{kind,url|playbackToken,expiresAt}` never cached | logs `media_access_logs`; `MEDIA_NOT_READY` | X-03 · A
+- `GET /nodes/:id` | Enr (or free preview) | → `{node{…,quizId}, revision{contentKind,title,body,mediaAssetId,estimatedMinutes,attachments[]}|null, prevId, nextId}` | `fn_can_access_node`: 404 / `NOT_ENROLLED` | S-03, S-04, V-04 · A
+- `GET /media/:id/url` | Enr | `?nodeId` → `{kind,mimeType,url,expiresAt}` (`Cache-Control: no-store`); file must be in that lesson's live revision | logs `media_access_logs`; `MEDIA_NOT_READY`, 404 not in lesson | X-03 · A
+- `GET /media/:id/public` | Pub | → 302 to a 5-min signed URL; only PUBLIC images (course thumbnails, avatars); `thumbnailUrl`/`avatarUrl` point here | 404 otherwise | V-01 · P (D-043)
 
 ## Quizzes — student (S-05)
 - `GET /quizzes/:id` | Enr | → settings + question count + my attempts summary | — | S-05 · P

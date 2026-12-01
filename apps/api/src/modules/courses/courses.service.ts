@@ -101,6 +101,8 @@ export class CoursesService {
           data: { ...rest, ...(overview !== undefined && { overview: overview as Prisma.InputJsonValue }), lockVersion: { increment: 1 } },
         });
         if (r.count === 0) throw new AppError('STALE_WRITE');
+        // Thumbnails are the one kind of course file served publicly (images only, DB CHECK).
+        if (d.thumbnailMediaId) await tx.mediaAsset.update({ where: { id: d.thumbnailMediaId }, data: { visibility: 'PUBLIC' } });
         if (course.status !== 'DRAFT') await this.cache.changed(tx, courseId);
       },
       { action: d.price !== undefined ? 'COURSE_PRICE_CHANGED' : 'COURSE_UPDATED' },

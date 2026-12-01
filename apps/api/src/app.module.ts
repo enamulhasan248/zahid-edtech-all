@@ -16,6 +16,7 @@ import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ContentModule } from './modules/content/content.module';
 import { CoursesModule } from './modules/courses/courses.module';
+import { LearningModule } from './modules/learning/learning.module';
 import { MediaModule } from './modules/media/media.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { QuizzesModule } from './modules/quizzes/quizzes.module';
@@ -26,7 +27,7 @@ import { PortsModule } from './ports/ports.module';
 type Imports = NonNullable<DynamicModule['imports']>;
 
 /** Domain modules shared by the API and the worker (added slice by slice). */
-export const DOMAIN_MODULES: Imports = [SettingsModule, NotificationsModule, UsersModule, AnalyticsModule, AuthModule, CoursesModule, QuizzesModule, ContentModule, MediaModule];
+export const DOMAIN_MODULES: Imports = [SettingsModule, NotificationsModule, UsersModule, AnalyticsModule, AuthModule, CoursesModule, QuizzesModule, ContentModule, MediaModule, LearningModule];
 
 /** HTTP process. Guards run in the pipeline order of Arch §4: throttle → JWT → roles → course role. */
 @Module({})

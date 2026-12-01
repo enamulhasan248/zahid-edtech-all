@@ -9,3 +9,8 @@ export class CreateUploadDto {
   @IsString() @IsNotEmpty() @MaxLength(127) mimeType: string;
   @Type(() => Number) @IsInt() @Min(1) sizeBytes: number;
 }
+
+export class MediaUrlQuery {
+  /** The lesson the file is shown in (access is decided per lesson). */
+  @IsUUID() nodeId: string;
+}

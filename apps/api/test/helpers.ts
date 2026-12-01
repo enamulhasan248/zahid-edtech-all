@@ -1,7 +1,7 @@
 import type { INestApplication, Type } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Test } from '@nestjs/testing';
-import { withSystem, type PrismaClient } from '@shikhi/db';
+import { withAudit, withSystem, type PrismaClient } from '@shikhi/db';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
@@ -118,3 +118,49 @@ export function refreshCookie(res: { headers: Record<string, unknown> }) {
 }
 
 export const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
+
+/** Manual grant (A-04 path), the simplest way to enroll a student in tests. */
+export function grantAccess(prisma: PrismaClient, adminId: string, userId: string, courseId: string) {
+  return withAudit(prisma, { userId: adminId, role: 'PLATFORM_ADMIN', requestId: `test-${randomUUID()}`, source: 'test' }, (tx) =>
+    tx.enrollment.create({ data: { userId, courseId, source: 'MANUAL_GRANT', grantedById: adminId, grantReason: 'test' } }),
+  );
+}
+
+export const doc = (text: string) => ({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
+
+/**
+ * A published, priced course built through the studio API: chapter → [text lesson (free preview), PDF lesson,
+ * video lesson, quiz (2 questions)]. Media rows are READY (object bytes are not needed to sign URLs).
+ */
+export async function publishedCourse(t: TestApp, admin: { id: string; role: AuthUser['role'] }, o: { price?: number; maxAttempts?: number } = {}) {
+  const tk = { authorization: `Bearer ${t.tokenFor(admin)}` };
+  const api = (p: string) => `/api/v1${p}`;
+  const course = (await t.http().post(api('/courses')).set(tk).send({ title: `Course ${randomUUID().slice(0, 6)}`, language: 'bn', overview: doc('overview') })).body;
+  const mk = async (body: object) => (await t.http().post(api('/nodes')).set(tk).send({ courseId: course.id, ...body })).body;
+  const media = (kind: 'PDF' | 'VIDEO' | 'IMAGE', mimeType: string) =>
+    withSystem(t.prisma, 'test', (tx) =>
+      tx.mediaAsset.create({ data: { courseId: course.id, kind, provider: 'S3', storageKey: `courses/${course.id}/${randomUUID()}/f`, originalFilename: `f.${kind.toLowerCase()}`, mimeType, status: 'READY', createdById: admin.id } }),
+    );
+  const ch = await mk({ parentId: null, nodeType: 'CHAPTER', title: 'অধ্যায় ১', sortKey: 'a0' });
+  const text = await mk({ parentId: ch.id, nodeType: 'LESSON', title: 't', sortKey: 'a0' });
+  const pdfL = await mk({ parentId: ch.id, nodeType: 'LESSON', title: 'p', sortKey: 'a1' });
+  const videoL = await mk({ parentId: ch.id, nodeType: 'LESSON', title: 'v', sortKey: 'a2' });
+  const quizN = await mk({ parentId: ch.id, nodeType: 'QUIZ', title: 'Quiz', sortKey: 'a3' });
+  const pdf = await media('PDF', 'application/pdf');
+  const video = await media('VIDEO', 'video/mp4');
+  const image = await media('IMAGE', 'image/png');
+  const draft = (id: string, body: object) => t.http().post(api(`/nodes/${id}/draft`)).set(tk).send(body).expect(200);
+  await draft(text.id, { title: 'Text lesson', contentKind: 'TEXT', body: doc('hello') });
+  await draft(pdfL.id, { title: 'PDF lesson', contentKind: 'PDF', mediaAssetId: pdf.id });
+  await draft(videoL.id, { title: 'Video lesson', contentKind: 'VIDEO', mediaAssetId: video.id });
+  await t.http().patch(api(`/nodes/${text.id}`)).set(tk).send({ lockVersion: 0, isFreePreview: true }).expect(200);
+  const q = (prompt: string, opts: [string, boolean][]) =>
+    t.http().post(api(`/quizzes/${quizN.quizId}/questions`)).set(tk).send({ questionType: 'SINGLE_CHOICE', prompt: doc(prompt), sortKey: `a${prompt.length}`, options: opts.map(([label, isCorrect], i) => ({ label, isCorrect, sortKey: `a${i}` })) }).expect(201);
+  await q('2+2', [['4', true], ['5', false]]);
+  const quiz = (await q('3+3?', [['6', true], ['7', false]])).body;
+  if (o.maxAttempts) await t.http().patch(api(`/quizzes/${quizN.quizId}`)).set(tk).send({ lockVersion: quiz.lockVersion, maxAttempts: o.maxAttempts }).expect(200);
+  for (const id of [text.id, pdfL.id, videoL.id, quizN.id, ch.id]) await t.http().post(api(`/nodes/${id}/publish`)).set(tk).expect(200);
+  const priced = (await t.http().patch(api(`/courses/${course.id}`)).set(tk).send({ lockVersion: course.lockVersion, price: o.price ?? 1000 })).body;
+  await t.http().post(api(`/courses/${course.id}/publish`)).set(tk).expect(200);
+  return { course: { ...priced, status: 'PUBLISHED' }, chapter: ch, text, pdfLesson: pdfL, videoLesson: videoL, quizNode: quizN, quizId: quizN.quizId as string, pdf, video, image, tk };
+}
