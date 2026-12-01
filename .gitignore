@@ -1,0 +1,24 @@
+# deps / build
+node_modules/
+.next/
+out/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# generated
+src/generated/
+
+# secrets
+.env
+.env.*
+!.env.example
+Documents/Credentials.txt
+
+# local scratch
+.tmp/
+map.txt
+*.log
+.DS_Store
+Thumbs.db

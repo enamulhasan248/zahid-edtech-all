@@ -1,0 +1,19 @@
+# Local MySQL matching the production settings the schema relies on.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command:
+      - --default-time-zone=+00:00            # DATETIME columns hold UTC
+      - --character-set-server=utf8mb4        # Bangla text (X-10)
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --log-bin-trust-function-creators=1   # triggers / functions with binlog on
+      - --innodb-lock-wait-timeout=10
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

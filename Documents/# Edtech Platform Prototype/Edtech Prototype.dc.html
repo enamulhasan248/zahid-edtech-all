@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_ds/modernist-14f8846d-ab8c-44b2-b2e5-8ef3b124490b/styles.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1b1a}
+@keyframes eshim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes efade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes efloat{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(10px) rotate(2deg)}}
+@keyframes espin{to{transform:rotate(360deg)}}
+input,textarea,select{background:#fff;color:#201e1d;font-family:inherit}
+.eb:hover{filter:brightness(.92)}
+.ec:hover{background-color:#f6f5f5!important}
+.ea:hover{color:#ec3013!important}
+.tb:hover{background:#3a3736!important}
+.rw:hover{background:#34312f!important}
+</style>
+</helmet>
+<div style="display:flex;flex-direction:column;height:100vh;font-family:'Archivo',sans-serif;color:#f3f2f2;background:#1d1b1a">
+  <div style="display:flex;align-items:center;gap:14px;padding:8px 14px;background:#201e1d;border-bottom:1px solid #444;flex-wrap:wrap;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+      <div style="width:26px;height:26px;background:#f35252;color:#201e1d;font-weight:800;display:flex;align-items:center;justify-content:center">S</div>
+      <div style="font-weight:800;font-size:14px;white-space:nowrap">Shikhi · Edtech prototype</div>
+      <div style="font-size:11px;color:#bab6b6;white-space:nowrap">{{ countLabel }}</div>
+    </div>
+    <div style="display:flex;gap:4px;flex-shrink:0">
+      <button class="tb" onClick="{{ toggleL }}" style="{{ styleL }}">Layers</button>
+      <button class="tb" onClick="{{ prev }}" style="background:transparent;color:#f3f2f2;border:1px solid #555;padding:5px 10px;font:700 12px Archivo;cursor:pointer">◀</button>
+      <button class="tb" onClick="{{ next }}" style="background:transparent;color:#f3f2f2;border:1px solid #555;padding:5px 10px;font:700 12px Archivo;cursor:pointer">▶</button>
+    </div>
+    <div style="display:flex;flex-shrink:0">
+      <sc-for list="{{ devs }}" as="d" hint-placeholder-count="3"><button class="tb" onClick="{{ d.on }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+    </div>
+    <div style="display:flex;flex-shrink:0">
+      <sc-for list="{{ langs }}" as="d" hint-placeholder-count="2"><button class="tb" onClick="{{ d.on }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#bab6b6;flex-shrink:0">VIEWING AS
+      <select value="{{ role }}" onChange="{{ onRole }}" style="background:#333;color:#fff;border:1px solid #666;padding:5px 8px;font:600 12px Archivo">
+        <sc-for list="{{ roleOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+      </select>
+    </label>
+    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#bab6b6;flex-shrink:0">STATE
+      <select value="{{ stt }}" onChange="{{ onState }}" style="background:#333;color:#fff;border:1px solid #666;padding:5px 8px;font:600 12px Archivo">
+        <sc-for list="{{ stateOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+      </select>
+    </label>
+    <div style="flex:1"></div>
+    <button class="tb" onClick="{{ toggleI }}" style="{{ styleI }}">Inspector</button>
+  </div>
+  <div style="display:flex;flex:1;min-height:0">
+    <sc-if value="{{ showL }}" hint-placeholder-val="{{ true }}">
+      <div style="width:272px;flex-shrink:0;background:#262322;border-right:1px solid #444;display:flex;flex-direction:column;min-height:0">
+        <div style="display:flex;border-bottom:1px solid #444">
+          <sc-for list="{{ tabsL }}" as="d" hint-placeholder-count="2"><button class="tb" onClick="{{ d.on }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+        </div>
+        <div style="padding:8px"><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search pages, ids, routes…" style="width:100%;box-sizing:border-box;background:#333;color:#fff;border:1px solid #555;padding:7px 9px;font:400 13px Archivo;border-radius:0"></div>
+        <div style="flex:1;overflow:auto;padding-bottom:20px">
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+            <div class="rw" onClick="{{ r.on }}" style="{{ r.style }}"><span style="{{ r.idStyle }}">{{ r.id }}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.label }}</span><span style="{{ r.badgeStyle }}">{{ r.badge }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <div ref="{{ canvasRef }}" style="flex:1;min-width:0;overflow:auto;background-color:#2b2827;background-image:radial-gradient(#4a4644 1px,transparent 1px);background-size:20px 20px;display:flex;flex-direction:column;align-items:center;padding:16px 24px 24px;position:relative">
+      <div style="align-self:flex-start;margin-left:max(0px,calc(50% - {{ halfW }}px));font-size:12px;color:#bab6b6;margin-bottom:8px;font-weight:600;white-space:nowrap">{{ frameLabel }}</div>
+      <div style="{{ outerStyle }}">
+        <div style="{{ innerStyle }}">
+          <div ref="{{ scrollRef }}" onScroll="{{ onScroll }}" style="width:100%;height:100%;overflow:auto;background:#f3f2f2;color:#201e1d;position:relative">{{ content }}</div>
+        </div>
+      </div>
+      <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#ffe588;color:#201e1d;border:2px solid #201e1d;padding:10px 18px;font-weight:700;font-size:13px;z-index:99;animation:efade .25s">Prototype action · {{ toast }}</div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ showI }}" hint-placeholder-val="{{ true }}">
+      <div style="width:310px;flex-shrink:0;background:#262322;border-left:1px solid #444;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="background:#ffe588;color:#201e1d;font-weight:800;font-size:12px;padding:2px 8px">{{ info.id }}</span><sc-if value="{{ info.key }}" hint-placeholder-val="{{ false }}"><span style="background:#f35252;color:#201e1d;font-weight:800;font-size:11px;padding:2px 8px">KEY</span></sc-if><sc-if value="{{ info.nw }}" hint-placeholder-val="{{ false }}"><span style="background:#60b5ff;color:#201e1d;font-weight:800;font-size:11px;padding:2px 8px">NEW</span></sc-if></div>
+          <div style="font-size:22px;font-weight:800;line-height:1.15">{{ info.t }}</div>
+          <div style="font-size:12px;color:#5ef2d5;font-family:monospace;word-break:break-all">{{ info.route }}</div>
+          <div style="font-size:11px;color:#bab6b6">{{ info.where }}</div>
+        </div>
+        <div style="font-size:13px;line-height:1.5;color:#e7e5e4">{{ info.desc }}</div>
+        <sc-if value="{{ info.hasReq }}" hint-placeholder-val="{{ false }}">
+          <div><div style="font-size:11px;letter-spacing:.1em;color:#bab6b6;font-weight:700;margin-bottom:6px">REQUIREMENTS COVERED</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{ info.req }}" as="r" hint-placeholder-count="3"><span style="background:#5ef2d5;color:#201e1d;font-weight:700;font-size:12px;padding:1px 7px">{{ r }}</span></sc-for></div></div>
+        </sc-if>
+        <sc-if value="{{ info.hasV }}" hint-placeholder-val="{{ false }}">
+          <div><div style="font-size:11px;letter-spacing:.1em;color:#bab6b6;font-weight:700;margin-bottom:6px">STATES AND VARIANTS</div>
+          <div style="display:flex;flex-direction:column;gap:3px"><sc-for list="{{ info.vs }}" as="v" hint-placeholder-count="3"><button class="tb" onClick="{{ v.on }}" style="{{ v.style }}">{{ v.label }}</button></sc-for></div></div>
+        </sc-if>
+        <sc-if value="{{ info.hasN }}" hint-placeholder-val="{{ false }}">
+          <div><div style="font-size:11px;letter-spacing:.1em;color:#bab6b6;font-weight:700;margin-bottom:6px">NOTES</div>
+          <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ info.notes }}" as="n" hint-placeholder-count="2"><div style="font-size:12px;line-height:1.45;color:#e7e5e4;padding-left:10px;border-left:2px solid #f79d65">{{ n }}</div></sc-for></div></div>
+        </sc-if>
+        <sc-if value="{{ info.hasQ }}" hint-placeholder-val="{{ false }}">
+          <div><div style="font-size:11px;letter-spacing:.1em;color:#bab6b6;font-weight:700;margin-bottom:6px">OPEN QUESTIONS (DEFAULT USED)</div>
+          <div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ info.qs }}" as="n" hint-placeholder-count="2"><div style="font-size:12px;line-height:1.45;background:#333;padding:6px 8px"><b style="color:#ffe588">{{ n.id }}</b> {{ n.text }}</div></sc-for></div></div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultDevice&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;phone&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;bn&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startPage&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;W1-01&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  state = { ready: false, page: null, v: 0, dev: 'desktop', lang: 'en', role: 'visitor', stt: 'default', tab: 'pages', q: '', coll: {}, toast: '', cw: 900, ch: 700, L: true, I: true, err: '' };
+  canvasRef = React.createRef();
+  scrollRef = React.createRef();
+  componentDidMount() {
+    this.setState({ dev: this.props.defaultDevice ?? 'desktop', lang: this.props.defaultLang ?? 'en' });
+    const files = ['edu-kit.js', 'edu-w1.js', 'edu-w2.js', 'edu-w3.js', 'edu-kitpages.js'];
+    const load = (i) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = files[i]; s.onload = res; s.onerror = () => rej(files[i]); document.head.appendChild(s); });
+    (async () => {
+      try {
+        for (let i = 0; i < files.length; i++) await load(i);
+        const E = window.EDU; E.R = React;
+        E.go = (id, v) => this.go(id, v); E.setLang = (l) => this.setState({ lang: l }); E.setRole = (r) => this.setState({ role: r });
+        E.toast = (m) => { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); };
+        const start = this.props.startPage ?? 'W1-01';
+        this.setState({ ready: true, page: E.pages.find(p => p.id === start) ? start : 'W1-01' });
+      } catch (e) { this.setState({ err: 'Failed to load ' + e }); }
+    })();
+    this.meas = () => { const c = this.canvasRef.current; if (c) this.setState({ cw: c.clientWidth, ch: c.clientHeight }); };
+    window.addEventListener('resize', this.meas); setTimeout(this.meas, 60); setTimeout(this.meas, 400);
+    if (window.innerWidth < 1250) this.setState({ I: false });
+    if (window.innerWidth < 900) this.setState({ L: false });
+    if (window.ResizeObserver && this.canvasRef.current) { this.ro = new ResizeObserver(() => this.meas()); this.ro.observe(this.canvasRef.current); }
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.meas); }
+  rank = { visitor: 0, student: 1, teacher: 2, cadmin: 3, admin: 4 };
+  go(id, v = 0) {
+    const E = window.EDU, p = E.pages.find(x => x.id === id); if (!p) return;
+    this.setState(s => {
+      let role = s.role;
+      if (p.vo) role = 'visitor'; else if (p.min && this.rank[role] < this.rank[p.min]) role = p.min;
+      return { page: id, v, role, tab: 'pages', stt: 'default' };
+    });
+    if (this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
+  }
+  step(d) { const E = window.EDU; const i = E.pages.findIndex(p => p.id === this.state.page); const p = E.pages[(i + d + E.pages.length) % E.pages.length]; this.go(p.id); }
+  renderPage(E, p) {
+    const k = E.k, { h } = k, s = this.state, v = s.v;
+    if (p.min && this.rank[s.role] < this.rank[p.min]) return E.sh.pub(E.errPage(0), {});
+    const wrap = ['pub', 'auth', 'acct', 'learn', 'admin', 'bare'].includes(p.sh) ? p.sh : null;
+    let body;
+    if (s.stt === 'loading') body = k.pg([k.skel(2), k.grid(3, {}, k.skel(4), k.skel(4), k.skel(4)), k.skel(6)]);
+    else if (s.stt === 'empty') body = k.pg([k.empty('Nothing here yet', 'When there is something to show, it will appear on this page.', k.btn('Go back', { s: 1, p: 1 }))]);
+    else if (s.stt === 'error') body = k.pg([k.banner('e', 'We could not load this page. Please try again.', k.btn('Retry', { s: 1, k: 1, on: () => this.setState({ stt: 'default' }) })), k.skel(4)]);
+    else body = p.r(v);
+    if (s.stt === 'offline') body = [k.banner('w', 'You are offline. Changes will sync when you reconnect.'), body];
+    if (s.stt !== 'default' && !wrap) return E.sh.bare(body);
+    return wrap ? E.sh[wrap](body, p.o || {}) : body;
+  }
+  renderVals() {
+    const s = this.state;
+    if (!s.ready) return { countLabel: s.err || 'loading…', content: s.err || 'Loading prototype…', devs: [], langs: [], roleOpts: [], stateOpts: [], rows: [], tabsL: [], canvasRef: this.canvasRef, scrollRef: this.scrollRef, outerStyle: {}, innerStyle: {}, info: { vs: [], req: [], notes: [], qs: [] }, showL: false, showI: false, hasToast: false, onScroll: () => {}, halfW: 0, frameLabel: '', styleL: {}, styleI: {} };
+    const E = window.EDU, k = E.k, h = k.h;
+    const dims = { phone: [390, 844], tablet: [768, 1024], desktop: [1280, 800] };
+    const [W, H0] = dims[s.dev];
+    E.W = W; E.lang = s.lang; E.role = s.role; E.st = s.stt;
+    const p = E.pages.find(x => x.id === s.page) || E.pages[0]; E.cur = p;
+    const avW = Math.max(300, s.cw - 48), avH = Math.max(300, s.ch - 70);
+    let scale, H;
+    if (s.dev === 'desktop') { scale = Math.min(1, avW / W); H = avH / scale; } else { scale = Math.min(1, avW / W, avH / H0); H = H0; }
+    const seg = (on, act) => ({ background: act ? '#f3f2f2' : 'transparent', color: act ? '#201e1d' : '#f3f2f2', border: '1px solid #555', padding: '5px 12px', font: '700 12px Archivo', cursor: 'pointer', marginLeft: -1 });
+    const devs = [['phone', 'Phone 390'], ['tablet', 'Tablet 768'], ['desktop', 'Desktop 1280']].map(([d, l]) => ({ label: l, style: seg(0, s.dev === d), on: () => this.setState({ dev: d }) }));
+    const langs = [['en', 'EN'], ['bn', 'বাংলা']].map(([d, l]) => ({ label: l, style: seg(0, s.lang === d), on: () => this.setState({ lang: d }) }));
+    const roleOpts = [['visitor', 'Visitor'], ['student', 'Student'], ['teacher', 'Teacher'], ['cadmin', 'Course admin'], ['admin', 'Platform admin']].map(([v, l]) => ({ v, l }));
+    const stateOpts = [['default', 'Default'], ['loading', 'Loading skeleton'], ['empty', 'Empty'], ['error', 'Error + retry'], ['offline', 'Offline notice']].map(([v, l]) => ({ v, l }));
+    const q = s.q.toLowerCase();
+    const rows = [];
+    const iters = [...E.iters].sort((a, b) => a[0].localeCompare(b[0]));
+    iters.forEach(([it, mods]) => {
+      const open = q || !s.coll[it];
+      rows.push({ id: open ? '▾' : '▸', label: it, badge: '', style: { display: 'flex', gap: 8, padding: '9px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer', background: '#302d2b', borderBottom: '1px solid #444', color: '#ffe588' }, idStyle: { width: 14 }, badgeStyle: {}, on: () => this.setState(st => ({ coll: { ...st.coll, [it]: !st.coll[it] } })) });
+      if (!open) return;
+      mods.forEach(([m, ids]) => {
+        const ps = ids.map(id => E.pages.find(x => x.id === id)).filter(x => !q || (x.id + x.t + x.route + m).toLowerCase().includes(q));
+        if (!ps.length) return;
+        rows.push({ id: '', label: m, badge: '', style: { padding: '8px 12px 4px', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#9b9797', display: 'flex' }, idStyle: {}, badgeStyle: {}, on: () => {} });
+        ps.forEach(x => rows.push({ id: x.id, label: x.t, badge: x.key ? 'KEY' : x.nw ? 'NEW' : '', style: { display: 'flex', gap: 8, padding: '6px 12px 6px 18px', fontSize: 13, cursor: 'pointer', alignItems: 'center', background: x.id === s.page && s.tab === 'pages' ? '#ffe588' : 'transparent', color: x.id === s.page && s.tab === 'pages' ? '#201e1d' : '#e7e5e4', fontWeight: x.id === s.page ? 700 : 400 }, idStyle: { fontSize: 11, fontFamily: 'monospace', opacity: .75, width: 40, flexShrink: 0 }, badgeStyle: { fontSize: 9, fontWeight: 800, background: x.key ? '#f35252' : '#60b5ff', color: '#201e1d', padding: x.key || x.nw ? '1px 5px' : 0 }, on: () => this.go(x.id) }));
+      });
+    });
+    const tabBtn = (id, l) => ({ label: l, style: { flex: 1, padding: '10px', background: s.tab === id ? '#201e1d' : 'transparent', color: s.tab === id ? '#ffe588' : '#bab6b6', border: 'none', borderBottom: s.tab === id ? '2px solid #ffe588' : '2px solid transparent', font: '700 12px Archivo', cursor: 'pointer' }, on: () => this.setState({ tab: id }) });
+    const content = h('div', { key: [p.id, s.v, s.lang, s.role, s.dev, s.stt, s.tab].join('|'), style: { display: 'grid', minHeight: '100%', fontFamily: s.lang === 'bn' ? '"Noto Sans Bengali","Archivo",sans-serif' : '"Archivo",sans-serif', color: '#201e1d', fontSize: 15, lineHeight: 1.55 } }, s.tab === 'coverage' ? E.coverage() : this.renderPage(E, p));
+    const Q = E.Q || {};
+    const info = {
+      id: p.id, t: p.t, route: p.route, key: !!p.key, nw: !!p.nw, desc: p.desc, where: p.iter + ' › ' + p.mod + (p.min ? ' · needs ' + p.min : ''),
+      req: p.req || [], hasReq: !!(p.req && p.req.length), notes: p.notes || [], hasN: !!(p.notes && p.notes.length),
+      qs: (p.q || []).map(id => ({ id, text: Q[id] || '' })), hasQ: !!(p.q && p.q.length),
+      vs: (p.v || []).map((l, i) => ({ label: l, style: { background: s.v === i ? '#ffe588' : '#333', color: s.v === i ? '#201e1d' : '#f3f2f2', border: 'none', textAlign: 'left', padding: '7px 10px', font: '600 12px Archivo', cursor: 'pointer' }, on: () => this.setState({ v: i }) })), hasV: !!(p.v && p.v.length)
+    };
+    const tg = (on) => ({ background: on ? '#f3f2f2' : 'transparent', color: on ? '#201e1d' : '#f3f2f2', border: '1px solid #555', padding: '5px 10px', font: '700 12px Archivo', cursor: 'pointer' });
+    const frameLabel = s.tab === 'coverage' ? 'Coverage · brief cross-check' : p.id + ' · ' + p.t + (p.v && p.v.length ? ' · ' + p.v[s.v] : '') + ' · ' + Math.round(W) + 'px' + (scale < 1 ? ' @ ' + Math.round(scale * 100) + '%' : '');
+    return {
+      countLabel: E.pages.length + ' pages · ' + E.iters.length + ' groups',
+      toggleL: () => this.setState({ L: !s.L }), toggleI: () => this.setState({ I: !s.I }), styleL: tg(s.L), styleI: tg(s.I),
+      prev: () => this.step(-1), next: () => this.step(1),
+      devs, langs, roleOpts, stateOpts, role: s.role, stt: s.stt,
+      onRole: (e) => this.setState({ role: e.target.value }), onState: (e) => this.setState({ stt: e.target.value }),
+      showL: s.L, showI: s.I, tabsL: [tabBtn('pages', 'Pages'), tabBtn('coverage', 'Coverage check')],
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), rows,
+      canvasRef: this.canvasRef, scrollRef: this.scrollRef, halfW: Math.round(W * scale / 2),
+      frameLabel,
+      outerStyle: { width: W * scale, height: H * scale, flexShrink: 0, boxShadow: '0 20px 60px rgba(0,0,0,.5)', border: s.dev === 'desktop' ? 'none' : '8px solid #111', boxSizing: 'content-box', background: '#f3f2f2', overflow: 'hidden' },
+      innerStyle: { width: W, height: H, transform: 'scale(' + scale + ')', transformOrigin: '0 0' },
+      content, onScroll: (e) => e.currentTarget.style.setProperty('--sy', e.currentTarget.scrollTop),
+      hasToast: !!s.toast, toast: s.toast, info
+    };
+  }
+}
+</script>
+</body>
+</html>
