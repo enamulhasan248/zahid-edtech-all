@@ -35,3 +35,10 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-030 | 2026-12-01 | API-level error codes + HTTP statuses registered in Arch §4 Errors; `lib/api/error-codes.ts` mirrors them | Backend contract | approved (Doc) |
 | D-031 | 2026-12-01 | Next 16 Cache Components on: public pages `'use cache'` + `cacheTag('course:<id>')`; locale via `next/root-params`; `proxy.ts` | Next 16 defaults, Arch ISR intent | approved (follows D-016) || D-032 | 2026-12-01 | DB/server default collation `utf8mb4_unicode_ci` (= Prisma's table collation); was `0900_ai_ci`, which broke every routine param vs column compare. apply-sql, docker-compose, DB doc + README updated; RDS parameter group must use it | First live run: suite failed; 101/101 pass after | approved |
 | D-033 | 2026-12-01 | `tools/test-db.sh` portable on Windows (python3/python fallback, UTF-8, strip CR) | False "002 stale" on Windows | approved |
+| D-034 | 2026-12-02 | Move root DB package into `packages/db` (`@shikhi/db`) unchanged via git mv; supersedes D-017 | Arch §3 layout; API needs it as a workspace package | approved |
+| D-035 | 2026-12-02 | Local compose adds Redis 7 (AOF), MinIO (S3), Mailpit (SMTP) | Arch §10 local env | approved |
+| D-036 | 2026-12-02 | API tests use the compose MySQL + Redis (DB `edtech_api_test`), not Testcontainers | Windows-friendly, same server settings | approved |
+| D-037 | 2026-12-02 | `api-contract.md` P endpoints + mismatches 1–7 approved; new code `IDEMPOTENCY_IN_PROGRESS` (409); access-check mapping 404 / 403 `NOT_ENROLLED` | Contract reconciled with web | approved |
+| D-038 | 2026-12-02 | SSLCommerz real integration later: build `PaymentGateway` port + stub/fixture adapter only; allowlist question parked | User | approved |
+| D-039 | 2026-12-02 | FE fixes: Idempotency-Key per user action, `/api/revalidate` route, missing error codes | Contract mismatches 2, 4, 6 | approved |
+| D-040 | 2026-12-02 | Local S3 stand-in = SeaweedFS 4.56 (`s3` service, :8333) instead of MinIO | MinIO images no longer pullable from Docker Hub / quay | approved (follows D-035) |
