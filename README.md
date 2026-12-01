@@ -58,7 +58,7 @@ Test everything (needs Docker):
 | `time_zone` | `+00:00` | `DATETIME` holds UTC; Prisma's `now()` default uses the session zone. |
 | `log_bin_trust_function_creators` | `1` | Creating triggers / functions with binary logging on. |
 | `binlog_format` | `ROW` (default) | Triggers call `RANDOM_BYTES()` for UUIDs. |
-| character set | `utf8mb4` / `utf8mb4_0900_ai_ci` | Bangla text (X-10). |
+| character set | `utf8mb4` / `utf8mb4_unicode_ci` | Bangla text (X-10). Must equal the collation Prisma gives tables, or routine parameters clash with columns ("Illegal mix of collations"). |
 
 **When the schema changes:** run `python3 tools/gen_audit_triggers.py > prisma/sql/002_audit_triggers.sql`
 and ship the result as a new migration (it drops and recreates the triggers). `test-db.sh` fails if 002 is stale.

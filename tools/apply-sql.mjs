@@ -14,7 +14,7 @@ if (!/^[a-z0-9_]+_test$/.test(dbName)) {
 url.pathname = '/';
 const conn = await mysql.createConnection({ uri: url.toString(), multipleStatements: true });
 await conn.query(`DROP DATABASE IF EXISTS \`${dbName}\``);
-await conn.query(`CREATE DATABASE \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`);
+await conn.query(`CREATE DATABASE \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
 await conn.query(`USE \`${dbName}\``);
 await conn.query("SET time_zone = '+00:00'");
 for (const file of process.argv.slice(2)) {

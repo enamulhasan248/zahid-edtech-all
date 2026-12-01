@@ -7,7 +7,7 @@ services:
     command:
       - --default-time-zone=+00:00            # DATETIME columns hold UTC
       - --character-set-server=utf8mb4        # Bangla text (X-10)
-      - --collation-server=utf8mb4_0900_ai_ci
+      - --collation-server=utf8mb4_unicode_ci   # must match the collation Prisma gives tables
       - --log-bin-trust-function-creators=1   # triggers / functions with binlog on
       - --innodb-lock-wait-timeout=10
     ports:

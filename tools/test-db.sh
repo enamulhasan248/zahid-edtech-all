@@ -9,7 +9,11 @@ export DATABASE_URL="${DATABASE_URL:-$TEST_DATABASE_URL}"
 docker compose up -d --wait mysql
 mkdir -p .tmp
 
-python3 tools/check_schema.py
+# Windows: python3 may be the Store stub, and stdout is cp1252 + CRLF; force UTF-8 and LF.
+PY=python3; "$PY" -c '' 2>/dev/null || PY=python
+py() { PYTHONUTF8=1 "$PY" "$@" | tr -d '\r'; }
+
+py tools/check_schema.py
 
 # Prisma 7 uses --to-schema; Prisma 6 used --to-schema-datamodel.
 if ! npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > .tmp/000_init.sql 2>/dev/null; then
@@ -17,8 +21,8 @@ if ! npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --scr
 fi
 
 # Make sure the generated audit triggers match the current schema.
-python3 tools/gen_audit_triggers.py > .tmp/002_check.sql
-if ! diff -q .tmp/002_check.sql prisma/sql/002_audit_triggers.sql >/dev/null; then
+py tools/gen_audit_triggers.py > .tmp/002_check.sql
+if ! diff -q .tmp/002_check.sql <(tr -d '\r' < prisma/sql/002_audit_triggers.sql) >/dev/null; then
   echo "002_audit_triggers.sql is stale: run python3 tools/gen_audit_triggers.py > prisma/sql/002_audit_triggers.sql"
   exit 1
 fi
