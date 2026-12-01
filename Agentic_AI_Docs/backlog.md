@@ -107,11 +107,11 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 | BE-0.4 | `/healthz`, `/readyz`; ports + stub adapters (ObjectStorage, VideoProvider, MessageChannel, PaymentGateway) | done |
 | BE-0.5 | `worker.ts`: BullMQ queues (email, payments, media, analytics, maintenance), outbox relay, schedule registry, DLQ | done |
 | BE-0.6 | Test harness: Jest unit + Supertest on real MySQL/Redis, fixtures/factories, role × route matrix helper | done |
-| BE-1.1 | Passwords (argon2id, common list), JWT, refresh cookie, sessions with family rotation + reuse detection | todo |
-| BE-1.2 | register (+anonId touch link), verify-email, resend, login + lockout + auth_events, logout | todo |
-| BE-1.3 | forgot / reset, change-password, `GET/PATCH /me` | todo |
-| BE-1.4 | Admin: create teacher (temp pw 72 h), suspend / reactivate / deactivate, reset-password, users list/detail | todo |
-| BE-1.5 | `POST /analytics/touch` (channel map, IP hash); email templates en+bn (verify, reset, welcome-teacher) via outbox | todo |
+| BE-1.1 | Passwords (argon2id, common list), JWT, refresh cookie, sessions with family rotation + reuse detection | done |
+| BE-1.2 | register (+anonId touch link), verify-email, resend, login + lockout + auth_events, logout | done |
+| BE-1.3 | forgot / reset, change-password, `GET/PATCH /me` | done |
+| BE-1.4 | Admin: create teacher (temp pw 72 h), suspend / reactivate / deactivate, reset-password, users list/detail | done |
+| BE-1.5 | `POST /analytics/touch` (channel map, IP hash); email templates en+bn (verify, reset, welcome-teacher) via outbox | done |
 | BE-2.1 | Courses: create, studio list/detail, edit (lockVersion, slug redirects, price), publish / unpublish / delete, revalidate hook | todo |
 | BE-2.2 | Course teachers add / remove + teacher search; role cache bust | todo |
 | BE-2.3 | Content tree: list, create, move (sortKey), edit, free preview, draft autosave, publish (`sp_publish_lesson`), delete, deleted list | todo |

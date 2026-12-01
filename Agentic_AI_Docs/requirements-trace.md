@@ -7,15 +7,15 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | V-02 | todo | courses | `GET /courses/:slug` | | 3 |
 | V-03 | todo | content | `GET /courses/:slug/outline` | | 3 |
 | V-04 ✂6 | todo | content, media | `GET /nodes/:id`, `GET /media/:id/url` (free preview) | | 3 |
-| V-05 | todo | auth | `POST /auth/register`, `/verify-email`, `/resend-verification`, `/login` | | 1 |
-| S-01 | todo | auth, users | `/auth/login`, `/forgot`, `/reset`, `/change-password`, `GET/PATCH /me` | | 1 |
+| V-05 | done | auth | `POST /auth/register`, `/verify-email`, `/resend-verification`, `/login` | `test/auth.api.ts`, `test/emails.api.ts` | 1 |
+| S-01 | done | auth, users | `/auth/login`, `/forgot`, `/reset`, `/change-password`, `GET/PATCH /me` | `test/auth.api.ts`, `test/users.api.ts` | 1 |
 | S-02 | todo | commerce, payments | `POST /coupons/check`, `POST /orders`, `/orders/:id/pay`, SSLCommerz handlers | | 4 |
 | S-03 | todo | learning, content | `GET /me/courses`, `GET /nodes/:id` | | 3 |
 | S-04 | todo | media | `GET /media/:id/url` (text, PDF, video, image) | | 3 |
 | S-05 | todo | quizzes | `/quizzes/:id[/attempts]`, `/attempts/:id[/answers,/submit]`, `GET /me/attempts` | | 3 |
 | S-06 | todo | learning | `PUT /me/progress/:nodeId`, `GET /me/courses/:id/progress` | | 3 |
 | S-07 | todo | commerce | `GET /me/orders`, `GET /orders/:id` | | 4 |
-| T-01 | todo | auth, users | `POST /admin/teachers`, `/auth/login` (`TEMP_PASSWORD_EXPIRED`), `/auth/change-password` | | 1 |
+| T-01 | done | auth, users | `POST /admin/teachers`, `/auth/login` (`TEMP_PASSWORD_EXPIRED`), `/auth/change-password` | `test/auth.api.ts`, `test/users.api.ts` | 1 |
 | T-02 | todo | courses | `POST /courses`, `PATCH /courses/:id`, `GET /studio/courses[/:id]` | | 2 |
 | T-03 | todo | content | `GET /courses/:id/nodes`, `POST /nodes`, `PATCH /nodes/:id` (sortKey move) | | 2 |
 | T-04 | todo | media, content | `POST /media/uploads[/:id/complete]`, webhook, `POST /nodes/:id/draft`, `media.cleanup` | | 2 |
@@ -28,8 +28,8 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | CA-02 | todo | courses | `POST /courses/:id/publish|unpublish`, `DELETE /courses/:id` | | 2 |
 | CA-03 | todo | courses, commerce | `PATCH /courses/:id {price}`, `/courses/:id/coupons`, `PATCH /coupons/:id` | | 2, 4 |
 | CA-04 ✂3 | todo | audit | `GET /courses/:id/history` | | 5 |
-| A-01 | todo | users | `POST /admin/teachers` | | 1 |
-| A-02 | todo | users, auth | `/admin/users[/:id]`, suspend / reactivate / deactivate / reset-password, history | | 1, 5 |
+| A-01 | done | users | `POST /admin/teachers` | `test/users.api.ts` | 1 |
+| A-02 | doing | users, auth | `/admin/users[/:id]`, suspend / reactivate / deactivate / reset-password, history | `test/users.api.ts` (history: slice 5) | 1, 5 |
 | A-03 | todo | courses, content | `PUT /admin/courses/:id/admin`, `/courses/:id/unpublish`, `/admin/nodes/:id/restore` | | 5 |
 | A-04 | todo | learning | `GET/POST /admin/enrollments`, `/admin/enrollments/:id/revoke` | | 5 |
 | A-05 | todo | commerce, payments | `/admin/orders[/:id]`, `/admin/payments` + release / refuse | | 5 |
@@ -41,8 +41,8 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | X-03 | todo | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | | 2, 3 |
 | X-04 | doing | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/pipeline.api.ts`, `src/common/guards.spec.ts` | 0–6 |
 | X-05 | n/a BE | — | web only | — | — |
-| X-06 | todo | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | | 1, 4 |
-| X-07 | todo | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | | 1, 4 |
+| X-06 | doing | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | `test/auth.api.ts` (order touch: slice 4) | 1, 4 |
+| X-07 | doing | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | `test/emails.api.ts` (receipt, refund: slice 4) | 1, 4 |
 | X-08 | doing | audit | `withAudit()` ctx (`@Ctx()`) on every write + lint rule; history endpoints | | 0, 5 |
 | X-09 | doing | infra | `/healthz` `/readyz` (done); HTTPS (Caddy), `db.backup` 02:00 | `test/health.api.ts` | 5, 6 |
 | X-10 | todo | all | `preferred_locale` emails, utf8mb4, locale middleware | | 0–6 |

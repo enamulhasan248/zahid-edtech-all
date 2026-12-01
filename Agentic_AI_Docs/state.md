@@ -2,13 +2,15 @@
 Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 3 — Slice 0 (Foundation) DONE. Next: Slice 1 (auth, users, roles). Frontend paused after FE-010 (next FE-011).
+Backend Phase 3 — Slices 0–1 DONE. Next: Slice 2 (course builder). Frontend paused after FE-010 (next FE-011).
 
 ## Done
 - FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
 - DB verified live: 101/101 (`pnpm test:db`), after D-032 collation + D-033 portable script.
 - Repo: DB moved to `packages/db` (D-034), `packages/shared` (codes + status table + DTO types), Turborepo, compose Redis / S3 (SeaweedFS, D-040) / Mailpit.
 - Slice 0 (BE-0.1…0.6): `apps/api` pipeline, ports + stubs, health, worker (queues, registry, scheduler, outbox relay). 14 unit + 16 API tests; `pnpm check` (turbo) 4/4 green.
+
+- Slice 1 (BE-1.1…1.5): auth (sessions, rotation, lockout, verify/reset), /me, admin users + teachers, touch, auth emails; migrations + `pnpm db:setup` (D-041); emails package (D-042). 38 unit + 41 API tests.
 
 ## How to run
 - Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
@@ -25,10 +27,10 @@ Backend Phase 3 — Slice 0 (Foundation) DONE. Next: Slice 1 (auth, users, roles
 - Nothing.
 
 ## Next step (exact)
-BE-1.1: passwords (argon2id + common list), access JWT, refresh cookie + sessions with family rotation / reuse detection. Then BE-1.2…1.5.
+BE-2.1: courses (create, studio list/detail, edit with lockVersion + slug redirect + price, publish / unpublish / delete, revalidate hook), then BE-2.2…2.6.
 
 ## Open questions / blockers
-- Ask: local dev DB `edtech` + `packages/db/prisma/migrations` (init, rules, audit_triggers as the DB README describes) — needs approval (touches packages/db/prisma).
+- Not enforced server-side: `mustChangePassword` (web redirects to /first-login). Two-tab refresh race: 10 s grace (`REFRESH_REUSE_GRACE_MS`).
 - External (stubs in place): video host, email provider, SSLCommerz (later, D-038), domain.
 - Bangla brand name (D-019); Bangla error copy draft (Brief Q10).
 - Needs DB later (D-015 NEW): teacher headline, reviews, restore requests, certificates, contact messages.
