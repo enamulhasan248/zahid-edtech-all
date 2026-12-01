@@ -79,6 +79,13 @@ Past retries → dead-letter list (BullMQ failed set) + Sentry; admin list + ret
 | db.backup (mysqldump → gzip → S3) | 02:00 |
 | logs.purge (`@app_allow_log_purge=1`: auth_events, media_access_logs > 12 mo; analytics_events > 13 mo) | 03:00 Sun |
 
+## Observability + hardening (BE-6.1)
+- pino JSON (nestjs-pino): one line per request with `requestId`, `userId`; redaction list `common/observability.ts REDACT`; health checks not logged. `LOG_LEVEL`.
+- Sentry when `SENTRY_DSN`: unexpected API errors (filter) + dead-lettered jobs (processors).
+- Security headers middleware (`common/security-headers.ts`); HSTS + TLS by Caddy.
+- Secrets: `SSM_PATH` → SSM Parameter Store loaded before env validation (`config/secrets.ts`).
+- `test/permissions.api.ts` walks every OpenAPI route: anon → 401 (secured), student → 404 (`/admin`), no 5xx.
+
 ## Caching (Arch §8)
 Public outline Redis 10 min, key `outline:<courseId>`; busted + web `revalidateTag('course:<id>')` on publish / price / unpublish / node change. Role cache 60 s. Signed media URLs never cached. Idempotency keys 24 h.
 

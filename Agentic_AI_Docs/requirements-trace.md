@@ -39,14 +39,14 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | X-01 | doing | payments | `/orders/:id/pay`, `/payments/sslcommerz/*`, `payments.reconcile` | `test/payments.api.ts` (stub gateway; SSLCommerz adapter pending, D-038) | 4 |
 | X-02 | done | payments (DB) | IPN / success handler → DB `VALIDATED` → enrollment; `PURCHASE_NOT_PAID` | `test/payments.api.ts` | 4 |
 | X-03 | done | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | `test/media.api.ts`, `test/learning.api.ts` | 2, 3 |
-| X-04 | doing | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/pipeline.api.ts`, `src/common/guards.spec.ts` | 0–6 |
+| X-04 | done | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/permissions.api.ts` (all routes), module matrices in `test/*.api.ts` | 0–6 |
 | X-05 | n/a BE | — | web only | — | — |
 | X-06 | done | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | `test/auth.api.ts`, `test/payments.api.ts` | 1, 4 |
-| X-07 | done | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | `test/emails.api.ts`, `test/payments.api.ts` | 1, 4 |
+| X-07 | done | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | `test/emails.api.ts`, `test/payments.api.ts`, `test/journeys.api.ts` | 1, 4 |
 | X-08 | done | audit | `withAudit()` ctx (`@Ctx()`) on every write + lint rule; history endpoints | `test/admin.api.ts` | 0, 5 |
 | X-09 | doing | infra | `/healthz` `/readyz` (done); HTTPS (Caddy), `db.backup` 02:00 | `test/health.api.ts`, `test/admin.api.ts` (backup job; HTTPS = Caddy in slice 6) | 5, 6 |
-| X-10 | todo | all | `preferred_locale` emails, utf8mb4, locale middleware | | 0–6 |
-| X-11 | doing | notifications | `MessageChannel` port + SMTP adapter (done); templates + sends in slice 1 | | 0, 1 |
+| X-10 | done | all | `preferred_locale` emails, utf8mb4, locale middleware | en+bn emails (`test/emails.api.ts`, `test/journeys.api.ts`), locale middleware, utf8mb4 Bangla data in tests | 0–6 |
+| X-11 | done | notifications | `MessageChannel` port + SMTP adapter (done); templates + sends in slice 1 | `test/emails.api.ts` (MessageChannel port; SMS slot) | 0, 1 |
 
 ## Analytics (Spec §3.6; sources Arch §8)
 | # | Status | Endpoint (`/admin/analytics/…`) | Source | Test | Slice |

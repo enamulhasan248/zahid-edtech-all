@@ -2,7 +2,7 @@
 Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 3 — Slices 0–5 DONE. Next: Slice 6 (hardening + delivery artifacts: propose first). Frontend paused after FE-010 (next FE-011).
+Backend Phase 3 — Slices 0–5 + BE-6.1 + BE-6.3 DONE. Waiting: approval of the BE-6.2 artifact proposal (Dockerfile, prod compose, Caddyfile, CI, runbook). Frontend paused after FE-010 (next FE-011).
 
 ## Done
 - FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
@@ -15,6 +15,7 @@ Backend Phase 3 — Slices 0–5 DONE. Next: Slice 6 (hardening + delivery artif
 - Slice 3 (BE-3.1…3.4): catalog + outline cache + search log + teachers, lesson view + signed media URLs (fn_can_access_node), public image redirect (D-043), progress, quiz taking. 44 unit + 70 API tests.
 - Slice 4 (BE-4.1…4.4): idempotency, coupon check, orders, payments via stub gateway (stateless val_id), IPN/redirect handler, reconcile + expire jobs, refunds (manual + gateway), receipt / refund / review emails. Payment scenario suite green incl. ledger reconciliation. 46 unit + 83 API tests.
 - Slice 5 (BE-5.1…5.6): admin courses/restore/enrollments, orders + payment review + coupons, payouts + ledger, analytics events + rollups + #1–#12, audit, ops (settings, jobs/DLQ, monitoring, ledger check, purge, backup). 47 unit + 97 API tests; 109 OpenAPI paths.
+- Slice 6: BE-6.1 hardening (route-wide permission test, headers, pino + redaction, Sentry, SSM); BE-6.3 final verification: trace 53/56 done (X-01 stub gateway, X-05 web-only, X-09 needs Caddy + a real backup run), payment scenario suite, end-to-end journey test. 49 unit + 103 API tests; `pnpm check` 5/5; DB 101/101.
 
 ## How to run
 - Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
@@ -33,7 +34,7 @@ Backend Phase 3 — Slices 0–5 DONE. Next: Slice 6 (hardening + delivery artif
 - Nothing.
 
 ## Next step (exact)
-BE-6.1: permission matrix over all routes, security headers / CSP, CSRF rule, rate limits, log redaction, pino + Sentry hooks. BE-6.2 artifacts need the user's OK first.
+On approval: BE-6.2 artifacts. Then: SSLCommerz sandbox adapter when credentials arrive (D-038); FE work resumes at FE-011 (switch the web client to the live API).
 
 ## Open questions / blockers
 - To confirm with user: D-042 (plain TS emails), D-043 (public image redirect).
