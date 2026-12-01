@@ -21,6 +21,21 @@ export interface TouchInput {
   landingPath: string;
 }
 
+export interface EventInput {
+  eventUid: string;
+  name: string;
+  anonId: string;
+  occurredAt?: string;
+  sessionId?: string;
+  pagePath?: string;
+  courseId?: string;
+  nodeId?: string;
+  engagedMs?: number;
+  properties?: Record<string, unknown>;
+}
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python-requests/i;
+const MAX_ENGAGED_MS = 30 * 60_000;
+
 const dhakaDay = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: TIME_ZONE });
 
 /** X-06 / metric #1: attribution touches. Events, rollups and dashboards arrive in BE-5.4. */
@@ -61,6 +76,31 @@ export class AnalyticsService {
     if (!touches.length) return { first: null, last: null };
     await tx.attributionTouch.updateMany({ where: { id: { in: touches.map((t) => t.id) } }, data: { userId } });
     return { first: touches[0].id, last: touches[touches.length - 1].id };
+  }
+
+  /**
+   * POST /analytics/events (#2, #3): server time is the truth. Bots are dropped, client time is clamped to the last
+   * 24 h, engaged time to 30 min, and `event_uid` makes a re-sent batch a no-op.
+   */
+  async ingest(ctx: RequestCtx, events: EventInput[]) {
+    if (BOT.test(ctx.userAgent ?? '') || !ctx.userAgent) return { accepted: 0 };
+    const now = Date.now();
+    const anonIds = [...new Set(events.map((e) => e.anonId))];
+    const touches = await this.prisma.db.attributionTouch.findMany({ where: { anonymousId: { in: anonIds } }, orderBy: { id: 'desc' }, select: { id: true, anonymousId: true } });
+    const touchOf = new Map<string, bigint>();
+    for (const t of touches) if (!touchOf.has(t.anonymousId)) touchOf.set(t.anonymousId, t.id);
+    const device = /tablet|ipad/i.test(ctx.userAgent) ? 'tablet' : /mobi|android|iphone/i.test(ctx.userAgent) ? 'mobile' : 'desktop';
+    const rows = events.map((e) => {
+      const t = e.occurredAt ? new Date(e.occurredAt).getTime() : NaN;
+      const occurredAt = new Date(Number.isFinite(t) && t <= now && t >= now - 86400_000 ? t : now);
+      return {
+        eventUid: e.eventUid, eventName: e.name, anonymousId: e.anonId, userId: ctx.userId, sessionId: e.sessionId, touchId: touchOf.get(e.anonId) ?? null,
+        courseId: e.courseId, nodeId: e.nodeId, pagePath: e.pagePath?.slice(0, 1000), engagedMs: e.engagedMs == null ? null : Math.min(Math.max(0, Math.round(e.engagedMs)), MAX_ENGAGED_MS),
+        locale: ctx.locale, deviceType: device, properties: (e.properties ?? undefined) as Prisma.InputJsonValue | undefined, occurredAt,
+      };
+    });
+    const r = await withAudit(this.prisma.db, ctx, (tx) => tx.analyticsEvent.createMany({ data: rows, skipDuplicates: true }));
+    return { accepted: r.count };
   }
 
   /** Latest touch of a user, for orders.attribution_touch_id (metric #4). */

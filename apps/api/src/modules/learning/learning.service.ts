@@ -65,6 +65,60 @@ export class LearningService {
     return { courseId, percent: pct.get(courseId)!.percent, lessonsDone: pct.get(courseId)!.done, lessonsTotal: pct.get(courseId)!.total, lastNodeId: e.lastNodeId, completedAt: e.completedAt, tree: decorate(tree) };
   }
 
+  // ---- A-04 manual access (platform admin; DB: GRANT_FORBIDDEN for anyone else) ----
+  async grant(ctx: RequestCtx, userId: string, courseId: string, reason: string) {
+    const existing = await this.prisma.db.enrollment.findUnique({ where: { userId_courseId: { userId, courseId } } });
+    if (existing?.status === 'ACTIVE') throw new AppError('ALREADY_ENROLLED');
+    const e = await withAudit(
+      this.prisma.db,
+      ctx,
+      (tx) =>
+        existing
+          ? tx.enrollment.update({ where: { id: existing.id }, data: { status: 'ACTIVE', source: 'MANUAL_GRANT', grantedById: ctx.userId, grantReason: reason, orderId: null } })
+          : tx.enrollment.create({ data: { userId, courseId, source: 'MANUAL_GRANT', grantedById: ctx.userId, grantReason: reason } }),
+      { action: 'ACCESS_GRANTED', reason },
+    );
+    return this.enrollmentRow(e.id);
+  }
+
+  async revoke(ctx: RequestCtx, enrollmentId: string, reason: string) {
+    const e = await this.prisma.db.enrollment.findUnique({ where: { id: enrollmentId } });
+    if (!e) throw new AppError('NOT_FOUND');
+    if (e.status === 'ACTIVE')
+      await withAudit(this.prisma.db, ctx, (tx) => tx.enrollment.update({ where: { id: enrollmentId }, data: { status: 'REVOKED', revokedById: ctx.userId, revokeReason: reason } }), { action: 'ACCESS_REVOKED', reason });
+    return this.enrollmentRow(enrollmentId);
+  }
+
+  async adminList(q: { courseId?: string; userId?: string; status?: 'ACTIVE' | 'REVOKED'; page: number; pageSize: number }) {
+    const where = { courseId: q.courseId, userId: q.userId, status: q.status };
+    const [rows, total] = await Promise.all([
+      this.prisma.db.enrollment.findMany({ where, orderBy: { grantedAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize, select: { id: true } }),
+      this.prisma.db.enrollment.count({ where }),
+    ]);
+    return { items: await Promise.all(rows.map((r) => this.enrollmentRow(r.id))), page: q.page, pageSize: q.pageSize, total };
+  }
+
+  private async enrollmentRow(id: string) {
+    const e = await this.prisma.db.enrollment.findUniqueOrThrow({ where: { id }, include: { user: { select: { id: true, fullName: true, email: true } }, course: { select: { id: true, title: true, slug: true } } } });
+    return { id: e.id, user: e.user, course: e.course, status: e.status, source: e.source, orderId: e.orderId, grantReason: e.grantReason, grantedAt: e.grantedAt, revokedAt: e.revokedAt, revokeReason: e.revokeReason, completedAt: e.completedAt, lastAccessedAt: e.lastAccessedAt };
+  }
+
+  /** T-09: students of a course (names only, Brief Q20) with progress. */
+  async courseStudents(courseId: string, q: { page: number; pageSize: number }) {
+    const where = { courseId, status: 'ACTIVE' as const };
+    const [rows, total, completed] = await Promise.all([
+      this.prisma.db.enrollment.findMany({ where, orderBy: { grantedAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize, include: { user: { select: { fullName: true } } } }),
+      this.prisma.db.enrollment.count({ where }),
+      this.prisma.db.enrollment.count({ where: { ...where, completedAt: { not: null } } }),
+    ]);
+    const items = [];
+    for (const e of rows) {
+      const pct = (await this.percents(e.userId, [courseId])).get(courseId)!;
+      items.push({ studentName: e.user.fullName, progressPercent: pct.percent, lessonsDone: pct.done, lessonsTotal: pct.total, enrolledAt: e.grantedAt, completedAt: e.completedAt, lastAccessedAt: e.lastAccessedAt });
+    }
+    return { summary: { students: total, completed, completionRate: total ? Math.round((1000 * completed) / total) / 10 : 0 }, items, page: q.page, pageSize: q.pageSize, total };
+  }
+
   /**
    * Progress beacon (every 15 s and on leave). Counters only grow and a completed lesson stays completed, so
    * out-of-order beacons are harmless; the DB refuses non-lessons and non-enrolled users. Also moves the resume pointer.

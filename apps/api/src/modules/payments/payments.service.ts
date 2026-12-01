@@ -148,6 +148,36 @@ export class PaymentsService implements OnModuleInit {
     });
   }
 
+  // ------------------------------------------------------------------ A-05 review queue
+  async adminPayments(tab: 'review' | 'duplicates' | 'stuck' | 'failed', page: number, pageSize: number) {
+    let ids: string[];
+    if (tab === 'review') ids = (await this.prisma.db.$queryRaw<{ id: string }[]>`SELECT id FROM v_payments_needing_review ORDER BY initiated_at DESC`).map((r) => r.id);
+    else if (tab === 'stuck') ids = (await this.prisma.db.$queryRaw<{ id: string }[]>`SELECT id FROM v_stale_pending_payments ORDER BY initiated_at`).map((r) => r.id);
+    else ids = (await this.prisma.db.payment.findMany({ where: { status: tab === 'duplicates' ? 'DUPLICATE' : { in: ['FAILED', 'CANCELLED', 'EXPIRED'] } }, orderBy: { initiatedAt: 'desc' }, select: { id: true } })).map((r) => r.id);
+    const slice = ids.slice((page - 1) * pageSize, page * pageSize);
+    const rows = await this.prisma.db.payment.findMany({ where: { id: { in: slice } }, include: { order: { select: { orderNo: true, userId: true, courseTitle: true, status: true } }, refunds: { where: { status: 'COMPLETED' }, select: { amount: true } } } });
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const items = slice.map((id) => byId.get(id)!).map((p) => ({
+      id: p.id, orderId: p.orderId, orderNo: p.order.orderNo, orderStatus: p.order.status, courseTitle: p.order.courseTitle, userId: p.order.userId, tranId: p.tranId,
+      amount: money(p.amount), refunded: money(p.refunds.reduce((s, r) => s.add(r.amount), new Prisma.Decimal(0))), status: p.status, riskLevel: p.riskLevel, riskTitle: p.riskTitle,
+      requiresReview: p.requiresReview, reviewNote: p.reviewNote, failureReason: p.failureReason, initiatedAt: p.initiatedAt, validatedAt: p.validatedAt,
+    }));
+    return { items, page, pageSize, total: ids.length };
+  }
+
+  /** ON_HOLD → VALIDATED (pays the order, DB) or REJECTED (money owed back). DB: REVIEW_REQUIRED, PAYMENT_INVALID_TRANSITION. */
+  async review(ctx: RequestCtx, paymentId: string, decision: 'release' | 'refuse', note: string) {
+    const p = await this.prisma.db.payment.findUnique({ where: { id: paymentId } });
+    if (!p) throw new AppError('NOT_FOUND');
+    await withAudit(
+      this.prisma.db,
+      ctx,
+      (tx) => tx.payment.update({ where: { id: paymentId }, data: { status: decision === 'release' ? 'VALIDATED' : 'REJECTED', reviewedById: ctx.userId, reviewedAt: new Date(), reviewNote: note } }),
+      { action: decision === 'release' ? 'PAYMENT_RELEASED' : 'PAYMENT_REFUSED', reason: note },
+    );
+    return (await this.adminPayments('review', 1, 1000)).items.find((x) => x.id === paymentId) ?? { id: paymentId, status: decision === 'release' ? 'VALIDATED' : 'REJECTED' };
+  }
+
   // ------------------------------------------------------------------ jobs
   /** Every 5 min: attempts pending > 15 min are asked about (lost / late IPN); processing refunds are polled. */
   async reconcile() {

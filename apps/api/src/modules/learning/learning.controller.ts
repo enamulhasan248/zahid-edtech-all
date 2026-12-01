@@ -1,7 +1,9 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Put, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
+import { CourseRole } from '../../common/auth/decorators';
 import { IdPipe } from '../../common/ids';
+import { PageQuery } from '../../common/pagination';
 import { Ctx, type RequestCtx } from '../../common/request-context';
 import { ProgressDto } from './learning.dto';
 import { LearningService } from './learning.service';
@@ -26,5 +28,18 @@ export class LearningController {
   @Throttle({ default: { limit: 120, ttl: 60_000 } }) @Put('progress/:nodeId')
   save(@Ctx() ctx: RequestCtx, @Param('nodeId', IdPipe) nodeId: string, @Body() dto: ProgressDto) {
     return this.learning.saveProgress(ctx, nodeId, dto);
+  }
+}
+
+/** T-09: course teachers see enrollments and completion for their course. */
+@ApiTags('studio')
+@ApiBearerAuth()
+@Controller('courses')
+export class CourseStudentsController {
+  constructor(private readonly learning: LearningService) {}
+
+  @CourseRole('TEACHER') @Get(':courseId/enrollments')
+  students(@Param('courseId', IdPipe) courseId: string, @Query() q: PageQuery) {
+    return this.learning.courseStudents(courseId, q);
   }
 }

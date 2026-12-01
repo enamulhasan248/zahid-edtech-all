@@ -222,6 +222,23 @@ export class CoursesService {
     return this.couponView(c);
   }
 
+  /** A-06: every coupon; platform-wide ones have no course. */
+  async allCoupons(q: { courseId?: string; page: number; pageSize: number }) {
+    const where: Prisma.CouponWhereInput = { deletedAt: null, ...(q.courseId === 'platform' ? { courseId: null } : q.courseId ? { courseId: q.courseId } : {}) };
+    const [rows, total] = await Promise.all([this.prisma.db.coupon.findMany({ where, orderBy: { createdAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize }), this.prisma.db.coupon.count({ where })]);
+    return { items: rows.map((c) => this.couponView(c)), page: q.page, pageSize: q.pageSize, total };
+  }
+
+  /** Platform coupon (courseId null) or a coupon for any course, by a platform admin (DB: COUPON_FORBIDDEN otherwise). */
+  async createAnyCoupon(ctx: RequestCtx, courseId: string | null, d: CouponDto) {
+    if (courseId) return this.createCoupon(ctx, courseId, d);
+    this.checkCoupon(d);
+    const c = await withAudit(this.prisma.db, ctx, (tx) => tx.coupon.create({ data: { ...d, courseId: null, perUserLimit: d.perUserLimit ?? 1, createdById: ctx.userId! } }), { action: 'COUPON_CREATED' }).catch((e) => {
+      throw (e as { code?: string }).code === 'P2002' ? new AppError('DUPLICATE', { fields: { code: 'TAKEN' } }) : e;
+    });
+    return this.couponView(c);
+  }
+
   async updateCoupon(ctx: RequestCtx, couponId: string, d: UpdateCouponDto) {
     const c = await withAudit(this.prisma.db, ctx, (tx) => tx.coupon.update({ where: { id: couponId }, data: d }), { action: 'COUPON_UPDATED' }); // DB: COUPON_IN_USE, COUPON_LIMIT_BELOW_USAGE
     return this.couponView(c);
@@ -246,6 +263,36 @@ export class CoursesService {
     if (!m || m.courseId !== courseId || m.status === 'DELETED') throw new AppError('VALIDATION_FAILED', { fields: { thumbnailMediaId: 'INVALID' } });
     if (m.kind !== 'IMAGE') throw new AppError('MEDIA_KIND_MISMATCH');
     if (m.status !== 'READY') throw new AppError('MEDIA_NOT_READY');
+  }
+
+  // ---- A-03 (platform admin) ----
+  async adminList(q: { status?: 'DRAFT' | 'PUBLISHED' | 'UNPUBLISHED'; deleted?: boolean; q?: string; page: number; pageSize: number }) {
+    const where: Prisma.CourseWhereInput = {
+      status: q.status,
+      deletedAt: q.deleted ? { not: null } : null,
+      ...(q.q && { OR: [{ title: { contains: q.q } }, { slug: { contains: q.q.toLowerCase() } }] }),
+    };
+    const [rows, total] = await Promise.all([
+      this.prisma.db.course.findMany({ where, orderBy: { updatedAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize, include: { courseAdmin: { select: { id: true, fullName: true } }, _count: { select: { enrollments: { where: { status: 'ACTIVE' } } } } } }),
+      this.prisma.db.course.count({ where }),
+    ]);
+    return { items: rows.map((c) => ({ ...this.view(c, 'PLATFORM_ADMIN'), courseAdmin: c.courseAdmin, students: c._count.enrollments })), page: q.page, pageSize: q.pageSize, total };
+  }
+
+  async adminDetail(courseId: string) {
+    const c = await this.prisma.db.course.findUnique({ where: { id: courseId }, include: { courseAdmin: { select: { id: true, fullName: true, email: true } } } });
+    if (!c) throw new AppError('NOT_FOUND');
+    return { ...this.view(c, 'PLATFORM_ADMIN'), courseAdmin: c.courseAdmin, teachers: await this.teachers(courseId) };
+  }
+
+  /** A-03: one UPDATE; the trigger (re)activates the new admin as a teacher; the old admin stays a teacher. */
+  async reassignAdmin(ctx: RequestCtx, courseId: string, userId: string, reason: string) {
+    const c = await this.prisma.db.course.findUnique({ where: { id: courseId } });
+    if (!c) throw new AppError('NOT_FOUND');
+    if (c.courseAdminId !== userId)
+      await withAudit(this.prisma.db, ctx, (tx) => tx.course.update({ where: { id: courseId }, data: { courseAdminId: userId, lockVersion: { increment: 1 } } }), { action: 'COURSE_ADMIN_REASSIGNED', reason }); // DB: INVALID_COURSE_ADMIN
+    await this.access.bust(courseId);
+    return this.adminDetail(courseId);
   }
 
   /** For other modules: invalidate public caches inside their transaction. */

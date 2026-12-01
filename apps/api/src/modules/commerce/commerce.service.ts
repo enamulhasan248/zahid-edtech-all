@@ -113,6 +113,39 @@ export class CommerceService {
     };
   }
 
+  // ---- A-05 (platform admin) ----
+  async adminOrders(q: PageQuery & { status?: string; q?: string; courseId?: string }) {
+    const term = q.q?.trim();
+    const where: Prisma.OrderWhereInput = {
+      ...(q.status && { status: q.status as Prisma.OrderWhereInput['status'] }),
+      courseId: q.courseId,
+      ...(term && { OR: [{ orderNo: { contains: term.toUpperCase() } }, { user: { emailNormalized: { contains: term.toLowerCase() } } }] }),
+    };
+    const [rows, total] = await Promise.all([
+      this.prisma.db.order.findMany({ where, orderBy: { createdAt: 'desc' }, ...skipTake(q), include: { user: { select: { id: true, fullName: true, email: true } }, payments: { orderBy: { initiatedAt: 'desc' }, take: 1, select: { status: true } } } }),
+      this.prisma.db.order.count({ where }),
+    ]);
+    return pageOf(rows.map((o) => ({ id: o.id, orderNo: o.orderNo, status: o.status, user: o.user, courseId: o.courseId, courseTitle: o.courseTitle, totalAmount: money(o.totalAmount), refundedAmount: money(o.refundedAmount), couponCode: o.couponCode, paymentStatus: o.payments[0]?.status ?? null, createdAt: o.createdAt, paidAt: o.paidAt })), total, q);
+  }
+
+  /** W3-10: everything about one order: attempts, refunds, shares, ledger, raw gateway messages. */
+  async adminOrder(id: string) {
+    const base = await this.orderView(id);
+    const o = await this.prisma.db.order.findUniqueOrThrow({ where: { id }, include: { user: { select: { id: true, fullName: true, email: true } }, attributionTouch: { select: { channel: true, utmCampaign: true } } } });
+    const [earnings, ledger, gateway, redemption] = await Promise.all([
+      this.prisma.db.teacherEarning.findMany({ where: { orderId: id }, orderBy: { createdAt: 'asc' } }),
+      this.prisma.db.transactionLog.findMany({ where: { orderId: id }, orderBy: { id: 'asc' } }),
+      this.prisma.db.paymentGatewayEvent.findMany({ where: { paymentId: { in: base.payments.map((p) => p.id) } }, orderBy: { id: 'asc' }, select: { id: true, eventType: true, tranId: true, gatewayStatus: true, amount: true, signatureValid: true, processingOutcome: true, processingError: true, receivedAt: true, payload: true } }),
+      this.prisma.db.couponRedemption.findFirst({ where: { orderId: id } }),
+    ]);
+    return {
+      ...base, user: o.user, attribution: o.attributionTouch, coupon: redemption && { couponId: redemption.couponId, status: redemption.status },
+      earnings: earnings.map((e) => ({ teacherId: e.teacherId, entryType: e.entryType, baseAmount: money(e.baseAmount), sharePercent: e.sharePercent?.toFixed(2) ?? null, amount: money(e.amount), createdAt: e.createdAt })),
+      ledger: ledger.map((l) => ({ id: String(l.id), txnType: l.txnType, debit: l.debitAccount, credit: l.creditAccount, amount: money(l.amount), teacherId: l.teacherId, occurredAt: l.occurredAt })),
+      gatewayEvents: gateway.map((g) => ({ ...g, id: String(g.id), amount: money(g.amount) })),
+    };
+  }
+
   async myOrders(userId: string, q: PageQuery & { status?: string }) {
     const where: Prisma.OrderWhereInput = { userId, ...(q.status && { status: q.status as Prisma.OrderWhereInput['status'] }) };
     const [rows, total] = await Promise.all([

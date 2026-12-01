@@ -34,6 +34,9 @@ export const envSchema = z.object({
   IP_HASH_SECRET: z.string().min(8),
   API_DOCS: bool.default(false),
   SENTRY_DSN: z.string().optional(),
+  /** db.backup target (separate bucket, Object Lock in prod); unset = job skipped. */
+  BACKUP_BUCKET: z.string().optional(),
+  MYSQLDUMP_PATH: z.string().default('mysqldump'),
 });
 
 export type Env = z.infer<typeof envSchema>;
