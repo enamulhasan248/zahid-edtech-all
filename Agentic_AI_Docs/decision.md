@@ -1,0 +1,27 @@
+# Decision log
+Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (approved by the client there).
+
+| ID | Date | Decision | Why | Status |
+|---|---|---|---|---|
+| D-001 | 2026-11-01 | Modular monolith: NestJS 11 API + worker, Next.js web (Arch §1) | Team size, load, deadline | approved (Doc) |
+| D-002 | 2026-11-01 | Frontend: Next.js App Router + TypeScript (Spec §4, Arch §3); version → D-016 | SSR/ISR for ad landing pages | approved (Doc) |
+| D-003 | 2026-11-01 | UI: Tailwind + shadcn/ui on Radix (Plan Ph0, Arch §5) | Fast, accessible, headless | approved (Doc) |
+| D-004 | 2026-11-01 | i18n: next-intl, locale in URL `/en` `/bn`, Noto Sans Bengali (Arch §5) | X-10, ad links keep language | approved (Doc) |
+| D-005 | 2026-11-01 | Forms/data: React Hook Form + Zod + TanStack Query (Spec §4) | Reliable forms, cached calls | approved (Doc) |
+| D-006 | 2026-11-01 | Editor Tiptap (JSON, never HTML); tree DnD dnd-kit + fractional-indexing (Arch §5) | T-03, XSS safety | approved (Doc) |
+| D-007 | 2026-11-01 | REST `/api/v1` + OpenAPI; errors `{code,message,details,requestId}` (Arch §4) | Typed client, translated codes | approved (Doc) |
+| D-008 | 2026-11-01 | Auth: JWT access 15 min in memory; rotating refresh in httpOnly cookie `/api/v1/auth`; 401 → 1 silent refresh (Arch §6) | Security | approved (Doc) |
+| D-009 | 2026-11-01 | DB MySQL 8.4 + Prisma 7; files S3 private + presigned; video via `VideoProvider` port (Spec §3.8 #6) | Client decision | approved (Doc) |
+| D-010 | 2026-11-01 | Repo: pnpm + Turborepo, `apps/web`, `apps/api`, `packages/{db,shared,emails,config}` (Arch §3) | Shared types | approved (Doc) |
+| D-011 | 2026-11-06 | Hidden areas return the normal 404, no 403, no disabled placeholders (Brief §2.6) | Role invisibility | approved (Doc) |
+| D-012 | 2026-11-06 | One login for all roles; redirect by role (Brief W1-11) | Simplicity, no role hints | approved (Doc) |
+| D-013 | 2026-12-01 | Build FE against a typed API client with mock adapters, swap for generated OpenAPI client later | Backend not built yet | proposed |
+| D-014 | 2026-12-01 | Visual base = prototype: its inline palette `C` (pastels + `#f35252`) and status colours win over DS mono red; DS structure kept (radius 0, Archivo + Noto Sans Bengali, 2px rules) | User: follow the prototype | approved |
+| D-015 | 2026-12-01 | Build all Brief NEW items (teachers dir/profile, reviews, earnings, media library, settings, monitoring, request restore, certificate, contact form, cookie notice, print receipt); FE on mocks, DB/API additions flagged for later | User | approved |
+| D-016 | 2026-12-01 | Latest stable: Next.js 16 (16.4.6), React 19, Tailwind 4, next-intl 4; Arch §3 updated | User: most recent stable | approved |
+| D-017 | 2026-12-01 | Create `apps/web` beside root DB package now; move DB to `packages/db` later only with approval | Don't touch DB | approved |
+| D-018 | 2026-12-01 | git init the project root | Commits required | approved |
+| D-019 | 2026-12-01 | Brand "Shikhi" (Latin script) in both locales | User | approved |
+| D-020 | 2026-12-01 | Follow Brief Q1–Q24 defaults until told otherwise | User | approved |
+| D-021 | 2026-12-01 | Prototype is final for design feedback (screenshot notes already applied there) | User | approved |
+| D-022 | 2026-12-01 | Ignore all deadlines / plan dates | User | approved |
