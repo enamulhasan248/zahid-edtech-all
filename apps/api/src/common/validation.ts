@@ -20,7 +20,12 @@ export function fieldErrors(errors: ValidationError[], prefix = ''): Record<stri
     if (names.length) {
       // A custom validator may name its own code via the `context.code` option.
       const custom = Object.values(e.contexts ?? {}).find((c) => typeof c?.code === 'string')?.code as string | undefined;
-      out[path] = custom ?? FIELD_CODE[names.find((n) => FIELD_CODE[n]) ?? ''] ?? 'INVALID';
+      const missing = e.value === undefined || e.value === null || e.value === '';
+      out[path] = names.includes('whitelistValidation')
+        ? 'NOT_ALLOWED'
+        : missing && !names.includes('isOptional')
+          ? 'REQUIRED'
+          : (custom ?? FIELD_CODE[names.find((n) => FIELD_CODE[n]) ?? ''] ?? 'INVALID');
     }
     Object.assign(out, fieldErrors(e.children ?? [], path));
   }

@@ -12,6 +12,8 @@ export const envSchema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_ACCESS_TTL_SECONDS: z.coerce.number().int().default(900),
   REFRESH_TTL_DAYS: z.coerce.number().int().default(30),
+  /** Two tabs refreshing at once: a just-rotated token is accepted for this long (not treated as theft). */
+  REFRESH_REUSE_GRACE_MS: z.coerce.number().int().min(0).default(10_000),
   WEB_ORIGIN: z.url(),
   API_PUBLIC_URL: z.url(),
   WEB_REVALIDATE_URL: z.url().optional(),

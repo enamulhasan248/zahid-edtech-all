@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "nest build",
     "dev": "nest start --watch",
     "dev:worker": "nest start --watch --entryFile worker",
     "start": "node dist/main.js",
@@ -27,7 +27,9 @@
     "@nestjs/platform-express": "^11.2.12",
     "@nestjs/swagger": "^11.4.8",
     "@nestjs/throttler": "^6.8.0",
+    "@node-rs/argon2": "^2.2.2",
     "@shikhi/db": "workspace:*",
+    "@shikhi/emails": "workspace:*",
     "@shikhi/shared": "workspace:*",
     "bullmq": "^5.81.6",
     "class-transformer": "^0.5.1",

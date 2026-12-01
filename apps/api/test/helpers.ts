@@ -9,6 +9,7 @@ import { configureApp } from '../src/bootstrap';
 import type { AuthUser } from '../src/common/request-context';
 import { loadEnv } from '../src/config/env';
 import { PrismaService } from '../src/infra/prisma.service';
+import { RedisService } from '../src/infra/redis';
 
 export interface TestApp {
   app: INestApplication;
@@ -101,3 +102,19 @@ export async function expectMatrix(
   }
   expect(got).toEqual(expected);
 }
+
+/** All test requests share 127.0.0.1, so clear rate-limit counters between tests. */
+export async function resetRateLimits(t: TestApp) {
+  const redis = t.app.get(RedisService).client;
+  const keys = await redis.keys('rl:*');
+  if (keys.length) await redis.del(...keys);
+}
+
+/** The refresh cookie value from a response, or undefined. */
+export function refreshCookie(res: { headers: Record<string, unknown> }) {
+  const raw = ([] as string[]).concat((res.headers['set-cookie'] as string[] | undefined) ?? []);
+  const c = raw.find((h) => h.startsWith('shikhi_rt='));
+  return c ? { value: decodeURIComponent(c.split(';')[0].slice('shikhi_rt='.length)), header: c } : undefined;
+}
+
+export const bearer = (token: string) => ({ authorization: `Bearer ${token}` });

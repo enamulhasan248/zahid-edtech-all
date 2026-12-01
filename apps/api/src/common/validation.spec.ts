@@ -3,20 +3,21 @@ import { loadEnv } from '../config/env';
 import { pickLocale } from './request-context.middleware';
 import { fieldErrors } from './validation';
 
-const err = (property: string, constraints: Record<string, string>, children: ValidationError[] = []) =>
-  Object.assign(new ValidationError(), { property, constraints, children });
+const err = (property: string, constraints: Record<string, string>, value: unknown, children: ValidationError[] = []) =>
+  Object.assign(new ValidationError(), { property, constraints, value, children });
 
 describe('fieldErrors', () => {
   it('maps constraints to field codes, nested paths with dots', () => {
     expect(
       fieldErrors([
-        err('email', { isEmail: 'x' }),
-        err('password', { minLength: 'x' }),
-        err('status', { whitelistValidation: 'x' }),
-        err('title', { isNotEmpty: 'x', maxLength: 'y' }),
-        Object.assign(new ValidationError(), { property: 'options', children: [err('0', {}, [err('label', { isDefined: 'x' })])] }),
+        err('email', { isEmail: 'x' }, 'x'),
+        err('password', { minLength: 'x' }, 'short'),
+        err('status', { whitelistValidation: 'x' }, 'PAID'),
+        err('title', { maxLength: 'y', isNotEmpty: 'x' }, ''),
+        err('reason', { isString: 'x', maxLength: 'y' }, undefined),
+        Object.assign(new ValidationError(), { property: 'options', children: [err('0', {}, {}, [err('label', { isDefined: 'x' }, undefined)])] }),
       ]),
-    ).toEqual({ email: 'INVALID', password: 'TOO_SHORT', status: 'NOT_ALLOWED', title: 'REQUIRED', 'options.0.label': 'REQUIRED' });
+    ).toEqual({ email: 'INVALID', password: 'TOO_SHORT', status: 'NOT_ALLOWED', title: 'REQUIRED', reason: 'REQUIRED', 'options.0.label': 'REQUIRED' });
   });
 });
 

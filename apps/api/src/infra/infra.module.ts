@@ -1,15 +1,17 @@
 import { Global, Module, type DynamicModule } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
 import { ENV, type Env } from '../config/env';
 import { PrismaService } from './prisma.service';
 import { RedisService } from './redis';
 
-/** Env, Prisma and Redis for both processes. Tests pass their own env. */
+/** Env, Prisma, Redis and JWT signing for both processes. Tests pass their own env. */
 @Global()
 @Module({})
 export class InfraModule {
   static forRoot(env: Env): DynamicModule {
     return {
       module: InfraModule,
+      imports: [JwtModule.register({ global: true, secret: env.JWT_ACCESS_SECRET, signOptions: { expiresIn: env.JWT_ACCESS_TTL_SECONDS } })],
       providers: [{ provide: ENV, useValue: env }, PrismaService, RedisService],
       exports: [ENV, PrismaService, RedisService],
     };

@@ -1,6 +1,5 @@
 import { Module, type DynamicModule, type MiddlewareConsumer, type NestModule } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
-import { JwtModule } from '@nestjs/jwt';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { CourseAccessService } from './common/auth/course-access.service';
 import { CourseRoleGuard } from './common/auth/course-role.guard';
@@ -14,12 +13,17 @@ import { HealthController } from './health/health.controller';
 import { InfraModule } from './infra/infra.module';
 import { RedisService } from './infra/redis';
 import { QueueModule } from './jobs/queue.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { SettingsModule } from './modules/settings/settings.module';
+import { UsersModule } from './modules/users/users.module';
 import { PortsModule } from './ports/ports.module';
 
 type Imports = NonNullable<DynamicModule['imports']>;
 
 /** Domain modules shared by the API and the worker (added slice by slice). */
-export const DOMAIN_MODULES: Imports = [];
+export const DOMAIN_MODULES: Imports = [SettingsModule, NotificationsModule, UsersModule, AnalyticsModule, AuthModule];
 
 /** HTTP process. Guards run in the pipeline order of Arch §4: throttle → JWT → roles → course role. */
 @Module({})
@@ -31,7 +35,6 @@ export class AppModule implements NestModule {
         InfraModule.forRoot(env),
         PortsModule,
         QueueModule,
-        JwtModule.register({ global: true, secret: env.JWT_ACCESS_SECRET, signOptions: { expiresIn: env.JWT_ACCESS_TTL_SECONDS } }),
         ThrottlerModule.forRootAsync({
           inject: [RedisService],
           useFactory: (redis: RedisService) => ({
