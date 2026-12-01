@@ -54,6 +54,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 
 ## SSLCommerz (X-01, X-02) — raw message stored first, `verify_sign` checked, validation API called, store password stripped
 - `POST /payments/sslcommerz/ipn` | GW | form → 200 | shared idempotent handler; `PAYMENT_AMOUNT_MISMATCH` | X-01 · A
+- `GET /payments/stub/checkout?tran_id` | Pub, `PAYMENT_GATEWAY=stub` and not production | → HTML stand-in for the hosted page (Pay / Fail / Cancel post the gateway's form) | 404 otherwise | X-01 local · P (D-038)
 - `POST /payments/sslcommerz/success\|fail\|cancel` | Pub (browser POST from gateway page) | form → 303 `WEB_ORIGIN/{locale}/checkout/result?order=` | same handler for success; fail/cancel only mark attempt | X-01, X-02 · A
 
 ## Studio — courses (T-02, CA-01…CA-04, T-09)
@@ -102,7 +103,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `POST /admin/refunds/:id/complete\|cancel` (Idem) | `{externalReference}` (manual) | `REFUND_INVALID_TRANSITION` | A-06 · P
 - `GET/POST /admin/coupons` · `PATCH /admin/coupons/:id` | platform/any-course coupon, pause/resume | `COUPON_*` | A-06 · P
 - `GET/POST /admin/revenue-shares` | `{courseId,teacherId,sharePercent,effectiveFrom}` (closes previous) | `REVENUE_SHARE_OVERLAP`, `_OVER_100`, `_NOT_A_TEACHER` | A-08 · A
-- `GET /admin/payouts` (`v_teacher_balances`) · `POST /admin/payouts` (Idem) · `POST /admin/payouts/:id/cancel` · `POST /admin/earnings/adjustments` | `PAYOUT_EXCEEDS_BALANCE`, `EARNING_ADJUSTMENT_FORBIDDEN` | A-08 · A
+- `GET /admin/payouts` (`v_teacher_balances`) · `GET /admin/payouts/teachers/:id` (shares, earnings, payouts) · `POST /admin/payouts` (Idem) · `POST /admin/payouts/:id/cancel` · `POST /admin/earnings/adjustments` | `PAYOUT_EXCEEDS_BALANCE`, `EARNING_ADJUSTMENT_FORBIDDEN` | A-08 · A
 - `GET /admin/ledger` | → balances, reconciliation, entries | — | A-08, X-01 · P
 - `GET/POST /admin/ad-spend` · `PATCH/DELETE /admin/ad-spend/:id` | `{spendDate,channel,campaign,amount,note}` | — | #5 · A
 - `GET /admin/analytics/{overview,acquisition,courses,sales,engagement}` | `?from&to&courseId` → metric series (map in `requirements-trace.md`) | — | A-07, #1–#12 · A
