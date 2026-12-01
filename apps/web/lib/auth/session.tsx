@@ -1,0 +1,88 @@
+'use client'
+
+import { useQueryClient } from '@tanstack/react-query'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react'
+import { onAccessTokenChange, refreshSession, setAccessToken } from '@/lib/api/client'
+import * as authApi from '@/lib/api/endpoints/auth'
+import type { AuthUser } from '@/lib/api/types'
+
+export type SessionStatus = 'loading' | 'anonymous' | 'authenticated'
+
+interface SessionValue {
+  status: SessionStatus
+  user: AuthUser | null
+  login: (email: string, password: string) => Promise<AuthUser>
+  logout: () => Promise<void>
+  /** Re-read the user after profile or password changes. */
+  reload: () => Promise<void>
+}
+
+const SessionContext = createContext<SessionValue | null>(null)
+
+export function SessionProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient()
+  const [user, setUser] = useState<AuthUser | null>(null)
+  const [status, setStatus] = useState<SessionStatus>('loading')
+
+  const signedOut = useCallback(() => {
+    setUser(null)
+    setStatus('anonymous')
+    queryClient.clear()
+  }, [queryClient])
+
+  const reload = useCallback(async () => {
+    const me = await authApi.getMe()
+    setUser(me)
+    setStatus('authenticated')
+  }, [])
+
+  // Restore the session from the refresh cookie on first load (access token is memory-only).
+  useEffect(() => {
+    let cancelled = false
+    refreshSession()
+      .then((ok) => (ok ? reload() : signedOut()))
+      .catch(() => !cancelled && signedOut())
+    return () => {
+      cancelled = true
+    }
+  }, [reload, signedOut])
+
+  // A failed silent refresh anywhere clears the token: treat it as signed out.
+  useEffect(() => onAccessTokenChange((token) => token === null && signedOut()), [signedOut])
+
+  const login = useCallback(async (email: string, password: string) => {
+    const { accessToken, user: u } = await authApi.login(email, password)
+    setAccessToken(accessToken)
+    setUser(u)
+    setStatus('authenticated')
+    return u
+  }, [])
+
+  const logout = useCallback(async () => {
+    try {
+      await authApi.logout()
+    } finally {
+      setAccessToken(null)
+    }
+  }, [])
+
+  const value = useMemo(
+    () => ({ status, user, login, logout, reload }),
+    [status, user, login, logout, reload],
+  )
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
+}
+
+export function useSession() {
+  const ctx = useContext(SessionContext)
+  if (!ctx) throw new Error('useSession must be used inside <SessionProvider>')
+  return ctx
+}

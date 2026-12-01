@@ -17,6 +17,7 @@ export interface MockUser {
   fullName: string
   role: UserRole
   status: UserStatus
+  statusReason?: string | null
   preferredLocale: Locale
   emailVerifiedAt: string | null
   mustChangePassword: boolean
@@ -87,7 +88,7 @@ const teacher = (id: string, fullName: string, headline: string, bio: string) =>
   user(id, fullName, 'TEACHER', { headline, bio })
 
 export const users: MockUser[] = [
-  user('u-admin', 'Imran Chowdhury', 'PLATFORM_ADMIN'),
+  user('u-admin', 'Imran Chowdhury', 'PLATFORM_ADMIN', { email: 'admin@shikhi.example' }),
   teacher(
     'u-t1',
     'Nusrat Jahan',
@@ -129,6 +130,33 @@ export const users: MockUser[] = [
     'Rakib Hasan',
   ].map((n, i) => user(`u-s${i + 2}`, n, 'STUDENT')),
 ]
+
+// State variants for demos: an unverified student (can log in, can't buy) and a suspended one.
+Object.assign(
+  users.find((u) => u.fullName === 'Rakib Hasan')!,
+  { emailVerifiedAt: null },
+)
+Object.assign(
+  users.find((u) => u.fullName === 'Sabbir Khan')!,
+  {
+    status: 'SUSPENDED',
+    statusReason: 'Account sharing',
+  },
+)
+
+/** Shown on the login page in mock mode only (D-025). */
+export const DEMO_ACCOUNTS = [
+  { role: 'student', email: 'ayesha@shikhi.example' },
+  { role: 'teacher', email: 'tanvir@shikhi.example' },
+  { role: 'courseAdmin', email: 'nusrat@shikhi.example' },
+  { role: 'admin', email: 'admin@shikhi.example' },
+] as const
+
+/** Mock refresh "cookie" (browser only); the real one is httpOnly and invisible to JS. */
+export const MOCK_SESSION_KEY = 'shikhi.mock.session'
+
+/** Login throttling state (DB: users.failed_login_count / locked_until; 5 fails → 15 min). */
+export const loginFailures = new Map<string, { count: number; lockedUntil: number | null }>()
 
 const doc = (...paragraphs: string[]): RichText => ({
   type: 'doc',

@@ -12,7 +12,7 @@ const config = createJestConfig({
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
 })
 
-export default async () => {
+async function jestConfig() {
   const resolved = await config()
   return {
     ...resolved,
@@ -22,3 +22,5 @@ export default async () => {
     ],
   }
 }
+
+export default jestConfig
