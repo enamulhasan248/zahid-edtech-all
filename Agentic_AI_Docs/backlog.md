@@ -11,7 +11,7 @@ Status: todo / doing / done / blocked. Pages → `frontend-spec.md`. NEW items a
 | FE-005 | next-intl: `[locale]` routing en/bn, middleware, message files, LanguageSwitcher | FE-003 | done |
 | FE-006 | Format utils: money (BDT/৳), dates (Asia/Dhaka), numbers + unit self-check | FE-005 | done |
 | FE-007 | API layer: types from db-summary, `ApiError`, client with auth/refresh/idempotency, mock mode switch | FE-003 | todo |
-| FE-008 | Mock fixtures (5 courses, outline, teachers, students, orders) + mock endpoints for public catalog | FE-007 | todo |
+| FE-008 | Mock fixtures (5 courses, outline, teachers, students, orders) + mock endpoints for public catalog | FE-007 | done |
 | FE-009 | Query provider, error-code → i18n map (all DB codes), toast/banner system | FE-005, FE-007 | todo |
 | FE-010 | Auth session context (in-memory token, role, course roles), `<Can>`, role-aware 404 guard per route group | FE-007 | todo |
 

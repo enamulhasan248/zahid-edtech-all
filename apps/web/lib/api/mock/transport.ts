@@ -61,21 +61,23 @@ export async function mockTransport(req: TransportRequest): Promise<TransportRes
       route.keys.map((k, i) => [k, decodeURIComponent(match[i + 1])]),
     )
     try {
-      // structuredClone: callers must never mutate mock state through a response.
       const body = await route.handler({
         params,
         query: req.query,
-        body: req.body,
+        // JSON round-trips mimic the wire: callers can't share or mutate mock state.
+        body: req.body === undefined ? undefined : JSON.parse(JSON.stringify(req.body)),
         userId,
         headers: req.headers,
       })
       return {
         status: body === undefined ? 204 : 200,
-        body: body === undefined ? null : structuredClone(body),
+        body: body === undefined ? null : JSON.parse(JSON.stringify(body)),
       }
     } catch (e) {
       if (e instanceof ApiError) return { status: e.status, body: e.toJSON() }
-      throw e
+      // A bug in a mock handler is a server error, not a network failure.
+      console.error(`[mock] ${req.method} ${req.path} crashed`, e)
+      return { status: 500, body: { code: 'INTERNAL_ERROR', message: String(e) } }
     }
   }
   return {
