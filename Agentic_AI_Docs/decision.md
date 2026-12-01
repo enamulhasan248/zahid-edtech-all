@@ -42,3 +42,4 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-038 | 2026-12-02 | SSLCommerz real integration later: build `PaymentGateway` port + stub/fixture adapter only; allowlist question parked | User | approved |
 | D-039 | 2026-12-02 | FE fixes: Idempotency-Key per user action, `/api/revalidate` route, missing error codes | Contract mismatches 2, 4, 6 | approved |
 | D-040 | 2026-12-02 | Local S3 stand-in = SeaweedFS 4.56 (`s3` service, :8333) instead of MinIO | MinIO images no longer pullable from Docker Hub / quay | approved (follows D-035) |
+| D-041 | 2026-12-02 | `packages/db/prisma/migrations` = init (migrate diff) + rules (001) + audit_triggers (002) snapshots; `pnpm db:setup` creates DB + `migrate deploy`. Later schema changes = new migrations | Dev DB + staging/prod deploys | approved |

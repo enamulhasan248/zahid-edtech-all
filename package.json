@@ -4,7 +4,8 @@
   "scripts": {
     "build": "turbo run build",
     "check": "turbo run check",
-    "test:db": "pnpm --filter @shikhi/db test:db"
+    "test:db": "pnpm --filter @shikhi/db test:db",
+    "db:setup": "pnpm --filter @shikhi/db db:setup"
   },
   "devDependencies": {
     "turbo": "^2"
