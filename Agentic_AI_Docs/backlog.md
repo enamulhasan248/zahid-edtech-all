@@ -122,10 +122,10 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 | BE-3.2 | `GET /nodes/:id`, `GET /media/:id/url` (fn_can_access_node, access log, signed URL/token) | done |
 | BE-3.3 | Progress PUT (highest wins), `/me/courses`, `/me/courses/:id/progress` | done |
 | BE-3.4 | Quiz taking: start / resume, save answers, submit + grade, attempts | done |
-| BE-4.1 | Idempotency interceptor (Redis 24 h); `POST /coupons/check`, `POST /orders` (0 BDT), `GET /me/orders`, `GET /orders/:id` | todo |
-| BE-4.2 | SSLCommerz adapter (sandbox + fixtures), `/orders/:id/pay`, IPN + success/fail/cancel shared handler | todo |
-| BE-4.3 | Jobs: `orders.expire`, `payments.reconcile`; receipt email (dedupe) | todo |
-| BE-4.4 | Refunds: create, gateway refund + status poll, manual complete, cancel; refund email | todo |
+| BE-4.1 | Idempotency interceptor (Redis 24 h); `POST /coupons/check`, `POST /orders` (0 BDT), `GET /me/orders`, `GET /orders/:id` | done |
+| BE-4.2 | SSLCommerz adapter (sandbox + fixtures), `/orders/:id/pay`, IPN + success/fail/cancel shared handler | done |
+| BE-4.3 | Jobs: `orders.expire`, `payments.reconcile`; receipt email (dedupe) | done |
+| BE-4.4 | Refunds: create, gateway refund + status poll, manual complete, cancel; refund email | done |
 | BE-5.1 | Admin courses: reassign admin, restore nodes, enrollments grant / revoke, T-09 enrollments view | todo |
 | BE-5.2 | Admin orders, payments review (release / refuse), refunds list, admin coupons | todo |
 | BE-5.3 | Revenue shares, payouts, adjustments, ledger, `/studio/earnings` | todo |

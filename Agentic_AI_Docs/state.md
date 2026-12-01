@@ -2,7 +2,7 @@
 Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 3 — Slices 0–3 DONE. Next: Slice 4 (orders, coupons, payments, refunds). Frontend paused after FE-010 (next FE-011).
+Backend Phase 3 — Slices 0–4 DONE. Next: Slice 5 (admin, payouts, analytics, audit). Frontend paused after FE-010 (next FE-011).
 
 ## Done
 - FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
@@ -13,6 +13,7 @@ Backend Phase 3 — Slices 0–3 DONE. Next: Slice 4 (orders, coupons, payments,
 - Slice 1 (BE-1.1…1.5): auth (sessions, rotation, lockout, verify/reset), /me, admin users + teachers, touch, auth emails; migrations + `pnpm db:setup` (D-041); emails package (D-042). 38 unit + 41 API tests.
 - Slice 2 (BE-2.1…2.6): courses, teachers, coupons, content tree + drafts + publish/delete, media uploads + webhook + cleanup, quiz builder, cache invalidation via outbox. 43 unit + 60 API tests.
 - Slice 3 (BE-3.1…3.4): catalog + outline cache + search log + teachers, lesson view + signed media URLs (fn_can_access_node), public image redirect (D-043), progress, quiz taking. 44 unit + 70 API tests.
+- Slice 4 (BE-4.1…4.4): idempotency, coupon check, orders, payments via stub gateway (stateless val_id), IPN/redirect handler, reconcile + expire jobs, refunds (manual + gateway), receipt / refund / review emails. Payment scenario suite green incl. ledger reconciliation. 46 unit + 83 API tests.
 
 ## How to run
 - Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
@@ -21,6 +22,8 @@ Backend Phase 3 — Slices 0–3 DONE. Next: Slice 4 (orders, coupons, payments,
 - Windows: `python3` is the Store stub; scripts use `python`. Don't kill node by image name (VS Code uses node); use `timeout`.
 
 ## Key facts
+- `payment_gateway_events`: raw columns + `signature_valid` frozen at insert (trg_pge_bu); only processing columns / payment_id update later.
+- Gateway validation runs inline in the IPN / redirect request (not queued); failures are picked up by `payments.reconcile`.
 - Prisma 7 errors: SIGNAL text in `meta.driverAdapterError.cause.originalMessage`; duplicate key = P2002 (no "Duplicate entry"); handled in `apps/api/src/common/errors.ts`.
 - `packages/db` build uses `rewriteRelativeImportExtensions` (generated client imports `.ts`).
 - OpenAPI: `pnpm --filter @shikhi/api build && node dist/openapi.js` → `apps/api/openapi.json` (no contract paths yet).
@@ -29,7 +32,7 @@ Backend Phase 3 — Slices 0–3 DONE. Next: Slice 4 (orders, coupons, payments,
 - Nothing.
 
 ## Next step (exact)
-BE-4.1: idempotency interceptor (Redis 24 h), `POST /coupons/check`, `POST /orders` (0 BDT paid at once, attribution touch), `GET /me/orders`, `GET /orders/:id`. Then BE-4.2…4.4 (stub gateway, D-038).
+BE-5.1: admin courses (reassign admin, restore nodes, list/detail), enrollments grant / revoke, T-09 course enrollments. Then BE-5.2…5.6.
 
 ## Open questions / blockers
 - To confirm with user: D-042 (plain TS emails), D-043 (public image redirect).
