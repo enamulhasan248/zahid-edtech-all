@@ -43,3 +43,4 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-039 | 2026-12-02 | FE fixes: Idempotency-Key per user action, `/api/revalidate` route, missing error codes | Contract mismatches 2, 4, 6 | approved |
 | D-040 | 2026-12-02 | Local S3 stand-in = SeaweedFS 4.56 (`s3` service, :8333) instead of MinIO | MinIO images no longer pullable from Docker Hub / quay | approved (follows D-035) |
 | D-041 | 2026-12-02 | `packages/db/prisma/migrations` = init (migrate diff) + rules (001) + audit_triggers (002) snapshots; `pnpm db:setup` creates DB + `migrate deploy`. Later schema changes = new migrations | Dev DB + staging/prod deploys | approved |
+| D-042 | 2026-12-02 | `packages/emails`: plain TS templates (en+bn, inline HTML) instead of React Email; welcome email has no temp password (shown once to admin); link tokens minted in the worker so no secret sits in outbox | Fewer deps; no secrets in DB | approved (deviation noted to user) |
