@@ -2,9 +2,23 @@ import nextJest from 'next/jest.js'
 
 const createJestConfig = nextJest({ dir: './' })
 
-export default createJestConfig({
+// ESM-only packages Jest must transform (pnpm keeps them under node_modules/.pnpm/<name>@…).
+const ESM = ['next-intl', 'use-intl', '@formatjs', '@schummar', 'icu-minify', 'intl-messageformat']
+
+const config = createJestConfig({
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
   testPathIgnorePatterns: ['/node_modules/', '/.next/'],
 })
+
+export default async () => {
+  const resolved = await config()
+  return {
+    ...resolved,
+    transformIgnorePatterns: [
+      `/node_modules/(?!(\\.pnpm/)?(${ESM.join('|')}))`,
+      '^.+\\.module\\.(css|sass|scss)$',
+    ],
+  }
+}
