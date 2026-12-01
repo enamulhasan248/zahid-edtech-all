@@ -8,7 +8,7 @@ import { loadEnv } from './config/env';
 
 async function main() {
   const env = loadEnv();
-  const app = await NestFactory.create(AppModule.forRoot(env), { logger: false });
+  const app = await NestFactory.create(AppModule.forRoot(env), { logger: false, rawBody: true });
   configureApp(app, env);
   writeFileSync('openapi.json', JSON.stringify(openApiDocument(app), null, 2) + '\n');
   await app.close();

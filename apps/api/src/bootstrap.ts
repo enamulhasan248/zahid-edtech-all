@@ -1,4 +1,5 @@
 import { type INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule, type OpenAPIObject } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import type { Express } from 'express';
@@ -12,6 +13,7 @@ export function configureApp(app: INestApplication, env: Env) {
   const http = app.getHttpAdapter().getInstance() as Express;
   http.set('trust proxy', env.TRUST_PROXY); // real client IP behind Caddy (number of proxy hops)
   http.disable('x-powered-by');
+  (app as NestExpressApplication).useBodyParser('json', { limit: '1mb' }); // lesson bodies (Tiptap JSON)
   app.use(cookieParser());
   app.setGlobalPrefix(API_PREFIX, { exclude: ['healthz', 'readyz'] });
   app.useGlobalPipes(validationPipe);

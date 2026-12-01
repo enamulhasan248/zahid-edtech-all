@@ -26,7 +26,7 @@ export async function createTestApp(o: { controllers?: Type[]; imports?: Type[] 
     imports: [AppModule.forRoot(env, o.imports ?? [])],
     controllers: o.controllers ?? [],
   }).compile();
-  const app = moduleRef.createNestApplication({ logger: ['error'] });
+  const app = moduleRef.createNestApplication({ logger: ['error'], rawBody: true });
   configureApp(app, env);
   await app.init();
   const jwt = app.get(JwtService);
