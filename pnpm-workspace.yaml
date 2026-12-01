@@ -9,3 +9,5 @@ allowBuilds:
   unrs-resolver: false
   '@parcel/watcher': false
   '@swc/core': false
+  '@scarf/scarf': false
+  msgpackr-extract: false
