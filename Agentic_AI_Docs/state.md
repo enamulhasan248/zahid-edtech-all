@@ -1,36 +1,41 @@
 # State
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 2 (plan) — waiting for the user's approval of the backend plan. Frontend paused after FE-010 (next FE task FE-011).
+Backend Phase 3 — Slice 0 (Foundation) DONE. Next: Slice 1 (auth, users, roles). Frontend paused after FE-010 (next FE-011).
 
 ## Done
-- Frontend FE-001…FE-010 on `main` (see backlog §0). Check: `pnpm --filter @shikhi/web check` green.
-- Backend Phase 0: source docs read; DB verified on live MySQL 8.4 — **101/101 edge-case tests pass** (`bash tools/test-db.sh`) after D-032 (collation `utf8mb4_unicode_ci`) and D-033 (Windows-portable script). Commit `0f83d82`.
-- Backend Phase 1: context files `backend-spec.md`, `api-contract.md`, `error-codes.md`, `requirements-trace.md`; `db-summary.md` + routines/views; backlog §6 BE-0.1…BE-6.3.
+- FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
+- DB verified live: 101/101 (`pnpm test:db`), after D-032 collation + D-033 portable script.
+- Repo: DB moved to `packages/db` (D-034), `packages/shared` (codes + status table + DTO types), Turborepo, compose Redis / S3 (SeaweedFS, D-040) / Mailpit.
+- Slice 0 (BE-0.1…0.6): `apps/api` pipeline, ports + stubs, health, worker (queues, registry, scheduler, outbox relay). 14 unit + 16 API tests; `pnpm check` (turbo) 4/4 green.
 
-## Key facts for backend sessions
-- DB package still at repo ROOT: `prisma/`, `prisma.config.ts`, `src/db/with-audit.ts`, `src/generated/prisma` (gitignored), `test/`, `tools/` (D-017).
-- Local MySQL: `docker compose up -d --wait mysql` → `127.0.0.1:3307`, root/root; test DB `edtech_test` (recreated by the suite).
-- Windows: `python3` is the Store stub; scripts use `python`.
-- Web calls today: `/auth/login|refresh|logout`, `/me`, `/courses`, `/search`, `/courses/:slug[/outline]`, `/teachers[/:id]`; refresh sends `x-requested-with: shikhi-web`.
+## How to run
+- Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
+- API checks: `pnpm --filter @shikhi/api check` (rebuilds `edtech_api_test`; `API_TEST_REUSE_DB=1` skips). Whole repo: `pnpm check`.
+- Build order: `@shikhi/db` and `@shikhi/shared` build to `dist/` first (turbo `^build`).
+- Windows: `python3` is the Store stub; scripts use `python`. Don't kill node by image name (VS Code uses node); use `timeout`.
+
+## Key facts
+- Prisma 7 errors: SIGNAL text in `meta.driverAdapterError.cause.originalMessage`; duplicate key = P2002 (no "Duplicate entry"); handled in `apps/api/src/common/errors.ts`.
+- `packages/db` build uses `rewriteRelativeImportExtensions` (generated client imports `.ts`).
+- OpenAPI: `pnpm --filter @shikhi/api build && node dist/openapi.js` → `apps/api/openapi.json` (no contract paths yet).
 
 ## In progress
-- Nothing. Plan presented; awaiting approval.
+- Nothing.
 
 ## Next step (exact)
-On approval: BE-0.1 (`packages/shared`, DB package wiring per the approved option), then BE-0.2.
+BE-1.1: passwords (argon2id + common list), access JWT, refresh cookie + sessions with family rotation / reuse detection. Then BE-1.2…1.5.
 
 ## Open questions / blockers
-- Approval needed: backend plan + `api-contract.md` mismatches (P endpoints, items 1–7) + new code `IDEMPOTENCY_IN_PROGRESS`.
-- External, not blocking (stubs/sandbox): video host (Bunny/Cloudflare), email provider (SES/Resend), SSLCommerz sandbox credentials, domain.
-- FE follow-ups from contract: Idempotency-Key per user action; `/api/revalidate` route; 4 missing error codes.
+- Ask: local dev DB `edtech` + `packages/db/prisma/migrations` (init, rules, audit_triggers as the DB README describes) — needs approval (touches packages/db/prisma).
+- External (stubs in place): video host, email provider, SSLCommerz (later, D-038), domain.
 - Bangla brand name (D-019); Bangla error copy draft (Brief Q10).
-- Needs BE/DB later (D-015 NEW): teacher headline, reviews, restore requests, certificates, contact messages.
+- Needs DB later (D-015 NEW): teacher headline, reviews, restore requests, certificates, contact messages.
 
 ## Doc inconsistencies noted (not edited)
 - Spec header v0.1 vs filename v1.1; Spec §6 says schema TBD but DB is done.
 - V-05 verification at register vs DB at purchase (Q5 default: login allowed, buy blocked).
 - Plan's `docs/decisions.md` → here `Agentic_AI_Docs/decision.md`. DB has `TRUE_FALSE` quiz type.
-- Prompt says "IP allowlist on the gateway routes": only the IPN comes from SSLCommerz IPs; success/fail/cancel are browser POSTs.
-- `mapDbError()` status table (with-audit.ts) covers ~30 codes; others default 422 (e.g. `NOT_ENROLLED` should be 403) → replaced by shared table.
+- Only the IPN comes from SSLCommerz IPs; success/fail/cancel are browser POSTs (parked, D-038).
+- `mapDbError()` built-in status table unused by the API (shared table wins); file left unchanged.

@@ -1,5 +1,5 @@
-# Error codes → HTTP → translation key — source: `prisma/sql/001_rules.sql` SIGNALs (139) + Arch §4 Errors (API codes)
-Body always `{ code, message, details, requestId }`. Translation key = `errors.<CODE>` in `apps/web/messages/{en,bn}.json`; code list + status table move to `packages/shared/src/error-codes.ts` (one table, used by the API filter and the web). DB message format `"CODE: detail"`, parsed by `mapDbError()` (`src/db/with-audit.ts`); its built-in status table is replaced by the shared one.
+# Error codes → HTTP → translation key — source: `packages/db/prisma/sql/001_rules.sql` SIGNALs (139) + Arch §4 Errors (API codes)
+Body always `{ code, message, details, requestId }`. Translation key = `errors.<CODE>` in `apps/web/messages/{en,bn}.json`; code list + status table move to `packages/shared/src/error-codes.ts` (one table, used by the API filter and the web). DB message format `"CODE: detail"`, parsed in `apps/api/src/common/errors.ts` (`toErrorResponse`: adapter `cause.originalMessage` → `mapDbError()` from `packages/db`); status from `packages/shared` (done).
 Rules: duplicate key (1062) → 409 `DUPLICATE`; CHECK (3819) → 422 `INVALID_DATA`; FK (1452) → 422 `INVALID_DATA`; unknown → 500 `INTERNAL_ERROR` + Sentry. Codes in the **500 (bug)** row mean the API tried something the DB forbids: answer 500 with the code kept, alert Sentry.
 
 ## API-level (Arch §4, D-030)

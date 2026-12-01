@@ -39,14 +39,14 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | X-01 | todo | payments | `/orders/:id/pay`, `/payments/sslcommerz/*`, `payments.reconcile` | | 4 |
 | X-02 | todo | payments (DB) | IPN / success handler → DB `VALIDATED` → enrollment; `PURCHASE_NOT_PAID` | | 4 |
 | X-03 | todo | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | | 2, 3 |
-| X-04 | todo | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard`, ownership; role × route matrix test | | 0–6 |
+| X-04 | doing | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/pipeline.api.ts`, `src/common/guards.spec.ts` | 0–6 |
 | X-05 | n/a BE | — | web only | — | — |
 | X-06 | todo | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | | 1, 4 |
 | X-07 | todo | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | | 1, 4 |
-| X-08 | todo | audit | `withAudit()` ctx on every write; history endpoints | | 0, 5 |
-| X-09 | todo | infra | HTTPS (Caddy), `db.backup` 02:00, `/readyz` | | 5, 6 |
+| X-08 | doing | audit | `withAudit()` ctx (`@Ctx()`) on every write + lint rule; history endpoints | | 0, 5 |
+| X-09 | doing | infra | `/healthz` `/readyz` (done); HTTPS (Caddy), `db.backup` 02:00 | `test/health.api.ts` | 5, 6 |
 | X-10 | todo | all | `preferred_locale` emails, utf8mb4, locale middleware | | 0–6 |
-| X-11 | todo | notifications | `MessageChannel` port (email adapter; SMS slot) | | 0, 1 |
+| X-11 | doing | notifications | `MessageChannel` port + SMTP adapter (done); templates + sends in slice 1 | | 0, 1 |
 
 ## Analytics (Spec §3.6; sources Arch §8)
 | # | Status | Endpoint (`/admin/analytics/…`) | Source | Test | Slice |

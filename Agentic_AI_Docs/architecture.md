@@ -15,13 +15,13 @@ Decisions behind these choices: `decision.md` D-001…D-012.
 | Jobs | BullMQ on Redis + DB outbox | Arch §9 |
 | Tests | Jest, Supertest, Playwright (Chromium + mobile WebKit, en + bn) | Arch §12 |
 
-## Target repo layout (Arch §3) — not yet created
+## Repo layout (Arch §3)
 ```
 apps/web/app/[locale]/(public|learn|studio|admin)/   messages/en.json bn.json   lib/api/
 apps/api/src/{main.ts,worker.ts,modules/*}
 packages/{db,shared,emails,config}
 ```
-Current disk: the DB package sits at project ROOT (`prisma/`, `src/db/`, `test/`, `tools/`). `apps/web` is created beside it; moving the DB into `packages/db` waits for separate approval (D-017).
+On disk: `apps/web`, `apps/api`, `packages/db` (moved unchanged, D-034), `packages/shared`; `packages/emails` comes with slice 1; `infra/local` holds local service config.
 
 ## Web route groups (Arch §5, all under `/[locale]`)
 | Group | Routes | Rendering |

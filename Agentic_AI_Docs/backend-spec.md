@@ -18,7 +18,7 @@ NestJS 11 modular monolith. One codebase, one image: `apps/api/src/main.ts` (HTT
 | notifications | notification_logs, notification_suppressions, outbox_events | X-07, X-11 |
 | audit | audit_logs (read only) | CA-04, X-08 |
 | settings | platform_settings | admin policy values (W3-22) |
-Infra (not domain modules): `config`, `prisma`, `redis`, `queue`, `health`, `common` (pipeline pieces), `ports`.
+Code: `apps/api/src/{config,infra,common,ports,health,jobs,modules}`; `main.ts` / `worker.ts`; domain modules listed in `DOMAIN_MODULES` (`app.module.ts`). Tests: unit `src/**/*.spec.ts`, API `test/*.api.ts` (helpers: `createTestApp`, `personas`, `expectMatrix`).
 
 ## Layering (Arch §4)
 Controller (HTTP, DTO, guards, OpenAPI; no Prisma) → Service (use case; opens `withAudit()` for every write) → Repository (thin Prisma; raw SQL only for `CALL sp_*` and `fn_*`/views) → Ports.
@@ -31,10 +31,10 @@ Controller (HTTP, DTO, guards, OpenAPI; no Prisma) → Service (use case; opens 
 ## Ports (Arch §4, §1 #6) — stub/sandbox adapter now, real adapter by env
 | Port | Methods (minimum) | Adapters |
 |---|---|---|
-| `ObjectStorage` | presignPost(key, type, maxBytes), presignGet(key, ttl 5 min), head(key), delete(key), ping() | S3 (MinIO locally) |
-| `VideoProvider` | createUpload(asset) → url, signedPlayback(videoId, ttl 2 h, ip?), verifyWebhook(req), parseWebhook | `stub` (now), Bunny / Cloudflare slot (Arch §12 Q1) |
-| `MessageChannel` | send({channel, to, template, locale, data, dedupeKey}) → providerMessageId | `email`: SMTP→Mailpit locally; SES/Resend slot (Q2); `sms`: not implemented (X-11) |
-| `PaymentGateway` | initSession(order, payment), validate(valId), queryTransaction(tranId), verifyIpnSignature(body), refund(…), refundStatus(ref) | SSLCommerz sandbox (+ recorded fixtures adapter for tests) |
+| `ObjectStorage` | presignPost, presignGet (5 min), head, delete, ping, ensureBucket | S3 (SeaweedFS locally, D-040) |
+| `VideoProvider` | createUpload, afterUpload, playback (2 h), verifyWebhook, parseWebhook | `stub` = private S3, READY at once, HMAC webhook; Bunny / Cloudflare slot (Q1) |
+| `MessageChannel` | send({to, subject, text, html}) → providerMessageId; `MessageChannels.get('EMAIL'\|'SMS')` | SMTP→Mailpit locally; SES/Resend slot (Q2); no SMS adapter (X-11) |
+| `PaymentGateway` | initSession, validate, queryTransaction, verifySignature, refund, refundStatus | stub (D-038); SSLCommerz adapter later |
 
 ## Request pipeline (Arch §4, exact order)
 1. Caddy (prod): TLS, headers, body limit.
@@ -56,7 +56,7 @@ Authz failure on a hidden area answers 404 `NOT_FOUND`, never 403 (D-011). Owner
 argon2id (64 MB, t=3), min 10 chars + common-password list · access JWT 15 min {sub, role, sid} · refresh 256-bit random, 30 d, cookie `httpOnly; Secure; SameSite=Lax; Path=/api/v1/auth`, DB stores sha256 only · rotation in `family_id`; reused revoked token → revoke family + `TOKEN_REUSE_DETECTED` · refresh accepted only with header `x-requested-with: shikhi-web` (CSRF) · lockout from `platform_settings` (5 / 15 min) · verify link signed, single-use, 24 h · teacher temp password `must_change_password`, 72 h.
 
 ## Worker (Arch §9)
-- Outbox relay every 2 s: `SELECT … FROM outbox_events WHERE status='PENDING' AND available_at<=now ORDER BY id LIMIT 100 FOR UPDATE SKIP LOCKED` → `queue.add(…, {jobId: outboxId})` → `PUBLISHED`. Redis down → rows wait.
+- Outbox relay (in-process loop in the worker, `jobs/outbox-relay.ts`) every 2 s: `SELECT … FROM outbox_events WHERE status='PENDING' AND available_at<=now ORDER BY id LIMIT 100 FOR UPDATE SKIP LOCKED` → `queue.add(…, {jobId: outboxId})` → `PUBLISHED`. Redis down → rows wait.
 - Outbox events: DB writes `ORDER_PAID`, `REFUND_COMPLETED`, `PAYMENT_NEEDS_REVIEW`; API writes `USER_REGISTERED`, `PASSWORD_RESET_REQUESTED`, `COURSE_PUBLISHED`, `TEACHER_CREATED`, `EMAIL_VERIFICATION_REQUESTED`.
 
 | Queue | Jobs | Retries |
@@ -83,4 +83,4 @@ Past retries → dead-letter list (BullMQ failed set) + Sentry; admin list + ret
 Public outline Redis 10 min, key `outline:<courseId>`; busted + web `revalidateTag('course:<id>')` on publish / price / unpublish / node change. Role cache 60 s. Signed media URLs never cached. Idempotency keys 24 h.
 
 ## Config / env
-Validated at boot (zod): `NODE_ENV, PORT, DATABASE_URL, REDIS_URL, JWT_ACCESS_SECRET, JWT_REFRESH_PEPPER, WEB_ORIGIN, WEB_REVALIDATE_URL/SECRET, S3_*, VIDEO_PROVIDER=stub|bunny|cloudflare, MAIL_TRANSPORT=smtp|ses, SMTP_URL, SSLCZ_STORE_ID/PASSWORD/SANDBOX, SSLCZ_IPN_ALLOWLIST, IP_HASH_SECRET, SENTRY_DSN`. Prod values from SSM Parameter Store at container start. Never logged.
+Validated at boot (zod, `apps/api/src/config/env.ts`; template `apps/api/.env.example`). Adapters chosen by `VIDEO_PROVIDER`, `MAIL_TRANSPORT`, `PAYMENT_GATEWAY` (all stub/smtp now). Prod values from SSM Parameter Store at container start. Never logged.

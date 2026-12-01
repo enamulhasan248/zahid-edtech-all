@@ -1,4 +1,4 @@
-# Backlog (build order) — frontend FE-*, backend BE-* (BE plan awaits approval)
+# Backlog (build order) — frontend FE-*, backend BE-* (BE plan approved D-034…D-039)
 Status: todo / doing / done / blocked. Pages → `frontend-spec.md`. NEW items are in section 5 (D-015); build each right after its parent page.
 
 ## 0. Foundation
@@ -101,12 +101,12 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 ## 6. Backend (build order; each slice = API + jobs + tests + DoD; refs `backend-spec.md`, `api-contract.md`, `requirements-trace.md`)
 | ID | Task | Status |
 |---|---|---|
-| BE-0.1 | `packages/shared` (error codes + status table, enums, DTO types); `packages/db` wiring (D-017 decision) | todo |
-| BE-0.2 | `apps/api` NestJS 11 scaffold, zod env config, Prisma 7 (mariadb adapter), Redis, `/api/v1`, OpenAPI `/api/docs` | todo |
-| BE-0.3 | Pipeline: request-id/locale/IP middleware, Redis throttler, JwtAuthGuard + `@Public`, RolesGuard, CourseRoleGuard, ValidationPipe, exception filter + `mapDbError` | todo |
-| BE-0.4 | `/healthz`, `/readyz`; ports + stub adapters (ObjectStorage, VideoProvider, MessageChannel, PaymentGateway) | todo |
-| BE-0.5 | `worker.ts`: BullMQ queues (email, payments, media, analytics, maintenance), outbox relay, schedule registry, DLQ | todo |
-| BE-0.6 | Test harness: Jest unit + Supertest on real MySQL/Redis, fixtures/factories, role × route matrix helper | todo |
+| BE-0.1 | `packages/shared` (error codes + status table, enums, DTO types); `packages/db` wiring (D-017 decision) | done |
+| BE-0.2 | `apps/api` NestJS 11 scaffold, zod env config, Prisma 7 (mariadb adapter), Redis, `/api/v1`, OpenAPI `/api/docs` | done |
+| BE-0.3 | Pipeline: request-id/locale/IP middleware, Redis throttler, JwtAuthGuard + `@Public`, RolesGuard, CourseRoleGuard, ValidationPipe, exception filter + `mapDbError` | done |
+| BE-0.4 | `/healthz`, `/readyz`; ports + stub adapters (ObjectStorage, VideoProvider, MessageChannel, PaymentGateway) | done |
+| BE-0.5 | `worker.ts`: BullMQ queues (email, payments, media, analytics, maintenance), outbox relay, schedule registry, DLQ | done |
+| BE-0.6 | Test harness: Jest unit + Supertest on real MySQL/Redis, fixtures/factories, role × route matrix helper | done |
 | BE-1.1 | Passwords (argon2id, common list), JWT, refresh cookie, sessions with family rotation + reuse detection | todo |
 | BE-1.2 | register (+anonId touch link), verify-email, resend, login + lockout + auth_events, logout | todo |
 | BE-1.3 | forgot / reset, change-password, `GET/PATCH /me` | todo |
