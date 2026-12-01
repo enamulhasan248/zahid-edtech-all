@@ -39,35 +39,56 @@ export interface PaymentGateway {
   refundStatus(gatewayRefundRef: string): Promise<{ status: 'PROCESSING' | 'COMPLETED' | 'FAILED'; raw: Record<string, unknown> }>;
 }
 
+export interface StubPayment {
+  tranId: string;
+  amount: string;
+  currency?: string;
+  riskLevel?: number;
+  status?: GatewayValidation['status'];
+}
+
 /**
- * Stub for local work and tests (D-038): remembers sessions in memory and reports them as paid.
- * shortcut: one process only and lost on restart; replace with the SSLCommerz adapter (sandbox) in BE-4.2.
+ * Stub for local work and tests (D-038). Stateless: the `val_id` carries what SSLCommerz' validation API would
+ * return, so the API and the worker agree without shared memory.
+ * shortcut: `queryTransaction` only knows payments marked with `markPaid()` in this process (tests of a lost IPN);
+ * replace with the SSLCommerz adapter (sandbox) when credentials arrive.
  */
 export class StubPaymentGateway implements PaymentGateway {
   readonly name = 'stub';
-  private readonly sessions = new Map<string, { amount: string; valId: string }>();
+  private readonly paidAtGateway = new Map<string, string>(); // tranId → val_id
   constructor(private readonly env: Env) {}
+
+  static valId(p: StubPayment) {
+    return `stub.${Buffer.from(JSON.stringify(p)).toString('base64url')}`;
+  }
+
+  markPaid(p: StubPayment) {
+    this.paidAtGateway.set(p.tranId, StubPaymentGateway.valId(p));
+  }
 
   async initSession(o: Parameters<PaymentGateway['initSession']>[0]) {
     const sessionKey = randomUUID();
-    this.sessions.set(o.tranId, { amount: o.amount, valId: `stub-val-${o.tranId}` });
     const gatewayUrl = `${this.env.API_PUBLIC_URL}/api/v1/payments/stub/checkout?tran_id=${encodeURIComponent(o.tranId)}`;
     return { gatewayUrl, sessionKey, raw: { status: 'SUCCESS', sessionkey: sessionKey, GatewayPageURL: gatewayUrl } };
   }
 
   async validate(valId: string): Promise<GatewayValidation> {
-    const entry = [...this.sessions.entries()].find(([, s]) => s.valId === valId);
-    if (!entry) return this.result('INVALID_TRANSACTION', '', null, '0.00');
-    return this.result('VALID', entry[0], valId, entry[1].amount);
+    let p: StubPayment;
+    try {
+      p = JSON.parse(Buffer.from(valId.replace(/^stub\./, ''), 'base64url').toString('utf8')) as StubPayment;
+    } catch {
+      return this.result({ tranId: '', amount: '0.00', status: 'INVALID_TRANSACTION' }, null);
+    }
+    return this.result(p, valId);
   }
 
   async queryTransaction(tranId: string) {
-    const s = this.sessions.get(tranId);
-    return s ? [this.result('VALID', tranId, s.valId, s.amount)] : [];
+    const valId = this.paidAtGateway.get(tranId);
+    return valId ? [await this.validate(valId)] : [];
   }
 
-  verifySignature() {
-    return true;
+  verifySignature(payload: Record<string, string>) {
+    return payload.verify_sign !== 'bad'; // tests send 'bad' to exercise the rejection path
   }
 
   async refund() {
@@ -78,7 +99,11 @@ export class StubPaymentGateway implements PaymentGateway {
     return { status: 'COMPLETED' as const, raw: {} };
   }
 
-  private result(status: GatewayValidation['status'], tranId: string, valId: string | null, amount: string): GatewayValidation {
-    return { status, tranId, valId, amount, currency: 'BDT', storeAmount: amount, bankTranId: valId && `stub-bank-${tranId}`, riskLevel: 0, riskTitle: 'Safe', cardType: 'STUB', raw: { status, tran_id: tranId } };
+  private result(p: StubPayment, valId: string | null): GatewayValidation {
+    const status = p.status ?? 'VALID';
+    return {
+      status, tranId: p.tranId, valId, amount: p.amount, currency: p.currency ?? 'BDT', storeAmount: (Number(p.amount) * 0.975).toFixed(2),
+      bankTranId: valId && `stub-bank-${p.tranId}`, riskLevel: p.riskLevel ?? 0, riskTitle: p.riskLevel ? 'Risky' : 'Safe', cardType: 'STUB-VISA', raw: { status, tran_id: p.tranId, amount: p.amount },
+    };
   }
 }

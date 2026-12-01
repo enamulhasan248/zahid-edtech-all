@@ -27,6 +27,9 @@ export interface TemplateData {
   verify_email: { name: string; url: string };
   password_reset: { name: string; url: string };
   teacher_welcome: { name: string; loginUrl: string; expiresInHours: number };
+  receipt: { name: string; orderNo: string; courseTitle: string; amount: string; paidAt: string; url: string };
+  refund_notice: { name: string; orderNo: string; courseTitle: string; amount: string; accessEnded: boolean; url: string };
+  payment_review: { name: string; orderNo: string; status: string; amount: string; url: string };
 }
 export type TemplateName = keyof TemplateData;
 
@@ -43,6 +46,18 @@ const TEMPLATES: { [K in TemplateName]: (l: EmailLocale, d: TemplateData[K]) => 
     l === 'bn'
       ? { subject: `${BRAND}-এ শিক্ষক হিসেবে স্বাগতম`, greeting: hello.bn, lines: ['আপনার জন্য একটি শিক্ষক অ্যাকাউন্ট তৈরি করা হয়েছে। অ্যাডমিন আপনাকে অস্থায়ী পাসওয়ার্ড দেবেন।', `প্রথমবার লগইন করে পাসওয়ার্ড বদলান। অস্থায়ী পাসওয়ার্ড ${d.expiresInHours} ঘণ্টা পর কাজ করবে না।`], action: { label: 'লগইন করুন', url: d.loginUrl }, footer: FOOTER.bn }
       : { subject: `Welcome to ${BRAND} as a teacher`, greeting: hello.en, lines: ['A teacher account has been created for you. Your administrator will give you a temporary password.', `Sign in and change it at first login. The temporary password stops working after ${d.expiresInHours} hours.`], action: { label: 'Sign in', url: d.loginUrl }, footer: FOOTER.en },
+  receipt: (l, d) =>
+    l === 'bn'
+      ? { subject: `${BRAND}: রসিদ ${d.orderNo}`, greeting: hello.bn, lines: [`আপনার পেমেন্ট সফল হয়েছে। ধন্যবাদ!`, `অর্ডার: ${d.orderNo}`, `কোর্স: ${d.courseTitle}`, `পরিমাণ: ৳ ${d.amount}`, `সময়: ${d.paidAt}`], action: { label: 'কোর্স শুরু করুন', url: d.url }, footer: FOOTER.bn }
+      : { subject: `${BRAND}: receipt ${d.orderNo}`, greeting: hello.en, lines: ['Your payment was successful. Thank you!', `Order: ${d.orderNo}`, `Course: ${d.courseTitle}`, `Amount: BDT ${d.amount}`, `Paid: ${d.paidAt}`], action: { label: 'Start learning', url: d.url }, footer: FOOTER.en },
+  refund_notice: (l, d) =>
+    l === 'bn'
+      ? { subject: `${BRAND}: রিফান্ড ${d.orderNo}`, greeting: hello.bn, lines: [`৳ ${d.amount} রিফান্ড করা হয়েছে (অর্ডার ${d.orderNo}, ${d.courseTitle})।`, d.accessEnded ? 'এই কোর্সে আপনার অ্যাক্সেস শেষ হয়েছে।' : 'কোর্সে আপনার অ্যাক্সেস চালু থাকবে।', 'ব্যাংক বা মোবাইল ওয়ালেটে টাকা পৌঁছাতে কয়েক দিন লাগতে পারে।'], action: { label: 'অর্ডার দেখুন', url: d.url }, footer: FOOTER.bn }
+      : { subject: `${BRAND}: refund for ${d.orderNo}`, greeting: hello.en, lines: [`We refunded BDT ${d.amount} for order ${d.orderNo} (${d.courseTitle}).`, d.accessEnded ? 'Your access to this course has ended.' : 'You keep access to the course.', 'It can take a few days to reach your bank or mobile wallet.'], action: { label: 'View order', url: d.url }, footer: FOOTER.en },
+  payment_review: (l, d) =>
+    l === 'bn'
+      ? { subject: `${BRAND}: পেমেন্ট পর্যালোচনা দরকার (${d.orderNo})`, greeting: hello.bn, lines: [`অর্ডার ${d.orderNo}-এর একটি পেমেন্ট (৳ ${d.amount}) এখন ${d.status}। দয়া করে দেখুন।`], action: { label: 'পর্যালোচনা খুলুন', url: d.url }, footer: FOOTER.bn }
+      : { subject: `${BRAND}: payment needs review (${d.orderNo})`, greeting: hello.en, lines: [`A payment of BDT ${d.amount} for order ${d.orderNo} is ${d.status}. Please review it.`], action: { label: 'Open review queue', url: d.url }, footer: FOOTER.en },
 };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);

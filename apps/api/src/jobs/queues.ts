@@ -26,6 +26,7 @@ export const OUTBOX_ROUTES: Record<string, QueueName> = {
   COURSE_PUBLISHED: 'maintenance',
   COURSE_CHANGED: 'maintenance',
   MEDIA_WEBHOOK: 'media',
+  REFUND_REQUESTED: 'payments',
 };
 
 export const TIME_ZONE = 'Asia/Dhaka';
