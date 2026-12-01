@@ -126,12 +126,12 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 | BE-4.2 | SSLCommerz adapter (sandbox + fixtures), `/orders/:id/pay`, IPN + success/fail/cancel shared handler | done |
 | BE-4.3 | Jobs: `orders.expire`, `payments.reconcile`; receipt email (dedupe) | done |
 | BE-4.4 | Refunds: create, gateway refund + status poll, manual complete, cancel; refund email | done |
-| BE-5.1 | Admin courses: reassign admin, restore nodes, enrollments grant / revoke, T-09 enrollments view | todo |
-| BE-5.2 | Admin orders, payments review (release / refuse), refunds list, admin coupons | todo |
-| BE-5.3 | Revenue shares, payouts, adjustments, ledger, `/studio/earnings` | todo |
-| BE-5.4 | `POST /analytics/events`; `analytics.rollup` 00:30; ad spend; `/admin/analytics/*` #1–#12 | todo |
-| BE-5.5 | Audit: course history, user history, `/admin/audit` | todo |
-| BE-5.6 | Jobs: `ledger.reconcile`, `logs.purge`, `db.backup`, coupon drift; `/admin/jobs` + retry; settings; monitoring | todo |
+| BE-5.1 | Admin courses: reassign admin, restore nodes, enrollments grant / revoke, T-09 enrollments view | done |
+| BE-5.2 | Admin orders, payments review (release / refuse), refunds list, admin coupons | done |
+| BE-5.3 | Revenue shares, payouts, adjustments, ledger, `/studio/earnings` | done |
+| BE-5.4 | `POST /analytics/events`; `analytics.rollup` 00:30; ad spend; `/admin/analytics/*` #1–#12 | done |
+| BE-5.5 | Audit: course history, user history, `/admin/audit` | done |
+| BE-5.6 | Jobs: `ledger.reconcile`, `logs.purge`, `db.backup`, coupon drift; `/admin/jobs` + retry; settings; monitoring | done |
 | BE-6.1 | Permission matrix (all routes), security headers / CSP, CSRF rule, rate-limit tuning, log redaction, pino, Sentry | todo |
 | BE-6.2 | Propose then add: Dockerfile, `docker-compose.prod.yml`, Caddyfile, CI workflow, runbook draft | todo |
 | BE-6.3 | Final verification: trace walk, payment scenarios, 3 e2e journeys, risk report | todo |

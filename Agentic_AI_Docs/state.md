@@ -2,7 +2,7 @@
 Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 3 — Slices 0–4 DONE. Next: Slice 5 (admin, payouts, analytics, audit). Frontend paused after FE-010 (next FE-011).
+Backend Phase 3 — Slices 0–5 DONE. Next: Slice 6 (hardening + delivery artifacts: propose first). Frontend paused after FE-010 (next FE-011).
 
 ## Done
 - FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
@@ -14,6 +14,7 @@ Backend Phase 3 — Slices 0–4 DONE. Next: Slice 5 (admin, payouts, analytics,
 - Slice 2 (BE-2.1…2.6): courses, teachers, coupons, content tree + drafts + publish/delete, media uploads + webhook + cleanup, quiz builder, cache invalidation via outbox. 43 unit + 60 API tests.
 - Slice 3 (BE-3.1…3.4): catalog + outline cache + search log + teachers, lesson view + signed media URLs (fn_can_access_node), public image redirect (D-043), progress, quiz taking. 44 unit + 70 API tests.
 - Slice 4 (BE-4.1…4.4): idempotency, coupon check, orders, payments via stub gateway (stateless val_id), IPN/redirect handler, reconcile + expire jobs, refunds (manual + gateway), receipt / refund / review emails. Payment scenario suite green incl. ledger reconciliation. 46 unit + 83 API tests.
+- Slice 5 (BE-5.1…5.6): admin courses/restore/enrollments, orders + payment review + coupons, payouts + ledger, analytics events + rollups + #1–#12, audit, ops (settings, jobs/DLQ, monitoring, ledger check, purge, backup). 47 unit + 97 API tests; 109 OpenAPI paths.
 
 ## How to run
 - Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
@@ -32,7 +33,7 @@ Backend Phase 3 — Slices 0–4 DONE. Next: Slice 5 (admin, payouts, analytics,
 - Nothing.
 
 ## Next step (exact)
-BE-5.1: admin courses (reassign admin, restore nodes, list/detail), enrollments grant / revoke, T-09 course enrollments. Then BE-5.2…5.6.
+BE-6.1: permission matrix over all routes, security headers / CSP, CSRF rule, rate limits, log redaction, pino + Sentry hooks. BE-6.2 artifacts need the user's OK first.
 
 ## Open questions / blockers
 - To confirm with user: D-042 (plain TS emails), D-043 (public image redirect).
