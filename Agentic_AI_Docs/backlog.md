@@ -4,11 +4,11 @@ Status: todo / doing / done / blocked. Pages → `frontend-spec.md`. NEW items a
 ## 0. Foundation
 | ID | Task | Depends | Status |
 |---|---|---|---|
-| FE-001 | Approve Phase 2 plan; answer open questions in state.md | — | todo |
-| FE-002 | git init + .gitignore; monorepo skeleton (pnpm workspace, Turborepo) without moving DB files | FE-001 | todo |
-| FE-003 | Scaffold `apps/web`: Next.js 16, TS strict, ESLint, Prettier; scripts lint/typecheck/build | FE-002 | todo |
-| FE-004 | Tailwind theme from DS tokens; fonts Archivo + Noto Sans Bengali; global focus/selection styles | FE-003 | todo |
-| FE-005 | next-intl: `[locale]` routing en/bn, middleware, message files, LanguageSwitcher | FE-003 | todo |
+| FE-001 | Approve Phase 2 plan; answer open questions in state.md | — | done |
+| FE-002 | git init + .gitignore; monorepo skeleton (pnpm workspace, Turborepo) without moving DB files | FE-001 | done |
+| FE-003 | Scaffold `apps/web`: Next.js 16, TS strict, ESLint, Prettier; scripts lint/typecheck/build | FE-002 | done |
+| FE-004 | Tailwind theme from DS tokens; fonts Archivo + Noto Sans Bengali; global focus/selection styles | FE-003 | done |
+| FE-005 | next-intl: `[locale]` routing en/bn, middleware, message files, LanguageSwitcher | FE-003 | done |
 | FE-006 | Format utils: money (BDT/৳), dates (Asia/Dhaka), numbers + unit self-check | FE-005 | todo |
 | FE-007 | API layer: types from db-summary, `ApiError`, client with auth/refresh/idempotency, mock mode switch | FE-003 | todo |
 | FE-008 | Mock fixtures (5 courses, outline, teachers, students, orders) + mock endpoints for public catalog | FE-007 | todo |
