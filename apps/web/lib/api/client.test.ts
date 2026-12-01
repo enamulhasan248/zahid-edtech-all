@@ -1,6 +1,7 @@
 import {
   createApiClient,
   getAccessToken,
+  newIdempotencyKey,
   setAccessToken,
   type Transport,
   type TransportRequest,
@@ -20,12 +21,26 @@ it('sends query, auth, request id and idempotency key', async () => {
   const { transport, calls } = fakeTransport(() => ({ status: 200, body: { ok: true } }))
   const { request } = createApiClient(transport)
   await expect(
-    request('/orders', { method: 'POST', query: { a: 1, b: undefined, c: '' }, idempotent: true }),
+    request('/orders', { method: 'POST', query: { a: 1, b: undefined, c: '' }, idempotencyKey: 'k1' }),
   ).resolves.toEqual({ ok: true })
   expect(calls[0].query.toString()).toBe('a=1')
   expect(calls[0].headers.authorization).toBe('Bearer t1')
   expect(calls[0].headers['x-request-id']).toBeTruthy()
-  expect(calls[0].headers['idempotency-key']).toBeTruthy()
+  expect(calls[0].headers['idempotency-key']).toBe('k1')
+})
+
+it('keeps the same idempotency key on the retry after a refresh', async () => {
+  setAccessToken('old')
+  const { transport, calls } = fakeTransport((req) => {
+    if (req.path === '/auth/refresh') return { status: 200, body: { accessToken: 'new' } }
+    return req.headers.authorization === 'Bearer new'
+      ? { status: 200, body: 'paid' }
+      : { status: 401, body: { code: 'UNAUTHORIZED', message: '' } }
+  })
+  const key = newIdempotencyKey()
+  await createApiClient(transport).request('/orders/1/pay', { method: 'POST', idempotencyKey: key })
+  const keys = calls.filter((c) => c.path === '/orders/1/pay').map((c) => c.headers['idempotency-key'])
+  expect(keys).toEqual([key, key])
 })
 
 it('maps error bodies to ApiError with code and status', async () => {

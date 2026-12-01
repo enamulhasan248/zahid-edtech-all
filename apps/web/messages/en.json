@@ -88,6 +88,10 @@
     "REVENUE_SHARE_OVERLAP": "Shares for this course would go over 100% or overlap in time.",
     "REVENUE_SHARE_NOT_A_TEACHER": "Only teachers on this course can get a share.",
     "PAYOUT_EXCEEDS_BALANCE": "The payout is more than the teacher’s balance.",
-    "PAYOUT_FORBIDDEN": "Only platform admins can record payouts."
+    "PAYOUT_FORBIDDEN": "Only platform admins can record payouts.",
+    "REVENUE_SHARE_OVER_100": "Teacher shares for this course would add up to more than 100%.",
+    "DUPLICATE": "This already exists.",
+    "INVALID_DATA": "Some details aren't valid. Check them and try again.",
+    "IDEMPOTENCY_IN_PROGRESS": "We're still processing your previous request. Please wait a moment."
   }
 }

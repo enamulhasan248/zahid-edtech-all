@@ -21,8 +21,11 @@ export interface RequestOptions {
   method?: HttpMethod
   query?: Query
   body?: unknown
-  /** Payment-starting / refund routes (Arch §4 Concurrency). */
-  idempotent?: boolean
+  /**
+   * Payment-starting / refund routes (Arch §4 Concurrency). Create it once per user action with
+   * `newIdempotencyKey()` and reuse it for repeats (double click, retry), so the API returns the first result.
+   */
+  idempotencyKey?: string
   signal?: AbortSignal
 }
 
@@ -49,6 +52,7 @@ export function onAccessTokenChange(listener: (token: string | null) => void) {
 }
 
 const uuid = () => globalThis.crypto.randomUUID()
+export const newIdempotencyKey = uuid
 
 function toSearchParams(query?: Query) {
   const params = new URLSearchParams()
@@ -76,7 +80,7 @@ export function createApiClient(transport: Transport) {
     const requestId = uuid()
     const headers: Record<string, string> = { 'x-request-id': requestId }
     if (accessToken) headers.authorization = `Bearer ${accessToken}`
-    if (opts.idempotent) headers['idempotency-key'] = uuid()
+    if (opts.idempotencyKey) headers['idempotency-key'] = opts.idempotencyKey
     let res: TransportResponse
     try {
       res = await transport({
