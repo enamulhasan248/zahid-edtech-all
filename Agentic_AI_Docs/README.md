@@ -16,9 +16,13 @@ Condensed context for AI sessions. Source docs live in `Documents/` and win on a
 | `requirements.md` | Phase 1 feature IDs by module, priority, FE/BE | Scoping a page or task |
 | `frontend-spec.md` | Page inventory: route, roles, sections, data, states | Building any page |
 | `prototype-map.md` | What the prototype has, tokens, reuse vs rebuild, gaps | Styling, components, copy |
-| `db-summary.md` | Entities, key fields, enums, relations | Writing types, mocks, API contracts |
+| `db-summary.md` | Entities, enums, procedures, functions, views | Types, mocks, repositories |
 | `conventions.md` | Code standards, commits, definition of done | Writing or reviewing code |
-| `backlog.md` | Frontend tasks in build order with status | Picking the next task |
+| `backlog.md` | FE + BE tasks in build order with status | Picking the next task |
+| `backend-spec.md` | 14 modules, ports, pipeline, errors, worker queues + schedule | Any backend work |
+| `api-contract.md` | Every endpoint: guard, request → response, errors, IDs | Writing or calling an endpoint |
+| `error-codes.md` | DB + API codes → HTTP → `errors.<CODE>` | Error handling, filter, web copy |
+| `requirements-trace.md` | Req ID → module, endpoint, test, status (master checklist) | Closing a slice, final check |
 
 ## Source documents (`Documents/`)
 | Short name | File |

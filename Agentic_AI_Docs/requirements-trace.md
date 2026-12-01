@@ -1,0 +1,65 @@
+# Requirements trace — master backend completion checklist
+Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line marked ✂n). Endpoints → `api-contract.md`. Test = API/unit test file (filled when green). Slice = backlog section BE-n.
+
+| ID | Status | Module | Endpoint(s) / job | Test | Slice |
+|---|---|---|---|---|---|
+| V-01 | todo | courses | `GET /courses`, `GET /search` | | 3 |
+| V-02 | todo | courses | `GET /courses/:slug` | | 3 |
+| V-03 | todo | content | `GET /courses/:slug/outline` | | 3 |
+| V-04 ✂6 | todo | content, media | `GET /nodes/:id`, `GET /media/:id/url` (free preview) | | 3 |
+| V-05 | todo | auth | `POST /auth/register`, `/verify-email`, `/resend-verification`, `/login` | | 1 |
+| S-01 | todo | auth, users | `/auth/login`, `/forgot`, `/reset`, `/change-password`, `GET/PATCH /me` | | 1 |
+| S-02 | todo | commerce, payments | `POST /coupons/check`, `POST /orders`, `/orders/:id/pay`, SSLCommerz handlers | | 4 |
+| S-03 | todo | learning, content | `GET /me/courses`, `GET /nodes/:id` | | 3 |
+| S-04 | todo | media | `GET /media/:id/url` (text, PDF, video, image) | | 3 |
+| S-05 | todo | quizzes | `/quizzes/:id[/attempts]`, `/attempts/:id[/answers,/submit]`, `GET /me/attempts` | | 3 |
+| S-06 | todo | learning | `PUT /me/progress/:nodeId`, `GET /me/courses/:id/progress` | | 3 |
+| S-07 | todo | commerce | `GET /me/orders`, `GET /orders/:id` | | 4 |
+| T-01 | todo | auth, users | `POST /admin/teachers`, `/auth/login` (`TEMP_PASSWORD_EXPIRED`), `/auth/change-password` | | 1 |
+| T-02 | todo | courses | `POST /courses`, `PATCH /courses/:id`, `GET /studio/courses[/:id]` | | 2 |
+| T-03 | todo | content | `GET /courses/:id/nodes`, `POST /nodes`, `PATCH /nodes/:id` (sortKey move) | | 2 |
+| T-04 | todo | media, content | `POST /media/uploads[/:id/complete]`, webhook, `POST /nodes/:id/draft`, `media.cleanup` | | 2 |
+| T-05 | todo | quizzes | quiz builder routes, `QUIZ_INVALID` at publish | | 2 |
+| T-06 | todo | content | `POST /nodes/:id/draft|publish|unpublish`, `DELETE /nodes/:id` | | 2 |
+| T-07 | todo | content | `DELETE /nodes/:id`, `GET /courses/:id/deleted`, `POST /admin/nodes/:id/restore` | | 2, 5 |
+| T-08 ✂6 | todo | content | `PATCH /nodes/:id {isFreePreview}` | | 2 |
+| T-09 ✂5 | todo | learning | `GET /courses/:id/enrollments` | | 5 |
+| CA-01 | todo | courses | `GET/POST/DELETE /courses/:id/teachers`, `GET /studio/teachers` | | 2 |
+| CA-02 | todo | courses | `POST /courses/:id/publish|unpublish`, `DELETE /courses/:id` | | 2 |
+| CA-03 | todo | courses, commerce | `PATCH /courses/:id {price}`, `/courses/:id/coupons`, `PATCH /coupons/:id` | | 2, 4 |
+| CA-04 ✂3 | todo | audit | `GET /courses/:id/history` | | 5 |
+| A-01 | todo | users | `POST /admin/teachers` | | 1 |
+| A-02 | todo | users, auth | `/admin/users[/:id]`, suspend / reactivate / deactivate / reset-password, history | | 1, 5 |
+| A-03 | todo | courses, content | `PUT /admin/courses/:id/admin`, `/courses/:id/unpublish`, `/admin/nodes/:id/restore` | | 5 |
+| A-04 | todo | learning | `GET/POST /admin/enrollments`, `/admin/enrollments/:id/revoke` | | 5 |
+| A-05 | todo | commerce, payments | `/admin/orders[/:id]`, `/admin/payments` + release / refuse | | 5 |
+| A-06 | todo | commerce, payments | `/admin/coupons`, `/admin/refunds` (+ complete / cancel), refund jobs | | 4, 5 |
+| A-07 | todo | analytics | `/admin/analytics/*`, `analytics.rollup` | | 5 |
+| A-08 ✂4 | todo | payouts | `/admin/revenue-shares`, `/admin/payouts`, adjustments, `/admin/ledger`, `/studio/earnings` | | 5 |
+| X-01 | todo | payments | `/orders/:id/pay`, `/payments/sslcommerz/*`, `payments.reconcile` | | 4 |
+| X-02 | todo | payments (DB) | IPN / success handler → DB `VALIDATED` → enrollment; `PURCHASE_NOT_PAID` | | 4 |
+| X-03 | todo | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | | 2, 3 |
+| X-04 | todo | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard`, ownership; role × route matrix test | | 0–6 |
+| X-05 | n/a BE | — | web only | — | — |
+| X-06 | todo | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | | 1, 4 |
+| X-07 | todo | notifications | outbox → `email`: verify, reset, receipt, refund (en + bn) | | 1, 4 |
+| X-08 | todo | audit | `withAudit()` ctx on every write; history endpoints | | 0, 5 |
+| X-09 | todo | infra | HTTPS (Caddy), `db.backup` 02:00, `/readyz` | | 5, 6 |
+| X-10 | todo | all | `preferred_locale` emails, utf8mb4, locale middleware | | 0–6 |
+| X-11 | todo | notifications | `MessageChannel` port (email adapter; SMS slot) | | 0, 1 |
+
+## Analytics (Spec §3.6; sources Arch §8)
+| # | Status | Endpoint (`/admin/analytics/…`) | Source | Test | Slice |
+|---|---|---|---|---|---|
+| 1 | todo | acquisition | `attribution_touches`, `users.signup_touch_id` → `analytics_daily_source` | | 1, 5 |
+| 2 | todo | courses | `analytics_events` `page_leave.engaged_ms` | | 5 |
+| 3 | todo | courses | course_view → signup → order → PAID | | 5 |
+| 4 | todo | sales | `orders` + `attribution_touch_id`, net of refunds | | 5 |
+| 5 ✂2 | todo | acquisition | `ad_spend` ÷ paid orders per channel | | 5 |
+| 6 | todo | sales | `payments` statuses; orders EXPIRED / CANCELLED | | 5 |
+| 7 ✂1 | todo | courses | `lesson_progress` × tree | | 5 |
+| 8 ✂1 | todo | courses | `quiz_attempts` / answers, teacher previews excluded | | 5 |
+| 9 ✂1 | todo | engagement | distinct `lesson_progress.last_viewed_at` per week | | 5 |
+| 10 ✂1 | todo | sales | students with 2+ PAID orders | | 5 |
+| 11 ✂1 | todo | engagement | `audit_logs` (publishes, nodes created) | | 5 |
+| 12 ✂1 | todo | engagement | `search_logs`, zero-result first | | 3, 5 |

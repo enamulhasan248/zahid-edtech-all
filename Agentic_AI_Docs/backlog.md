@@ -1,4 +1,4 @@
-# Frontend backlog (build order) — DRAFT until Phase 2 plan is approved
+# Backlog (build order) — frontend FE-*, backend BE-* (BE plan awaits approval)
 Status: todo / doing / done / blocked. Pages → `frontend-spec.md`. NEW items are in section 5 (D-015); build each right after its parent page.
 
 ## 0. Foundation
@@ -97,3 +97,41 @@ Status: todo / doing / done / blocked. Pages → `frontend-spec.md`. NEW items a
 | FE-071 | W3-25 Access monitoring + email delivery | FE-050 | todo |
 
 Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with backend).
+
+## 6. Backend (build order; each slice = API + jobs + tests + DoD; refs `backend-spec.md`, `api-contract.md`, `requirements-trace.md`)
+| ID | Task | Status |
+|---|---|---|
+| BE-0.1 | `packages/shared` (error codes + status table, enums, DTO types); `packages/db` wiring (D-017 decision) | todo |
+| BE-0.2 | `apps/api` NestJS 11 scaffold, zod env config, Prisma 7 (mariadb adapter), Redis, `/api/v1`, OpenAPI `/api/docs` | todo |
+| BE-0.3 | Pipeline: request-id/locale/IP middleware, Redis throttler, JwtAuthGuard + `@Public`, RolesGuard, CourseRoleGuard, ValidationPipe, exception filter + `mapDbError` | todo |
+| BE-0.4 | `/healthz`, `/readyz`; ports + stub adapters (ObjectStorage, VideoProvider, MessageChannel, PaymentGateway) | todo |
+| BE-0.5 | `worker.ts`: BullMQ queues (email, payments, media, analytics, maintenance), outbox relay, schedule registry, DLQ | todo |
+| BE-0.6 | Test harness: Jest unit + Supertest on real MySQL/Redis, fixtures/factories, role × route matrix helper | todo |
+| BE-1.1 | Passwords (argon2id, common list), JWT, refresh cookie, sessions with family rotation + reuse detection | todo |
+| BE-1.2 | register (+anonId touch link), verify-email, resend, login + lockout + auth_events, logout | todo |
+| BE-1.3 | forgot / reset, change-password, `GET/PATCH /me` | todo |
+| BE-1.4 | Admin: create teacher (temp pw 72 h), suspend / reactivate / deactivate, reset-password, users list/detail | todo |
+| BE-1.5 | `POST /analytics/touch` (channel map, IP hash); email templates en+bn (verify, reset, welcome-teacher) via outbox | todo |
+| BE-2.1 | Courses: create, studio list/detail, edit (lockVersion, slug redirects, price), publish / unpublish / delete, revalidate hook | todo |
+| BE-2.2 | Course teachers add / remove + teacher search; role cache bust | todo |
+| BE-2.3 | Content tree: list, create, move (sortKey), edit, free preview, draft autosave, publish (`sp_publish_lesson`), delete, deleted list | todo |
+| BE-2.4 | Media: presigned POST / provider URL, complete, webhook, course media list / delete, `media.cleanup` hourly | todo |
+| BE-2.5 | Quiz builder: settings, questions, options; validation at publish | todo |
+| BE-2.6 | Course coupons (CA): list / create / edit | todo |
+| BE-3.1 | Catalog, course page, outline (Redis 10 min + bust), search + `search_logs`, teachers directory | todo |
+| BE-3.2 | `GET /nodes/:id`, `GET /media/:id/url` (fn_can_access_node, access log, signed URL/token) | todo |
+| BE-3.3 | Progress PUT (highest wins), `/me/courses`, `/me/courses/:id/progress` | todo |
+| BE-3.4 | Quiz taking: start / resume, save answers, submit + grade, attempts | todo |
+| BE-4.1 | Idempotency interceptor (Redis 24 h); `POST /coupons/check`, `POST /orders` (0 BDT), `GET /me/orders`, `GET /orders/:id` | todo |
+| BE-4.2 | SSLCommerz adapter (sandbox + fixtures), `/orders/:id/pay`, IPN + success/fail/cancel shared handler | todo |
+| BE-4.3 | Jobs: `orders.expire`, `payments.reconcile`; receipt email (dedupe) | todo |
+| BE-4.4 | Refunds: create, gateway refund + status poll, manual complete, cancel; refund email | todo |
+| BE-5.1 | Admin courses: reassign admin, restore nodes, enrollments grant / revoke, T-09 enrollments view | todo |
+| BE-5.2 | Admin orders, payments review (release / refuse), refunds list, admin coupons | todo |
+| BE-5.3 | Revenue shares, payouts, adjustments, ledger, `/studio/earnings` | todo |
+| BE-5.4 | `POST /analytics/events`; `analytics.rollup` 00:30; ad spend; `/admin/analytics/*` #1–#12 | todo |
+| BE-5.5 | Audit: course history, user history, `/admin/audit` | todo |
+| BE-5.6 | Jobs: `ledger.reconcile`, `logs.purge`, `db.backup`, coupon drift; `/admin/jobs` + retry; settings; monitoring | todo |
+| BE-6.1 | Permission matrix (all routes), security headers / CSP, CSRF rule, rate-limit tuning, log redaction, pino, Sentry | todo |
+| BE-6.2 | Propose then add: Dockerfile, `docker-compose.prod.yml`, Caddyfile, CI workflow, runbook draft | todo |
+| BE-6.3 | Final verification: trace walk, payment scenarios, 3 e2e journeys, risk report | todo |

@@ -1,4 +1,4 @@
-# DB summary for frontend types — full: `prisma/schema.prisma`, DB doc
+# DB summary — full: `prisma/schema.prisma`, DB doc (README.md)
 Conventions: ids UUIDv7 `string` (logs/ledger `bigint` → string in JSON); money DECIMAL(12,2) BDT → **string** in API; datetimes UTC ISO; TS camelCase. Soft delete = `deletedAt`. Optimistic lock = `lockVersion`. Never edit/paste schema here.
 
 ## Enums (exact values)
@@ -64,3 +64,28 @@ EMAIL_NOT_VERIFIED, ALREADY_ENROLLED, OWN_COURSE, COURSE_NOT_PURCHASABLE, PRICE_
 
 ## Not in DB (Brief NEW items)
 Teacher headline · reviews/ratings · restore requests · certificates · contact form messages.
+
+## Routines and views the API calls (001_rules.sql §4–6) — call only inside `withAudit()` for writes
+| Object | Signature → result | Used by | Raises / notes |
+|---|---|---|---|
+| `sp_publish_lesson` | `CALL (node, actor)` | content: `POST /nodes/:id/publish` (LESSON) | `NODE_NOT_FOUND`, `NO_DRAFT_TO_PUBLISH`, + revision/media checks (`MEDIA_NOT_READY` …). Draft → live, old live → SUPERSEDED, node title + status follow |
+| `sp_soft_delete_node` | `CALL (node, actor)` | content: `DELETE /nodes/:id` | `NODE_NOT_FOUND`, `NODE_ALREADY_DELETED`; whole live subtree gets one `delete_batch_id` |
+| `sp_restore_node` | `CALL (node, actor)` | admin restore | `NODE_NOT_DELETED`, `NOT_BATCH_ROOT`, `SORT_KEY_CONFLICT`, `PARENT_DELETED` (trigger); restores exact batch |
+| `fn_can_access_node` | `(user|NULL, node)` → `OK` / `NODE_NOT_FOUND` / `NODE_NOT_VISIBLE` / `LOGIN_REQUIRED` / `NOT_ENROLLED` / `USER_NOT_ACTIVE` | `GET /nodes/:id`, `GET /media/:id/url`, quiz start | Teachers of the course + platform admins see drafts; free preview needs course PUBLISHED |
+| `fn_course_progress` | `(user, course)` → DECIMAL(5,2) % of visible lessons COMPLETED | `/me/courses`, progress, T-09 | — |
+| `fn_setting_num` | `(key, default)` → DECIMAL | triggers; API reads `platform_settings` directly | — |
+| `fn_is_platform_admin`, `fn_uuid7` | helpers | triggers | API generates UUIDv7 itself or lets triggers fill ids |
+| `v_node_visibility` | node + `is_visible` (node and all ancestors published, not deleted) | learning, outline | course status checked by caller |
+| `v_course_catalog` | published, not deleted courses + admin name | `GET /courses` | — |
+| `v_public_outline` | visible nodes of published courses, titles only | `GET /courses/:slug/outline` | join revision/media for kind + duration |
+| `v_teacher_balances` | teacher earned / paid_out / balance | payouts, `/studio/earnings` | — |
+| `v_ledger_balances`, `v_ledger_reconciliation` | per-account balances; 3 checks operational vs ledger | `/admin/ledger`, `ledger.reconcile` | columns must be equal |
+| `v_payments_needing_review` | ON_HOLD, unrefunded DUPLICATE/REJECTED, `requires_review` | `/admin/payments?tab=review` | — |
+| `v_stale_pending_payments` | INITIATED/PENDING > 15 min | `payments.reconcile` | — |
+| `v_orders_to_expire` | PENDING past `expires_at` | `orders.expire` | expiry releases coupon (trigger) |
+| `v_coupon_counter_drift` | counter ≠ actual redemptions | `ledger.reconcile` | should be empty |
+| `v_possible_account_sharing` | user with > 5 IPs / 7 d on granted URLs | `/admin/monitoring/sharing` | — |
+Trigger-written outbox events: `ORDER_PAID`, `REFUND_COMPLETED`, `PAYMENT_NEEDS_REVIEW`. Settings seed: `order_ttl_minutes` 60, `refund_window_days` 7, `gateway_min_amount` 10, `gateway_max_amount` 500000, `max_payment_attempts` 10, `max_login_failures` 5, `lockout_minutes` 15.
+Session vars set by `withAudit`: `@app_actor_id/_role/_request_id/_ip/_user_agent/_action/_reason/_source`; purge job only: `@app_allow_log_purge = 1`.
+Server: `time_zone +00:00`, `utf8mb4_unicode_ci` (D-032), `log_bin_trust_function_creators 1`. App DB user: SELECT/INSERT/UPDATE/DELETE/EXECUTE only (`tools/grants.sql`).
+Backend-only tables: auth_sessions (family_id, token_hash, rotated_from_id, revoke_reason), verification_tokens (purpose EMAIL_VERIFY/PASSWORD_RESET/EMAIL_CHANGE/PHONE_VERIFY, token_hash, attempts/max_attempts, one live per user+purpose), auth_events (AuthEventType), outbox_events (PENDING/PUBLISHED/FAILED, available_at, dedupe_key), notification_logs (dedupe_key, status), payment_gateway_events (event_type, dedupe_key, signature_valid, processing_outcome), media_access_logs, attribution_touches (anonymous_id, utm_*, click ids, ip_hash), analytics_events (event_uid unique).
