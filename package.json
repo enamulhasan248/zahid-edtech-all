@@ -1,18 +1,13 @@
 {
-  "name": "edtech-db",
+  "name": "shikhi",
   "private": true,
-  "type": "module",
   "scripts": {
-    "check:schema": "python3 tools/check_schema.py",
-    "gen:audit": "python3 tools/gen_audit_triggers.py > prisma/sql/002_audit_triggers.sql",
-    "test:db": "bash tools/test-db.sh"
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test:db": "pnpm --filter @shikhi/db test:db"
   },
   "devDependencies": {
-    "mysql2": "^3.11.0",
-    "prisma": "^7.0.0"
+    "turbo": "^2"
   },
-  "dependencies": {
-    "@prisma/adapter-mariadb": "^7.0.0",
-    "@prisma/client": "^7.0.0"
-  }
+  "packageManager": "pnpm@12.25.1"
 }
