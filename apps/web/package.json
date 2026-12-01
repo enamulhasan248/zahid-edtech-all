@@ -14,6 +14,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@shikhi/shared": "workspace:*",
     "@tanstack/react-query": "^5.108.4",
     "next": "16.4.6",
     "next-intl": "4.16.2",

@@ -1,5 +1,5 @@
-// API contract types, derived from prisma/schema.prisma (see Agentic_AI_Docs/db-summary.md).
-// Replace with types generated from the OpenAPI spec once the API exists (D-013).
+// API contract types shared by apps/api and apps/web (Agentic_AI_Docs/api-contract.md, db-summary.md).
+// Replace or extend with types generated from the OpenAPI spec once the API exists (D-013).
 // Money = DECIMAL string ("1500.00"), dates = UTC ISO strings, ids = UUIDv7 strings.
 
 export type Id = string
