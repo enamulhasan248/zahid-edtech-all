@@ -16,17 +16,17 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | S-06 | todo | learning | `PUT /me/progress/:nodeId`, `GET /me/courses/:id/progress` | | 3 |
 | S-07 | todo | commerce | `GET /me/orders`, `GET /orders/:id` | | 4 |
 | T-01 | done | auth, users | `POST /admin/teachers`, `/auth/login` (`TEMP_PASSWORD_EXPIRED`), `/auth/change-password` | `test/auth.api.ts`, `test/users.api.ts` | 1 |
-| T-02 | todo | courses | `POST /courses`, `PATCH /courses/:id`, `GET /studio/courses[/:id]` | | 2 |
-| T-03 | todo | content | `GET /courses/:id/nodes`, `POST /nodes`, `PATCH /nodes/:id` (sortKey move) | | 2 |
-| T-04 | todo | media, content | `POST /media/uploads[/:id/complete]`, webhook, `POST /nodes/:id/draft`, `media.cleanup` | | 2 |
-| T-05 | todo | quizzes | quiz builder routes, `QUIZ_INVALID` at publish | | 2 |
-| T-06 | todo | content | `POST /nodes/:id/draft|publish|unpublish`, `DELETE /nodes/:id` | | 2 |
-| T-07 | todo | content | `DELETE /nodes/:id`, `GET /courses/:id/deleted`, `POST /admin/nodes/:id/restore` | | 2, 5 |
-| T-08 ✂6 | todo | content | `PATCH /nodes/:id {isFreePreview}` | | 2 |
+| T-02 | done | courses | `POST /courses`, `PATCH /courses/:id`, `GET /studio/courses[/:id]` | `test/courses.api.ts` | 2 |
+| T-03 | done | content | `GET /courses/:id/nodes`, `POST /nodes`, `PATCH /nodes/:id` (sortKey move) | `test/content.api.ts` | 2 |
+| T-04 | done | media, content | `POST /media/uploads[/:id/complete]`, webhook, `POST /nodes/:id/draft`, `media.cleanup` | `test/media.api.ts`, `test/content.api.ts` | 2 |
+| T-05 | done | quizzes | quiz builder routes, `QUIZ_INVALID` at publish | `test/content.api.ts`, `builder.spec.ts` | 2 |
+| T-06 | done | content | `POST /nodes/:id/draft|publish|unpublish`, `DELETE /nodes/:id` | `test/content.api.ts` | 2 |
+| T-07 | doing | content | `DELETE /nodes/:id`, `GET /courses/:id/deleted`, `POST /admin/nodes/:id/restore` | `test/content.api.ts` (admin restore: slice 5) | 2, 5 |
+| T-08 ✂6 | done | content | `PATCH /nodes/:id {isFreePreview}` | `test/content.api.ts` | 2 |
 | T-09 ✂5 | todo | learning | `GET /courses/:id/enrollments` | | 5 |
-| CA-01 | todo | courses | `GET/POST/DELETE /courses/:id/teachers`, `GET /studio/teachers` | | 2 |
-| CA-02 | todo | courses | `POST /courses/:id/publish|unpublish`, `DELETE /courses/:id` | | 2 |
-| CA-03 | todo | courses, commerce | `PATCH /courses/:id {price}`, `/courses/:id/coupons`, `PATCH /coupons/:id` | | 2, 4 |
+| CA-01 | done | courses | `GET/POST/DELETE /courses/:id/teachers`, `GET /studio/teachers` | `test/courses.api.ts` | 2 |
+| CA-02 | done | courses | `POST /courses/:id/publish|unpublish`, `DELETE /courses/:id` | `test/courses.api.ts` | 2 |
+| CA-03 | doing | courses, commerce | `PATCH /courses/:id {price}`, `/courses/:id/coupons`, `PATCH /coupons/:id` | `test/courses.api.ts` (coupon use at checkout: slice 4) | 2, 4 |
 | CA-04 ✂3 | todo | audit | `GET /courses/:id/history` | | 5 |
 | A-01 | done | users | `POST /admin/teachers` | `test/users.api.ts` | 1 |
 | A-02 | doing | users, auth | `/admin/users[/:id]`, suspend / reactivate / deactivate / reset-password, history | `test/users.api.ts` (history: slice 5) | 1, 5 |
@@ -38,7 +38,7 @@ Status: todo / doing / done / cut (cut only with approval; Plan §1 cut line mar
 | A-08 ✂4 | todo | payouts | `/admin/revenue-shares`, `/admin/payouts`, adjustments, `/admin/ledger`, `/studio/earnings` | | 5 |
 | X-01 | todo | payments | `/orders/:id/pay`, `/payments/sslcommerz/*`, `payments.reconcile` | | 4 |
 | X-02 | todo | payments (DB) | IPN / success handler → DB `VALIDATED` → enrollment; `PURCHASE_NOT_PAID` | | 4 |
-| X-03 | todo | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | | 2, 3 |
+| X-03 | doing | media | `GET /media/:id/url`, `media_access_logs`, `POST /media/uploads` checks | `test/media.api.ts` (signed reads: slice 3) | 2, 3 |
 | X-04 | doing | common | `JwtAuthGuard`, `RolesGuard`, `CourseRoleGuard` (done), ownership; role × route matrix per route | `test/pipeline.api.ts`, `src/common/guards.spec.ts` | 0–6 |
 | X-05 | n/a BE | — | web only | — | — |
 | X-06 | doing | analytics, auth | `POST /analytics/touch`, register `anonId` → `first_touch_id`, `signup_touch_id`; order `attribution_touch_id` | `test/auth.api.ts` (order touch: slice 4) | 1, 4 |

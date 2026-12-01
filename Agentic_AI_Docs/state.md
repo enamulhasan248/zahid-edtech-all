@@ -2,7 +2,7 @@
 Last updated: 2026-12-02
 
 ## Phase
-Backend Phase 3 — Slices 0–1 DONE. Next: Slice 2 (course builder). Frontend paused after FE-010 (next FE-011).
+Backend Phase 3 — Slices 0–2 DONE. Next: Slice 3 (student experience). Frontend paused after FE-010 (next FE-011).
 
 ## Done
 - FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
@@ -11,6 +11,7 @@ Backend Phase 3 — Slices 0–1 DONE. Next: Slice 2 (course builder). Frontend 
 - Slice 0 (BE-0.1…0.6): `apps/api` pipeline, ports + stubs, health, worker (queues, registry, scheduler, outbox relay). 14 unit + 16 API tests; `pnpm check` (turbo) 4/4 green.
 
 - Slice 1 (BE-1.1…1.5): auth (sessions, rotation, lockout, verify/reset), /me, admin users + teachers, touch, auth emails; migrations + `pnpm db:setup` (D-041); emails package (D-042). 38 unit + 41 API tests.
+- Slice 2 (BE-2.1…2.6): courses, teachers, coupons, content tree + drafts + publish/delete, media uploads + webhook + cleanup, quiz builder, cache invalidation via outbox. 43 unit + 60 API tests.
 
 ## How to run
 - Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
@@ -27,10 +28,12 @@ Backend Phase 3 — Slices 0–1 DONE. Next: Slice 2 (course builder). Frontend 
 - Nothing.
 
 ## Next step (exact)
-BE-2.1: courses (create, studio list/detail, edit with lockVersion + slug redirect + price, publish / unpublish / delete, revalidate hook), then BE-2.2…2.6.
+BE-3.1: public catalog `GET /courses`, `/courses/:slug` (+ redirect slug), outline with Redis 10 min cache, `/search` + search_logs, `/teachers`. Then BE-3.2…3.4.
 
 ## Open questions / blockers
 - Not enforced server-side: `mustChangePassword` (web redirects to /first-login). Two-tab refresh race: 10 s grace (`REFRESH_REUSE_GRACE_MS`).
+- Local S3 (SeaweedFS) ignores POST-policy conditions; AWS S3 enforces them; `complete` re-checks type + size either way.
+- Upload limits chosen (not in docs): video 2 GB, PDF 50 MB, image 10 MB, file 100 MB (`media.service.ts LIMITS`).
 - External (stubs in place): video host, email provider, SSLCommerz (later, D-038), domain.
 - Bangla brand name (D-019); Bangla error copy draft (Brief Q10).
 - Needs DB later (D-015 NEW): teacher headline, reviews, restore requests, certificates, contact messages.

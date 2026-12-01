@@ -93,7 +93,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /admin/users/:id/history` | `?page` → audit on `target_user_id` | — | A-02, X-08 · P
 - `GET /admin/courses` · `GET /admin/courses/:id` | → courses | — | A-03 · P
 - `PUT /admin/courses/:id/admin` | `{userId,reason}` → course | `INVALID_COURSE_ADMIN` | A-03 · A
-- `GET /admin/deleted` · `POST /admin/nodes/:id/restore` | `{reason,sortKey?}` (`sp_restore_node`) | `NOT_BATCH_ROOT`, `PARENT_DELETED`, `SORT_KEY_CONFLICT`, `NODE_NOT_DELETED` | A-03, T-07 · A
+- `GET /admin/deleted` · `POST /admin/nodes/:id/restore` | `{reason}` (`sp_restore_node`) | `NOT_BATCH_ROOT`, `PARENT_DELETED`, `SORT_KEY_CONFLICT` (move the live sibling first: deleted nodes are frozen), `NODE_NOT_DELETED` | A-03, T-07 · A
 - `GET/POST /admin/enrollments` · `POST /admin/enrollments/:id/revoke` | `{userId,courseId,reason}` / `{reason}` | `GRANT_FORBIDDEN`, `ALREADY_ENROLLED` | A-04 · A
 - `GET /admin/orders` · `GET /admin/orders/:id` (payments, refunds, shares, ledger, gateway events) | — | A-05 · A
 - `GET /admin/payments` `?tab=review\|duplicates\|stuck\|failed` · `POST /admin/payments/:id/release\|refuse` | `{note}` | `REVIEW_REQUIRED`, `PAYMENT_INVALID_TRANSITION` | A-05 · A

@@ -112,12 +112,12 @@ Out of web scope: email templates W1-31, W2-22, W3-27 (packages/emails, with bac
 | BE-1.3 | forgot / reset, change-password, `GET/PATCH /me` | done |
 | BE-1.4 | Admin: create teacher (temp pw 72 h), suspend / reactivate / deactivate, reset-password, users list/detail | done |
 | BE-1.5 | `POST /analytics/touch` (channel map, IP hash); email templates en+bn (verify, reset, welcome-teacher) via outbox | done |
-| BE-2.1 | Courses: create, studio list/detail, edit (lockVersion, slug redirects, price), publish / unpublish / delete, revalidate hook | todo |
-| BE-2.2 | Course teachers add / remove + teacher search; role cache bust | todo |
-| BE-2.3 | Content tree: list, create, move (sortKey), edit, free preview, draft autosave, publish (`sp_publish_lesson`), delete, deleted list | todo |
-| BE-2.4 | Media: presigned POST / provider URL, complete, webhook, course media list / delete, `media.cleanup` hourly | todo |
-| BE-2.5 | Quiz builder: settings, questions, options; validation at publish | todo |
-| BE-2.6 | Course coupons (CA): list / create / edit | todo |
+| BE-2.1 | Courses: create, studio list/detail, edit (lockVersion, slug redirects, price), publish / unpublish / delete, revalidate hook | done |
+| BE-2.2 | Course teachers add / remove + teacher search; role cache bust | done |
+| BE-2.3 | Content tree: list, create, move (sortKey), edit, free preview, draft autosave, publish (`sp_publish_lesson`), delete, deleted list | done |
+| BE-2.4 | Media: presigned POST / provider URL, complete, webhook, course media list / delete, `media.cleanup` hourly | done |
+| BE-2.5 | Quiz builder: settings, questions, options; validation at publish | done |
+| BE-2.6 | Course coupons (CA): list / create / edit | done |
 | BE-3.1 | Catalog, course page, outline (Redis 10 min + bust), search + `search_logs`, teachers directory | todo |
 | BE-3.2 | `GET /nodes/:id`, `GET /media/:id/url` (fn_can_access_node, access log, signed URL/token) | todo |
 | BE-3.3 | Progress PUT (highest wins), `/me/courses`, `/me/courses/:id/progress` | todo |
