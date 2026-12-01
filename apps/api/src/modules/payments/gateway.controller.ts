@@ -42,8 +42,11 @@ export class GatewayController {
     } catch {
       // The result page polls the server; reconciliation settles whatever failed here.
     }
+    // A cross-site POST from the gateway carries no locale cookie: use the buyer's language.
+    const owner = orderId ? await this.prisma.db.order.findUnique({ where: { id: orderId }, select: { user: { select: { preferredLocale: true } } } }) : null;
+    const locale = owner?.user.preferredLocale ?? req.locale;
     const qs = orderId ? `?order=${orderId}` : '';
-    res.redirect(303, `${this.env.WEB_ORIGIN}/${req.locale}/checkout/result${qs}`);
+    res.redirect(303, `${this.env.WEB_ORIGIN}/${locale}/checkout/result${qs}`);
   }
 
   /**
