@@ -21,7 +21,7 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-016 | 2026-12-01 | Latest stable: Next.js 16 (16.4.6), React 19, Tailwind 4, next-intl 4; Arch §3 updated | User: most recent stable | approved |
 | D-017 | 2026-12-01 | Create `apps/web` beside root DB package now; move DB to `packages/db` later only with approval | Don't touch DB | approved |
 | D-018 | 2026-12-01 | git init the project root | Commits required | approved |
-| D-019 | 2026-12-01 | Brand "Shikhi" (Latin script) in both locales | User | approved |
+| D-019 | 2026-12-01 | Brand "Shikhi" in English; Bangla uses prototype "শিখি" (one string in messages/bn.json) | User + prototype | proposed (confirm bn) |
 | D-020 | 2026-12-01 | Follow Brief Q1–Q24 defaults until told otherwise | User | approved |
 | D-021 | 2026-12-01 | Prototype is final for design feedback (screenshot notes already applied there) | User | approved |
 | D-022 | 2026-12-01 | Ignore all deadlines / plan dates | User | approved |
@@ -29,3 +29,8 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-024 | 2026-12-01 | Charts: Recharts 3 behind own typed chart components fed only by API data; handle empty/low/large data | Real data later must work unchanged | approved |
 | D-025 | 2026-12-01 | Mock login with demo accounts per role through the normal login page | Test all role views pre-backend | approved |
 | D-026 | 2026-12-01 | Unit tests: Jest + Testing Library (Arch); Playwright later | Arch doc | approved |
+| D-027 | 2026-12-01 | Focus ring = 2px ink, not red (`#f35252` < 3:1 on ground) | WCAG 1.4.11 | proposed |
+| D-028 | 2026-12-01 | Default locale `en` (prototype); proxy negotiates Accept-Language; `/` → `/en` or `/bn` | Not set in docs | proposed |
+| D-029 | 2026-12-01 | Numbers: Western digits + en-US grouping in both locales (prototype `M()`), not lakh grouping | Brief Q11 default | proposed |
+| D-030 | 2026-12-01 | API-level error codes (INVALID_CREDENTIALS, ACCOUNT_LOCKED 423, EMAIL_TAKEN, TEMP_PASSWORD_EXPIRED…) in `lib/api/error-codes.ts` = contract for backend | No API yet | proposed |
+| D-031 | 2026-12-01 | Next 16 Cache Components on: public pages `'use cache'` + `cacheTag('course:<id>')`; locale via `next/root-params`; `proxy.ts` | Next 16 defaults, Arch ISR intent | approved (follows D-016) |
