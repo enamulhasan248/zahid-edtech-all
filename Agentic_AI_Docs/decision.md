@@ -15,7 +15,7 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-010 | 2026-11-01 | Repo: pnpm + Turborepo, `apps/web`, `apps/api`, `packages/{db,shared,emails,config}` (Arch §3) | Shared types | approved (Doc) |
 | D-011 | 2026-11-06 | Hidden areas return the normal 404, no 403, no disabled placeholders (Brief §2.6) | Role invisibility | approved (Doc) |
 | D-012 | 2026-11-06 | One login for all roles; redirect by role (Brief W1-11) | Simplicity, no role hints | approved (Doc) |
-| D-013 | 2026-12-01 | Build FE against a typed API client with mock adapters, swap for generated OpenAPI client later | Backend not built yet | proposed |
+| D-013 | 2026-12-01 | Build FE against a typed API client with mock adapters, swap for generated OpenAPI client later | Backend not built yet | approved |
 | D-014 | 2026-12-01 | Visual base = prototype: its inline palette `C` (pastels + `#f35252`) and status colours win over DS mono red; DS structure kept (radius 0, Archivo + Noto Sans Bengali, 2px rules) | User: follow the prototype | approved |
 | D-015 | 2026-12-01 | Build all Brief NEW items (teachers dir/profile, reviews, earnings, media library, settings, monitoring, request restore, certificate, contact form, cookie notice, print receipt); FE on mocks, DB/API additions flagged for later | User | approved |
 | D-016 | 2026-12-01 | Latest stable: Next.js 16 (16.4.6), React 19, Tailwind 4, next-intl 4; Arch §3 updated | User: most recent stable | approved |
@@ -25,3 +25,7 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-020 | 2026-12-01 | Follow Brief Q1–Q24 defaults until told otherwise | User | approved |
 | D-021 | 2026-12-01 | Prototype is final for design feedback (screenshot notes already applied there) | User | approved |
 | D-022 | 2026-12-01 | Ignore all deadlines / plan dates | User | approved |
+| D-023 | 2026-12-01 | Root `pnpm-workspace.yaml` gets `packages: [apps/*]`, prisma allowBuilds true; Turborepo added with `apps/api` | Minimal change, nothing to orchestrate yet | approved |
+| D-024 | 2026-12-01 | Charts: Recharts 3 behind own typed chart components fed only by API data; handle empty/low/large data | Real data later must work unchanged | approved |
+| D-025 | 2026-12-01 | Mock login with demo accounts per role through the normal login page | Test all role views pre-backend | approved |
+| D-026 | 2026-12-01 | Unit tests: Jest + Testing Library (Arch); Playwright later | Arch doc | approved |
