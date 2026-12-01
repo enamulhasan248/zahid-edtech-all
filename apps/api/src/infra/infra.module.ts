@@ -1,5 +1,7 @@
 import { Global, Module, type DynamicModule } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
+import { LoggerModule } from 'nestjs-pino';
+import { loggerParams } from '../common/observability';
 import { CourseAccessService } from '../common/auth/course-access.service';
 import { ENV, type Env } from '../config/env';
 import { PrismaService } from './prisma.service';
@@ -12,7 +14,7 @@ export class InfraModule {
   static forRoot(env: Env): DynamicModule {
     return {
       module: InfraModule,
-      imports: [JwtModule.register({ global: true, secret: env.JWT_ACCESS_SECRET, signOptions: { expiresIn: env.JWT_ACCESS_TTL_SECONDS } })],
+      imports: [LoggerModule.forRoot(loggerParams(env)), JwtModule.register({ global: true, secret: env.JWT_ACCESS_SECRET, signOptions: { expiresIn: env.JWT_ACCESS_TTL_SECONDS } })],
       providers: [{ provide: ENV, useValue: env }, PrismaService, RedisService, CourseAccessService],
       exports: [ENV, PrismaService, RedisService, CourseAccessService],
     };

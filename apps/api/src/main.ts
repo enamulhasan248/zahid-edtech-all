@@ -3,11 +3,17 @@ import { NestFactory } from '@nestjs/core';
 import { SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { configureApp, openApiDocument } from './bootstrap';
+import { Logger } from 'nestjs-pino';
+import { initSentry } from './common/observability';
 import { loadEnv } from './config/env';
+import { loadSecrets } from './config/secrets';
 
 async function main() {
+  await loadSecrets(); // SSM Parameter Store in production (no-op without SSM_PATH)
   const env = loadEnv();
-  const app = await NestFactory.create(AppModule.forRoot(env), { rawBody: true });
+  initSentry(env, 'api');
+  const app = await NestFactory.create(AppModule.forRoot(env), { rawBody: true, bufferLogs: true });
+  app.useLogger(app.get(Logger));
   configureApp(app, env);
   if (env.API_DOCS) SwaggerModule.setup('api/docs', app, openApiDocument(app)); // internal only (Arch §12)
   await app.listen(env.PORT);

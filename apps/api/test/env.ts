@@ -14,4 +14,5 @@ Object.assign(process.env, {
   VIDEO_WEBHOOK_SECRET: 'test-webhook-secret',
   MAIL_FROM: 'Shikhi Test <test@shikhi.example>',
   IP_HASH_SECRET: 'test-ip-secret',
+  LOG_LEVEL: process.env.LOG_LEVEL ?? 'silent',
 });
