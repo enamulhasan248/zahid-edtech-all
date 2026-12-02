@@ -36,6 +36,7 @@ BEGIN
                      'status_reason', NEW.status_reason,
                      'preferred_locale', NEW.preferred_locale,
                      'bio', NEW.bio,
+                     'headline', NEW.headline,
                      'avatar_media_id', NEW.avatar_media_id,
                      'first_touch_id', NEW.first_touch_id,
                      'signup_touch_id', NEW.signup_touch_id,
@@ -137,6 +138,11 @@ BEGIN
         v_old = JSON_SET(v_old, '$.bio', OLD.bio),
         v_new = JSON_SET(v_new, '$.bio', NEW.bio);
   END IF;
+  IF NOT (OLD.headline <=> NEW.headline) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'headline'),
+        v_old = JSON_SET(v_old, '$.headline', OLD.headline),
+        v_new = JSON_SET(v_new, '$.headline', NEW.headline);
+  END IF;
   IF NOT (OLD.avatar_media_id <=> NEW.avatar_media_id) THEN
     SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'avatar_media_id'),
         v_old = JSON_SET(v_old, '$.avatar_media_id', OLD.avatar_media_id),
@@ -198,6 +204,7 @@ BEGIN
                      'status_reason', OLD.status_reason,
                      'preferred_locale', OLD.preferred_locale,
                      'bio', OLD.bio,
+                     'headline', OLD.headline,
                      'avatar_media_id', OLD.avatar_media_id,
                      'first_touch_id', OLD.first_touch_id,
                      'signup_touch_id', OLD.signup_touch_id,
@@ -3000,4 +3007,223 @@ BEGIN
           LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
 END;
 
--- 21 tables, 63 triggers
+-- ----- course_reviews --------------------------------------------------------
+DROP TRIGGER IF EXISTS trg_audit_course_reviews_ai;
+CREATE TRIGGER trg_audit_course_reviews_ai AFTER INSERT ON course_reviews FOR EACH ROW
+BEGIN
+  INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                          changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                          request_id, ip, user_agent, reason, source, db_user, connection_id)
+  VALUES (UTC_TIMESTAMP(3), 'course_reviews', NEW.id, 'INSERT', LEFT(@app_action, 64), NEW.course_id, NEW.user_id,
+          NULL, NULL, JSON_OBJECT('id', NEW.id,
+                     'course_id', NEW.course_id,
+                     'user_id', NEW.user_id,
+                     'rating', NEW.rating,
+                     'body', NEW.body,
+                     'status', NEW.status,
+                     'hidden_reason', NEW.hidden_reason,
+                     'hidden_by_id', NEW.hidden_by_id,
+                     'created_at', NEW.created_at),
+          CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+          LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+          LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+END;
+
+DROP TRIGGER IF EXISTS trg_audit_course_reviews_au;
+CREATE TRIGGER trg_audit_course_reviews_au AFTER UPDATE ON course_reviews FOR EACH ROW
+BEGIN
+  DECLARE v_old JSON DEFAULT JSON_OBJECT();
+  DECLARE v_new JSON DEFAULT JSON_OBJECT();
+  DECLARE v_cols JSON DEFAULT JSON_ARRAY();
+  IF NOT (OLD.id <=> NEW.id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'id'),
+        v_old = JSON_SET(v_old, '$.id', OLD.id),
+        v_new = JSON_SET(v_new, '$.id', NEW.id);
+  END IF;
+  IF NOT (OLD.course_id <=> NEW.course_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'course_id'),
+        v_old = JSON_SET(v_old, '$.course_id', OLD.course_id),
+        v_new = JSON_SET(v_new, '$.course_id', NEW.course_id);
+  END IF;
+  IF NOT (OLD.user_id <=> NEW.user_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'user_id'),
+        v_old = JSON_SET(v_old, '$.user_id', OLD.user_id),
+        v_new = JSON_SET(v_new, '$.user_id', NEW.user_id);
+  END IF;
+  IF NOT (OLD.rating <=> NEW.rating) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'rating'),
+        v_old = JSON_SET(v_old, '$.rating', OLD.rating),
+        v_new = JSON_SET(v_new, '$.rating', NEW.rating);
+  END IF;
+  IF NOT (OLD.body <=> NEW.body) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'body'),
+        v_old = JSON_SET(v_old, '$.body', OLD.body),
+        v_new = JSON_SET(v_new, '$.body', NEW.body);
+  END IF;
+  IF NOT (OLD.status <=> NEW.status) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'status'),
+        v_old = JSON_SET(v_old, '$.status', OLD.status),
+        v_new = JSON_SET(v_new, '$.status', NEW.status);
+  END IF;
+  IF NOT (OLD.hidden_reason <=> NEW.hidden_reason) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'hidden_reason'),
+        v_old = JSON_SET(v_old, '$.hidden_reason', OLD.hidden_reason),
+        v_new = JSON_SET(v_new, '$.hidden_reason', NEW.hidden_reason);
+  END IF;
+  IF NOT (OLD.hidden_by_id <=> NEW.hidden_by_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'hidden_by_id'),
+        v_old = JSON_SET(v_old, '$.hidden_by_id', OLD.hidden_by_id),
+        v_new = JSON_SET(v_new, '$.hidden_by_id', NEW.hidden_by_id);
+  END IF;
+  IF NOT (OLD.created_at <=> NEW.created_at) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'created_at'),
+        v_old = JSON_SET(v_old, '$.created_at', OLD.created_at),
+        v_new = JSON_SET(v_new, '$.created_at', NEW.created_at);
+  END IF;
+  IF JSON_LENGTH(v_cols) > 0 THEN
+    INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                            changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                            request_id, ip, user_agent, reason, source, db_user, connection_id)
+    VALUES (UTC_TIMESTAMP(3), 'course_reviews', NEW.id, 'UPDATE', LEFT(@app_action, 64), NEW.course_id, NEW.user_id,
+            v_cols, v_old, v_new,
+            CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+            LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+            LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+  END IF;
+END;
+
+DROP TRIGGER IF EXISTS trg_audit_course_reviews_ad;
+CREATE TRIGGER trg_audit_course_reviews_ad AFTER DELETE ON course_reviews FOR EACH ROW
+BEGIN
+  INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                          changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                          request_id, ip, user_agent, reason, source, db_user, connection_id)
+  VALUES (UTC_TIMESTAMP(3), 'course_reviews', OLD.id, 'DELETE', LEFT(@app_action, 64), OLD.course_id, OLD.user_id,
+          NULL, JSON_OBJECT('id', OLD.id,
+                     'course_id', OLD.course_id,
+                     'user_id', OLD.user_id,
+                     'rating', OLD.rating,
+                     'body', OLD.body,
+                     'status', OLD.status,
+                     'hidden_reason', OLD.hidden_reason,
+                     'hidden_by_id', OLD.hidden_by_id,
+                     'created_at', OLD.created_at), NULL,
+          CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+          LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+          LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+END;
+
+-- ----- node_restore_requests -------------------------------------------------
+DROP TRIGGER IF EXISTS trg_audit_node_restore_requests_ai;
+CREATE TRIGGER trg_audit_node_restore_requests_ai AFTER INSERT ON node_restore_requests FOR EACH ROW
+BEGIN
+  INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                          changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                          request_id, ip, user_agent, reason, source, db_user, connection_id)
+  VALUES (UTC_TIMESTAMP(3), 'node_restore_requests', NEW.id, 'INSERT', LEFT(@app_action, 64), NEW.course_id, NEW.requested_by_id,
+          NULL, NULL, JSON_OBJECT('id', NEW.id,
+                     'node_id', NEW.node_id,
+                     'course_id', NEW.course_id,
+                     'requested_by_id', NEW.requested_by_id,
+                     'reason', NEW.reason,
+                     'status', NEW.status,
+                     'resolved_by_id', NEW.resolved_by_id,
+                     'resolved_at', NEW.resolved_at,
+                     'resolution_note', NEW.resolution_note,
+                     'created_at', NEW.created_at),
+          CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+          LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+          LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+END;
+
+DROP TRIGGER IF EXISTS trg_audit_node_restore_requests_au;
+CREATE TRIGGER trg_audit_node_restore_requests_au AFTER UPDATE ON node_restore_requests FOR EACH ROW
+BEGIN
+  DECLARE v_old JSON DEFAULT JSON_OBJECT();
+  DECLARE v_new JSON DEFAULT JSON_OBJECT();
+  DECLARE v_cols JSON DEFAULT JSON_ARRAY();
+  IF NOT (OLD.id <=> NEW.id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'id'),
+        v_old = JSON_SET(v_old, '$.id', OLD.id),
+        v_new = JSON_SET(v_new, '$.id', NEW.id);
+  END IF;
+  IF NOT (OLD.node_id <=> NEW.node_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'node_id'),
+        v_old = JSON_SET(v_old, '$.node_id', OLD.node_id),
+        v_new = JSON_SET(v_new, '$.node_id', NEW.node_id);
+  END IF;
+  IF NOT (OLD.course_id <=> NEW.course_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'course_id'),
+        v_old = JSON_SET(v_old, '$.course_id', OLD.course_id),
+        v_new = JSON_SET(v_new, '$.course_id', NEW.course_id);
+  END IF;
+  IF NOT (OLD.requested_by_id <=> NEW.requested_by_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'requested_by_id'),
+        v_old = JSON_SET(v_old, '$.requested_by_id', OLD.requested_by_id),
+        v_new = JSON_SET(v_new, '$.requested_by_id', NEW.requested_by_id);
+  END IF;
+  IF NOT (OLD.reason <=> NEW.reason) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'reason'),
+        v_old = JSON_SET(v_old, '$.reason', OLD.reason),
+        v_new = JSON_SET(v_new, '$.reason', NEW.reason);
+  END IF;
+  IF NOT (OLD.status <=> NEW.status) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'status'),
+        v_old = JSON_SET(v_old, '$.status', OLD.status),
+        v_new = JSON_SET(v_new, '$.status', NEW.status);
+  END IF;
+  IF NOT (OLD.resolved_by_id <=> NEW.resolved_by_id) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'resolved_by_id'),
+        v_old = JSON_SET(v_old, '$.resolved_by_id', OLD.resolved_by_id),
+        v_new = JSON_SET(v_new, '$.resolved_by_id', NEW.resolved_by_id);
+  END IF;
+  IF NOT (OLD.resolved_at <=> NEW.resolved_at) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'resolved_at'),
+        v_old = JSON_SET(v_old, '$.resolved_at', OLD.resolved_at),
+        v_new = JSON_SET(v_new, '$.resolved_at', NEW.resolved_at);
+  END IF;
+  IF NOT (OLD.resolution_note <=> NEW.resolution_note) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'resolution_note'),
+        v_old = JSON_SET(v_old, '$.resolution_note', OLD.resolution_note),
+        v_new = JSON_SET(v_new, '$.resolution_note', NEW.resolution_note);
+  END IF;
+  IF NOT (OLD.created_at <=> NEW.created_at) THEN
+    SET v_cols = JSON_ARRAY_APPEND(v_cols, '$', 'created_at'),
+        v_old = JSON_SET(v_old, '$.created_at', OLD.created_at),
+        v_new = JSON_SET(v_new, '$.created_at', NEW.created_at);
+  END IF;
+  IF JSON_LENGTH(v_cols) > 0 THEN
+    INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                            changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                            request_id, ip, user_agent, reason, source, db_user, connection_id)
+    VALUES (UTC_TIMESTAMP(3), 'node_restore_requests', NEW.id, 'UPDATE', LEFT(@app_action, 64), NEW.course_id, NEW.requested_by_id,
+            v_cols, v_old, v_new,
+            CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+            LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+            LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+  END IF;
+END;
+
+DROP TRIGGER IF EXISTS trg_audit_node_restore_requests_ad;
+CREATE TRIGGER trg_audit_node_restore_requests_ad AFTER DELETE ON node_restore_requests FOR EACH ROW
+BEGIN
+  INSERT INTO audit_logs (occurred_at, table_name, row_id, operation, app_action, course_id, target_user_id,
+                          changed_columns, old_values, new_values, actor_type, actor_user_id, actor_role,
+                          request_id, ip, user_agent, reason, source, db_user, connection_id)
+  VALUES (UTC_TIMESTAMP(3), 'node_restore_requests', OLD.id, 'DELETE', LEFT(@app_action, 64), OLD.course_id, OLD.requested_by_id,
+          NULL, JSON_OBJECT('id', OLD.id,
+                     'node_id', OLD.node_id,
+                     'course_id', OLD.course_id,
+                     'requested_by_id', OLD.requested_by_id,
+                     'reason', OLD.reason,
+                     'status', OLD.status,
+                     'resolved_by_id', OLD.resolved_by_id,
+                     'resolved_at', OLD.resolved_at,
+                     'resolution_note', OLD.resolution_note,
+                     'created_at', OLD.created_at), NULL,
+          CASE WHEN @app_actor_id IS NOT NULL THEN 'USER' WHEN @app_source IS NOT NULL THEN 'SYSTEM' ELSE 'DB_DIRECT' END,
+          LEFT(@app_actor_id, 36), LEFT(@app_actor_role, 32), LEFT(@app_request_id, 64), LEFT(@app_ip, 45),
+          LEFT(@app_user_agent, 500), LEFT(@app_reason, 500), LEFT(@app_source, 64), USER(), CONNECTION_ID());
+END;
+
+-- 23 tables, 69 triggers

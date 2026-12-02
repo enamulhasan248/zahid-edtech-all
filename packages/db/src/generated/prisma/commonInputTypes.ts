@@ -1122,6 +1122,57 @@ export type EnumGatewayProcessOutcomeWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumGatewayProcessOutcomeFilter<$PrismaModel>
 }
 
+export type EnumReviewStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReviewStatus[]
+  notIn?: $Enums.ReviewStatus[]
+  not?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+}
+
+export type EnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReviewStatus[]
+  notIn?: $Enums.ReviewStatus[]
+  not?: Prisma.NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReviewStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel>
+}
+
+export type EnumRestoreRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RestoreRequestStatus | Prisma.EnumRestoreRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RestoreRequestStatus[]
+  notIn?: $Enums.RestoreRequestStatus[]
+  not?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel> | $Enums.RestoreRequestStatus
+}
+
+export type EnumRestoreRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RestoreRequestStatus | Prisma.EnumRestoreRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RestoreRequestStatus[]
+  notIn?: $Enums.RestoreRequestStatus[]
+  not?: Prisma.NestedEnumRestoreRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.RestoreRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel>
+}
+
+export type EnumContactStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ContactStatus | Prisma.EnumContactStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ContactStatus[]
+  notIn?: $Enums.ContactStatus[]
+  not?: Prisma.NestedEnumContactStatusFilter<$PrismaModel> | $Enums.ContactStatus
+}
+
+export type EnumContactStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ContactStatus | Prisma.EnumContactStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ContactStatus[]
+  notIn?: $Enums.ContactStatus[]
+  not?: Prisma.NestedEnumContactStatusWithAggregatesFilter<$PrismaModel> | $Enums.ContactStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumContactStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumContactStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -2191,6 +2242,57 @@ export type NestedEnumGatewayProcessOutcomeWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumGatewayProcessOutcomeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumGatewayProcessOutcomeFilter<$PrismaModel>
+}
+
+export type NestedEnumReviewStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReviewStatus[]
+  notIn?: $Enums.ReviewStatus[]
+  not?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+}
+
+export type NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ReviewStatus | Prisma.EnumReviewStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ReviewStatus[]
+  notIn?: $Enums.ReviewStatus[]
+  not?: Prisma.NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReviewStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumReviewStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumRestoreRequestStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RestoreRequestStatus | Prisma.EnumRestoreRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RestoreRequestStatus[]
+  notIn?: $Enums.RestoreRequestStatus[]
+  not?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel> | $Enums.RestoreRequestStatus
+}
+
+export type NestedEnumRestoreRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RestoreRequestStatus | Prisma.EnumRestoreRequestStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RestoreRequestStatus[]
+  notIn?: $Enums.RestoreRequestStatus[]
+  not?: Prisma.NestedEnumRestoreRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.RestoreRequestStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRestoreRequestStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumContactStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ContactStatus | Prisma.EnumContactStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ContactStatus[]
+  notIn?: $Enums.ContactStatus[]
+  not?: Prisma.NestedEnumContactStatusFilter<$PrismaModel> | $Enums.ContactStatus
+}
+
+export type NestedEnumContactStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ContactStatus | Prisma.EnumContactStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ContactStatus[]
+  notIn?: $Enums.ContactStatus[]
+  not?: Prisma.NestedEnumContactStatusWithAggregatesFilter<$PrismaModel> | $Enums.ContactStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumContactStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumContactStatusFilter<$PrismaModel>
 }
 
 

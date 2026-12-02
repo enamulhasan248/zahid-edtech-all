@@ -303,3 +303,19 @@ export declare const GatewayProcessOutcome: {
     readonly ERROR: "ERROR";
 };
 export type GatewayProcessOutcome = (typeof GatewayProcessOutcome)[keyof typeof GatewayProcessOutcome];
+export declare const ReviewStatus: {
+    readonly VISIBLE: "VISIBLE";
+    readonly HIDDEN: "HIDDEN";
+};
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus];
+export declare const RestoreRequestStatus: {
+    readonly REQUESTED: "REQUESTED";
+    readonly RESTORED: "RESTORED";
+    readonly DECLINED: "DECLINED";
+};
+export type RestoreRequestStatus = (typeof RestoreRequestStatus)[keyof typeof RestoreRequestStatus];
+export declare const ContactStatus: {
+    readonly NEW: "NEW";
+    readonly HANDLED: "HANDLED";
+};
+export type ContactStatus = (typeof ContactStatus)[keyof typeof ContactStatus];

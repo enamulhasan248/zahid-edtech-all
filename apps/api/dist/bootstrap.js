@@ -17,7 +17,7 @@ function configureApp(app, env) {
     http.set('trust proxy', env.TRUST_PROXY); // real client IP behind Caddy (number of proxy hops)
     http.disable('x-powered-by');
     app.useBodyParser('json', { limit: '1mb' }); // lesson bodies (Tiptap JSON)
-    app.use(security_headers_1.securityHeaders);
+    app.use((0, security_headers_1.securityHeaders)(env.WEB_ORIGIN));
     app.use((0, cookie_parser_1.default)());
     app.setGlobalPrefix(exports.API_PREFIX, { exclude: ['healthz', 'readyz'] });
     app.useGlobalPipes(validation_1.validationPipe);

@@ -568,5 +568,38 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get mediaAccessLog(): Prisma.MediaAccessLogDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    /**
+     * `prisma.courseReview`: Exposes CRUD operations for the **CourseReview** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more CourseReviews
+      * const courseReviews = await prisma.courseReview.findMany()
+      * ```
+      */
+    get courseReview(): Prisma.CourseReviewDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.nodeRestoreRequest`: Exposes CRUD operations for the **NodeRestoreRequest** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more NodeRestoreRequests
+      * const nodeRestoreRequests = await prisma.nodeRestoreRequest.findMany()
+      * ```
+      */
+    get nodeRestoreRequest(): Prisma.NodeRestoreRequestDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.contactMessage`: Exposes CRUD operations for the **ContactMessage** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more ContactMessages
+      * const contactMessages = await prisma.contactMessage.findMany()
+      * ```
+      */
+    get contactMessage(): Prisma.ContactMessageDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;

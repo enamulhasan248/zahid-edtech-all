@@ -60,7 +60,9 @@ export class CatalogService {
     const c = await this.findBySlug(slug);
     await this.assertCanSee(c, ctx);
     const [summary] = await this.summaries([c]);
-    return { ...summary, overview: (c.overview as CourseDetail['overview']) ?? null, courseAdminId: c.courseAdminId, rating: null };
+    const r = await this.prisma.db.courseReview.aggregate({ where: { courseId: c.id, status: 'VISIBLE' }, _avg: { rating: true }, _count: true });
+    const rating = r._count ? { average: Math.round((r._avg.rating ?? 0) * 10) / 10, count: r._count } : null;
+    return { ...summary, overview: (c.overview as CourseDetail['overview']) ?? null, courseAdminId: c.courseAdminId, rating };
   }
 
   /** V-03: titles only, visible nodes only. Cached 10 min; busted by COURSE_CHANGED / COURSE_PUBLISHED. */
@@ -120,8 +122,8 @@ export class CatalogService {
   };
   private readonly publishedTeaching = { teaching: { where: { status: 'ACTIVE' as const, showOnCoursePage: true, course: { status: 'PUBLISHED' as const, deletedAt: null } }, select: { id: true } } };
 
-  private profile(u: { id: string; fullName: string; avatarMediaId: string | null; bio: string | null; teaching: unknown[] }): TeacherProfile {
-    return { id: u.id, fullName: u.fullName, avatarUrl: this.publicImageUrl(u.avatarMediaId), headline: null, bio: u.bio, publishedCourseCount: u.teaching.length };
+  private profile(u: { id: string; fullName: string; avatarMediaId: string | null; bio: string | null; headline: string | null; teaching: unknown[] }): TeacherProfile {
+    return { id: u.id, fullName: u.fullName, avatarUrl: this.publicImageUrl(u.avatarMediaId), headline: u.headline, bio: u.bio, publishedCourseCount: u.teaching.length };
   }
 
   private async summaries(rows: CourseWithTeachers[]): Promise<CourseSummary[]> {
@@ -132,7 +134,7 @@ export class CatalogService {
     return rows.map((c) => ({
       id: c.id, slug: c.slug, title: c.title, subtitle: c.subtitle, language: c.language, price: money(c.price)!, currency: 'BDT', status: c.status,
       thumbnailUrl: this.publicImageUrl(c.thumbnailMediaId),
-      teachers: c.teachers.map((t): TeacherSummary => ({ id: t.user.id, fullName: t.user.fullName, avatarUrl: this.publicImageUrl(t.user.avatarMediaId), headline: null })),
+      teachers: c.teachers.map((t): TeacherSummary => ({ id: t.user.id, fullName: t.user.fullName, avatarUrl: this.publicImageUrl(t.user.avatarMediaId), headline: t.user.headline })),
       counts: counts.get(c.id) ?? emptyCounts(),
       studentCount: studentsBy.get(c.id) ?? 0,
       publishedAt: c.publishedAt?.toISOString() ?? null,

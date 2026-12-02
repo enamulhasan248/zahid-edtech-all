@@ -17,6 +17,7 @@ CREATE TABLE `users` (
     `status_reason` VARCHAR(500) NULL,
     `preferred_locale` ENUM('en', 'bn') NOT NULL DEFAULT 'bn',
     `bio` TEXT NULL,
+    `headline` VARCHAR(160) NULL,
     `avatar_media_id` CHAR(36) NULL,
     `failed_login_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
     `locked_until` DATETIME(3) NULL,
@@ -944,6 +945,63 @@ CREATE TABLE `media_access_logs` (
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+-- CreateTable
+CREATE TABLE `course_reviews` (
+    `id` CHAR(36) NOT NULL,
+    `course_id` CHAR(36) NOT NULL,
+    `user_id` CHAR(36) NOT NULL,
+    `rating` TINYINT UNSIGNED NOT NULL,
+    `body` TEXT NULL,
+    `status` ENUM('VISIBLE', 'HIDDEN') NOT NULL DEFAULT 'VISIBLE',
+    `hidden_reason` VARCHAR(500) NULL,
+    `hidden_by_id` CHAR(36) NULL,
+    `lock_version` INTEGER NOT NULL DEFAULT 0,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    INDEX `course_reviews_course_id_status_created_at_idx`(`course_id`, `status`, `created_at`),
+    UNIQUE INDEX `course_reviews_course_id_user_id_key`(`course_id`, `user_id`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `node_restore_requests` (
+    `id` CHAR(36) NOT NULL,
+    `node_id` CHAR(36) NOT NULL,
+    `course_id` CHAR(36) NOT NULL,
+    `requested_by_id` CHAR(36) NOT NULL,
+    `reason` VARCHAR(500) NULL,
+    `status` ENUM('REQUESTED', 'RESTORED', 'DECLINED') NOT NULL DEFAULT 'REQUESTED',
+    `resolved_by_id` CHAR(36) NULL,
+    `resolved_at` DATETIME(3) NULL,
+    `resolution_note` VARCHAR(500) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    INDEX `node_restore_requests_status_created_at_idx`(`status`, `created_at`),
+    INDEX `node_restore_requests_node_id_status_idx`(`node_id`, `status`),
+    INDEX `node_restore_requests_course_id_idx`(`course_id`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `contact_messages` (
+    `id` CHAR(36) NOT NULL,
+    `name` VARCHAR(150) NOT NULL,
+    `email` VARCHAR(254) NOT NULL,
+    `message` TEXT NOT NULL,
+    `locale` ENUM('en', 'bn') NOT NULL DEFAULT 'bn',
+    `user_id` CHAR(36) NULL,
+    `status` ENUM('NEW', 'HANDLED') NOT NULL DEFAULT 'NEW',
+    `handled_by_id` CHAR(36) NULL,
+    `handled_at` DATETIME(3) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    INDEX `contact_messages_status_created_at_idx`(`status`, `created_at`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 -- AddForeignKey
 ALTER TABLE `users` ADD CONSTRAINT `users_avatar_media_id_fkey` FOREIGN KEY (`avatar_media_id`) REFERENCES `media_assets`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 
@@ -1108,4 +1166,22 @@ ALTER TABLE `teacher_payouts` ADD CONSTRAINT `teacher_payouts_teacher_id_fkey` F
 
 -- AddForeignKey
 ALTER TABLE `analytics_daily_course` ADD CONSTRAINT `analytics_daily_course_course_id_fkey` FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `course_reviews` ADD CONSTRAINT `course_reviews_course_id_fkey` FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `course_reviews` ADD CONSTRAINT `course_reviews_user_id_fkey` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `node_restore_requests` ADD CONSTRAINT `node_restore_requests_node_id_fkey` FOREIGN KEY (`node_id`) REFERENCES `content_nodes`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `node_restore_requests` ADD CONSTRAINT `node_restore_requests_course_id_fkey` FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `node_restore_requests` ADD CONSTRAINT `node_restore_requests_requested_by_id_fkey` FOREIGN KEY (`requested_by_id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
+
+-- AddForeignKey
+ALTER TABLE `contact_messages` ADD CONSTRAINT `contact_messages_user_id_fkey` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 

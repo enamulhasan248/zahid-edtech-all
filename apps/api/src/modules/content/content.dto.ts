@@ -45,3 +45,7 @@ export class DraftDto {
 export class RestoreDto {
   @trim() @IsString() @IsNotEmpty() @MaxLength(500) reason: string;
 }
+
+export class RestoreRequestDto {
+  @IsOptional() @IsString() @MaxLength(500) reason?: string;
+}

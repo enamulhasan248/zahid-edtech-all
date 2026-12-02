@@ -9,7 +9,7 @@
 * 🟢 You can import this file directly.
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GatewayProcessOutcome = exports.GatewayEventType = exports.AuthEventType = exports.ActorType = exports.AuditOperation = exports.OutboxStatus = exports.NotificationStatus = exports.TxnType = exports.LedgerAccount = exports.PayoutMethod = exports.PayoutStatus = exports.EarningType = exports.RefundMethod = exports.RefundStatus = exports.PaymentStatus = exports.OrderStatus = exports.RedemptionStatus = exports.DiscountType = exports.ProgressStatus = exports.EnrollmentSource = exports.EnrollmentStatus = exports.AttemptStatus = exports.QuestionType = exports.MediaVisibility = exports.MediaStatus = exports.MediaProvider = exports.MediaKind = exports.ContentKind = exports.RevisionStatus = exports.NodeStatus = exports.NodeType = exports.CourseTeacherStatus = exports.CourseStatus = exports.MarketingChannel = exports.MessageChannel = exports.TokenPurpose = exports.SessionRevokeReason = exports.Locale = exports.UserStatus = exports.UserRole = void 0;
+exports.ContactStatus = exports.RestoreRequestStatus = exports.ReviewStatus = exports.GatewayProcessOutcome = exports.GatewayEventType = exports.AuthEventType = exports.ActorType = exports.AuditOperation = exports.OutboxStatus = exports.NotificationStatus = exports.TxnType = exports.LedgerAccount = exports.PayoutMethod = exports.PayoutStatus = exports.EarningType = exports.RefundMethod = exports.RefundStatus = exports.PaymentStatus = exports.OrderStatus = exports.RedemptionStatus = exports.DiscountType = exports.ProgressStatus = exports.EnrollmentSource = exports.EnrollmentStatus = exports.AttemptStatus = exports.QuestionType = exports.MediaVisibility = exports.MediaStatus = exports.MediaProvider = exports.MediaKind = exports.ContentKind = exports.RevisionStatus = exports.NodeStatus = exports.NodeType = exports.CourseTeacherStatus = exports.CourseStatus = exports.MarketingChannel = exports.MessageChannel = exports.TokenPurpose = exports.SessionRevokeReason = exports.Locale = exports.UserStatus = exports.UserRole = void 0;
 exports.UserRole = {
     STUDENT: 'STUDENT',
     TEACHER: 'TEACHER',
@@ -274,4 +274,17 @@ exports.GatewayProcessOutcome = {
     REJECTED_SIGNATURE: 'REJECTED_SIGNATURE',
     REJECTED_AMOUNT: 'REJECTED_AMOUNT',
     ERROR: 'ERROR'
+};
+exports.ReviewStatus = {
+    VISIBLE: 'VISIBLE',
+    HIDDEN: 'HIDDEN'
+};
+exports.RestoreRequestStatus = {
+    REQUESTED: 'REQUESTED',
+    RESTORED: 'RESTORED',
+    DECLINED: 'DECLINED'
+};
+exports.ContactStatus = {
+    NEW: 'NEW',
+    HANDLED: 'HANDLED'
 };

@@ -6,13 +6,34 @@ import { CourseRole, Public } from '../../common/auth/decorators';
 import { IdPipe } from '../../common/ids';
 import { Ctx, type RequestCtx } from '../../common/request-context';
 import { CreateUploadDto, MediaUrlQuery } from './media.dto';
+import { AppError } from '../../common/errors';
+import { AvatarUploadDto } from '../users/users.dto';
+import { UsersService } from '../users/users.service';
 import { MediaService } from './media.service';
 
 /** T-04 uploads (api-contract.md Studio — media). */
 @ApiTags('media')
 @Controller()
 export class MediaController {
-  constructor(private readonly media: MediaService) {}
+  constructor(
+    private readonly media: MediaService,
+    private readonly users: UsersService,
+  ) {}
+
+  /** W2-20 / W1-15 profile photo: presigned upload of the caller's own image (no course). */
+  @ApiBearerAuth() @Post('me/avatar')
+  avatarUpload(@Ctx() ctx: RequestCtx, @Body() dto: AvatarUploadDto) {
+    return this.media.createUpload(ctx, { ...dto, courseId: null, kind: 'IMAGE' });
+  }
+
+  /** Checks the stored file, then makes it the caller's public photo. */
+  @ApiBearerAuth() @HttpCode(200) @Post('me/avatar/:id/complete')
+  async avatarComplete(@Ctx() ctx: RequestCtx, @Param('id', IdPipe) id: string) {
+    const a = await this.media.require(id);
+    if (a.courseId || a.createdById !== ctx.userId) throw new AppError('NOT_FOUND');
+    await this.media.complete(ctx, id);
+    return this.users.setAvatar(ctx, id);
+  }
 
   @ApiBearerAuth() @CourseRole('TEACHER') @Post('media/uploads')
   createUpload(@Ctx() ctx: RequestCtx, @Body() dto: CreateUploadDto) {

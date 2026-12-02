@@ -61,6 +61,8 @@ AUDITED: dict[str, dict] = {
     "teacher_earnings": dict(course="{R}.course_id", target="{R}.teacher_id"),
     "teacher_payouts": dict(course="NULL", target="{R}.teacher_id"),
     "ad_spend": dict(course="NULL", target="NULL"),
+    "course_reviews": dict(course="{R}.course_id", target="{R}.user_id"),
+    "node_restore_requests": dict(course="{R}.course_id", target="{R}.requested_by_id"),
 }
 
 

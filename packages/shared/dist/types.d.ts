@@ -47,6 +47,9 @@ export interface AuthUser {
     mustChangePassword: boolean;
     tempPasswordExpiresAt: IsoDate | null;
     avatarUrl: string | null;
+    bio: string | null;
+    /** Teacher one-liner on the teachers directory (Brief Q2). */
+    headline: string | null;
     courseRoles: {
         courseId: Id;
         role: CourseRole;
@@ -60,7 +63,7 @@ export interface TeacherSummary {
     id: Id;
     fullName: string;
     avatarUrl: string | null;
-    /** NEW (Brief Q2): no DB column yet. */
+    /** Brief Q2 (users.headline). */
     headline: string | null;
 }
 export interface TeacherProfile extends TeacherSummary {
@@ -91,7 +94,7 @@ export interface CourseSummary {
     studentCount: number;
     publishedAt: IsoDate | null;
 }
-/** NEW (Brief Q3): no reviews table yet. */
+/** Average of visible reviews (course_reviews, Brief Q3). */
 export interface RatingSummary {
     average: number;
     count: number;
@@ -99,6 +102,7 @@ export interface RatingSummary {
 export interface CourseDetail extends CourseSummary {
     overview: RichText | null;
     courseAdminId: Id;
+    /** null while the course has no visible reviews. */
     rating: RatingSummary | null;
 }
 /** Public outline item (V-03): titles only, no lesson bodies. */

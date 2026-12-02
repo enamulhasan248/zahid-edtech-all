@@ -313,6 +313,7 @@ export type ContentNodeWhereInput = {
     quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null;
     progress?: Prisma.LessonProgressListRelationFilter;
     lastAccessedBy?: Prisma.EnrollmentListRelationFilter;
+    restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter;
 };
 export type ContentNodeOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -343,6 +344,7 @@ export type ContentNodeOrderByWithRelationInput = {
     quiz?: Prisma.QuizOrderByWithRelationInput;
     progress?: Prisma.LessonProgressOrderByRelationAggregateInput;
     lastAccessedBy?: Prisma.EnrollmentOrderByRelationAggregateInput;
+    restoreRequests?: Prisma.NodeRestoreRequestOrderByRelationAggregateInput;
     _relevance?: Prisma.ContentNodeOrderByRelevanceInput;
 };
 export type ContentNodeWhereUniqueInput = Prisma.AtLeast<{
@@ -379,6 +381,7 @@ export type ContentNodeWhereUniqueInput = Prisma.AtLeast<{
     quiz?: Prisma.XOR<Prisma.QuizNullableScalarRelationFilter, Prisma.QuizWhereInput> | null;
     progress?: Prisma.LessonProgressListRelationFilter;
     lastAccessedBy?: Prisma.EnrollmentListRelationFilter;
+    restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter;
 }, "id" | "id_courseId" | "siblingScope_sortKey_aliveGuard">;
 export type ContentNodeOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -461,6 +464,7 @@ export type ContentNodeCreateInput = {
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateInput = {
     id?: string;
@@ -489,6 +493,7 @@ export type ContentNodeUncheckedCreateInput = {
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -517,6 +522,7 @@ export type ContentNodeUpdateInput = {
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -545,6 +551,7 @@ export type ContentNodeUncheckedUpdateInput = {
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeCreateManyInput = {
     id?: string;
@@ -866,6 +873,18 @@ export type ContentNodeUpdateOneRequiredWithoutProgressNestedInput = {
     connect?: Prisma.ContentNodeWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.ContentNodeUpdateToOneWithWhereWithoutProgressInput, Prisma.ContentNodeUpdateWithoutProgressInput>, Prisma.ContentNodeUncheckedUpdateWithoutProgressInput>;
 };
+export type ContentNodeCreateNestedOneWithoutRestoreRequestsInput = {
+    create?: Prisma.XOR<Prisma.ContentNodeCreateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedCreateWithoutRestoreRequestsInput>;
+    connectOrCreate?: Prisma.ContentNodeCreateOrConnectWithoutRestoreRequestsInput;
+    connect?: Prisma.ContentNodeWhereUniqueInput;
+};
+export type ContentNodeUpdateOneRequiredWithoutRestoreRequestsNestedInput = {
+    create?: Prisma.XOR<Prisma.ContentNodeCreateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedCreateWithoutRestoreRequestsInput>;
+    connectOrCreate?: Prisma.ContentNodeCreateOrConnectWithoutRestoreRequestsInput;
+    upsert?: Prisma.ContentNodeUpsertWithoutRestoreRequestsInput;
+    connect?: Prisma.ContentNodeWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.ContentNodeUpdateToOneWithWhereWithoutRestoreRequestsInput, Prisma.ContentNodeUpdateWithoutRestoreRequestsInput>, Prisma.ContentNodeUncheckedUpdateWithoutRestoreRequestsInput>;
+};
 export type ContentNodeCreateWithoutCourseInput = {
     id?: string;
     nodeType: $Enums.NodeType;
@@ -892,6 +911,7 @@ export type ContentNodeCreateWithoutCourseInput = {
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutCourseInput = {
     id?: string;
@@ -919,6 +939,7 @@ export type ContentNodeUncheckedCreateWithoutCourseInput = {
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutCourseInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -993,6 +1014,7 @@ export type ContentNodeCreateWithoutChildrenInput = {
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutChildrenInput = {
     id?: string;
@@ -1020,6 +1042,7 @@ export type ContentNodeUncheckedCreateWithoutChildrenInput = {
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutChildrenInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1051,6 +1074,7 @@ export type ContentNodeCreateWithoutParentInput = {
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutParentInput = {
     id?: string;
@@ -1078,6 +1102,7 @@ export type ContentNodeUncheckedCreateWithoutParentInput = {
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutParentInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1122,6 +1147,7 @@ export type ContentNodeUpdateWithoutChildrenInput = {
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutChildrenInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1149,6 +1175,7 @@ export type ContentNodeUncheckedUpdateWithoutChildrenInput = {
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUpsertWithWhereUniqueWithoutParentInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1189,6 +1216,7 @@ export type ContentNodeCreateWithoutRevisionsInput = {
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutRevisionsInput = {
     id?: string;
@@ -1216,6 +1244,7 @@ export type ContentNodeUncheckedCreateWithoutRevisionsInput = {
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutRevisionsInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1256,6 +1285,7 @@ export type ContentNodeUpdateWithoutRevisionsInput = {
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutRevisionsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1283,6 +1313,7 @@ export type ContentNodeUncheckedUpdateWithoutRevisionsInput = {
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeCreateWithoutQuizInput = {
     id?: string;
@@ -1310,6 +1341,7 @@ export type ContentNodeCreateWithoutQuizInput = {
     revisions?: Prisma.ContentRevisionCreateNestedManyWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutQuizInput = {
     id?: string;
@@ -1337,6 +1369,7 @@ export type ContentNodeUncheckedCreateWithoutQuizInput = {
     revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutQuizInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1377,6 +1410,7 @@ export type ContentNodeUpdateWithoutQuizInput = {
     revisions?: Prisma.ContentRevisionUpdateManyWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutQuizInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1404,6 +1438,7 @@ export type ContentNodeUncheckedUpdateWithoutQuizInput = {
     revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeCreateWithoutLastAccessedByInput = {
     id?: string;
@@ -1431,6 +1466,7 @@ export type ContentNodeCreateWithoutLastAccessedByInput = {
     revisions?: Prisma.ContentRevisionCreateNestedManyWithoutNodeInput;
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutLastAccessedByInput = {
     id?: string;
@@ -1458,6 +1494,7 @@ export type ContentNodeUncheckedCreateWithoutLastAccessedByInput = {
     revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutNodeInput;
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutLastAccessedByInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1498,6 +1535,7 @@ export type ContentNodeUpdateWithoutLastAccessedByInput = {
     revisions?: Prisma.ContentRevisionUpdateManyWithoutNodeNestedInput;
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutLastAccessedByInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1525,6 +1563,7 @@ export type ContentNodeUncheckedUpdateWithoutLastAccessedByInput = {
     revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutNodeNestedInput;
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeCreateWithoutProgressInput = {
     id?: string;
@@ -1552,6 +1591,7 @@ export type ContentNodeCreateWithoutProgressInput = {
     revisions?: Prisma.ContentRevisionCreateNestedManyWithoutNodeInput;
     quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeUncheckedCreateWithoutProgressInput = {
     id?: string;
@@ -1579,6 +1619,7 @@ export type ContentNodeUncheckedCreateWithoutProgressInput = {
     revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutNodeInput;
     quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutNodeInput;
 };
 export type ContentNodeCreateOrConnectWithoutProgressInput = {
     where: Prisma.ContentNodeWhereUniqueInput;
@@ -1619,6 +1660,7 @@ export type ContentNodeUpdateWithoutProgressInput = {
     revisions?: Prisma.ContentRevisionUpdateManyWithoutNodeNestedInput;
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutProgressInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1645,6 +1687,132 @@ export type ContentNodeUncheckedUpdateWithoutProgressInput = {
     children?: Prisma.ContentNodeUncheckedUpdateManyWithoutParentNestedInput;
     revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutNodeNestedInput;
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
+    lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
+};
+export type ContentNodeCreateWithoutRestoreRequestsInput = {
+    id?: string;
+    nodeType: $Enums.NodeType;
+    depth?: number;
+    siblingScope?: string;
+    sortKey: string;
+    title: string;
+    status?: $Enums.NodeStatus;
+    isFreePreview?: boolean;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    updatedById?: string | null;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteBatchId?: string | null;
+    aliveGuard?: boolean | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    course: Prisma.CourseCreateNestedOneWithoutNodesInput;
+    parent?: Prisma.ContentNodeCreateNestedOneWithoutChildrenInput;
+    children?: Prisma.ContentNodeCreateNestedManyWithoutParentInput;
+    revisions?: Prisma.ContentRevisionCreateNestedManyWithoutNodeInput;
+    quiz?: Prisma.QuizCreateNestedOneWithoutNodeInput;
+    progress?: Prisma.LessonProgressCreateNestedManyWithoutNodeInput;
+    lastAccessedBy?: Prisma.EnrollmentCreateNestedManyWithoutLastNodeInput;
+};
+export type ContentNodeUncheckedCreateWithoutRestoreRequestsInput = {
+    id?: string;
+    courseId: string;
+    parentId?: string | null;
+    nodeType: $Enums.NodeType;
+    depth?: number;
+    siblingScope?: string;
+    sortKey: string;
+    title: string;
+    status?: $Enums.NodeStatus;
+    isFreePreview?: boolean;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    updatedById?: string | null;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteBatchId?: string | null;
+    aliveGuard?: boolean | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    children?: Prisma.ContentNodeUncheckedCreateNestedManyWithoutParentInput;
+    revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutNodeInput;
+    quiz?: Prisma.QuizUncheckedCreateNestedOneWithoutNodeInput;
+    progress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutNodeInput;
+    lastAccessedBy?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutLastNodeInput;
+};
+export type ContentNodeCreateOrConnectWithoutRestoreRequestsInput = {
+    where: Prisma.ContentNodeWhereUniqueInput;
+    create: Prisma.XOR<Prisma.ContentNodeCreateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedCreateWithoutRestoreRequestsInput>;
+};
+export type ContentNodeUpsertWithoutRestoreRequestsInput = {
+    update: Prisma.XOR<Prisma.ContentNodeUpdateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedUpdateWithoutRestoreRequestsInput>;
+    create: Prisma.XOR<Prisma.ContentNodeCreateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedCreateWithoutRestoreRequestsInput>;
+    where?: Prisma.ContentNodeWhereInput;
+};
+export type ContentNodeUpdateToOneWithWhereWithoutRestoreRequestsInput = {
+    where?: Prisma.ContentNodeWhereInput;
+    data: Prisma.XOR<Prisma.ContentNodeUpdateWithoutRestoreRequestsInput, Prisma.ContentNodeUncheckedUpdateWithoutRestoreRequestsInput>;
+};
+export type ContentNodeUpdateWithoutRestoreRequestsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    nodeType?: Prisma.EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType;
+    depth?: Prisma.IntFieldUpdateOperationsInput | number;
+    siblingScope?: Prisma.StringFieldUpdateOperationsInput | string;
+    sortKey?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumNodeStatusFieldUpdateOperationsInput | $Enums.NodeStatus;
+    isFreePreview?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    aliveGuard?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    course?: Prisma.CourseUpdateOneRequiredWithoutNodesNestedInput;
+    parent?: Prisma.ContentNodeUpdateOneWithoutChildrenNestedInput;
+    children?: Prisma.ContentNodeUpdateManyWithoutParentNestedInput;
+    revisions?: Prisma.ContentRevisionUpdateManyWithoutNodeNestedInput;
+    quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
+    progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
+    lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+};
+export type ContentNodeUncheckedUpdateWithoutRestoreRequestsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    courseId?: Prisma.StringFieldUpdateOperationsInput | string;
+    parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    nodeType?: Prisma.EnumNodeTypeFieldUpdateOperationsInput | $Enums.NodeType;
+    depth?: Prisma.IntFieldUpdateOperationsInput | number;
+    siblingScope?: Prisma.StringFieldUpdateOperationsInput | string;
+    sortKey?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumNodeStatusFieldUpdateOperationsInput | $Enums.NodeStatus;
+    isFreePreview?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteBatchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    aliveGuard?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    children?: Prisma.ContentNodeUncheckedUpdateManyWithoutParentNestedInput;
+    revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutNodeNestedInput;
+    quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
+    progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
 };
 export type ContentNodeCreateManyCourseInput = {
@@ -1695,6 +1863,7 @@ export type ContentNodeUpdateWithoutCourseInput = {
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutCourseInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1722,6 +1891,7 @@ export type ContentNodeUncheckedUpdateWithoutCourseInput = {
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateManyWithoutCourseInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1793,6 +1963,7 @@ export type ContentNodeUpdateWithoutParentInput = {
     quiz?: Prisma.QuizUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateWithoutParentInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1820,6 +1991,7 @@ export type ContentNodeUncheckedUpdateWithoutParentInput = {
     quiz?: Prisma.QuizUncheckedUpdateOneWithoutNodeNestedInput;
     progress?: Prisma.LessonProgressUncheckedUpdateManyWithoutNodeNestedInput;
     lastAccessedBy?: Prisma.EnrollmentUncheckedUpdateManyWithoutLastNodeNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutNodeNestedInput;
 };
 export type ContentNodeUncheckedUpdateManyWithoutParentInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1851,12 +2023,14 @@ export type ContentNodeCountOutputType = {
     revisions: number;
     progress: number;
     lastAccessedBy: number;
+    restoreRequests: number;
 };
 export type ContentNodeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     children?: boolean | ContentNodeCountOutputTypeCountChildrenArgs;
     revisions?: boolean | ContentNodeCountOutputTypeCountRevisionsArgs;
     progress?: boolean | ContentNodeCountOutputTypeCountProgressArgs;
     lastAccessedBy?: boolean | ContentNodeCountOutputTypeCountLastAccessedByArgs;
+    restoreRequests?: boolean | ContentNodeCountOutputTypeCountRestoreRequestsArgs;
 };
 /**
  * ContentNodeCountOutputType without action
@@ -1891,6 +2065,12 @@ export type ContentNodeCountOutputTypeCountProgressArgs<ExtArgs extends runtime.
 export type ContentNodeCountOutputTypeCountLastAccessedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.EnrollmentWhereInput;
 };
+/**
+ * ContentNodeCountOutputType without action
+ */
+export type ContentNodeCountOutputTypeCountRestoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.NodeRestoreRequestWhereInput;
+};
 export type ContentNodeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     courseId?: boolean;
@@ -1920,6 +2100,7 @@ export type ContentNodeSelect<ExtArgs extends runtime.Types.Extensions.InternalA
     quiz?: boolean | Prisma.ContentNode$quizArgs<ExtArgs>;
     progress?: boolean | Prisma.ContentNode$progressArgs<ExtArgs>;
     lastAccessedBy?: boolean | Prisma.ContentNode$lastAccessedByArgs<ExtArgs>;
+    restoreRequests?: boolean | Prisma.ContentNode$restoreRequestsArgs<ExtArgs>;
     _count?: boolean | Prisma.ContentNodeCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["contentNode"]>;
 export type ContentNodeSelectScalar = {
@@ -1954,6 +2135,7 @@ export type ContentNodeInclude<ExtArgs extends runtime.Types.Extensions.Internal
     quiz?: boolean | Prisma.ContentNode$quizArgs<ExtArgs>;
     progress?: boolean | Prisma.ContentNode$progressArgs<ExtArgs>;
     lastAccessedBy?: boolean | Prisma.ContentNode$lastAccessedByArgs<ExtArgs>;
+    restoreRequests?: boolean | Prisma.ContentNode$restoreRequestsArgs<ExtArgs>;
     _count?: boolean | Prisma.ContentNodeCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type $ContentNodePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1966,6 +2148,7 @@ export type $ContentNodePayload<ExtArgs extends runtime.Types.Extensions.Interna
         quiz: Prisma.$QuizPayload<ExtArgs> | null;
         progress: Prisma.$LessonProgressPayload<ExtArgs>[];
         lastAccessedBy: Prisma.$EnrollmentPayload<ExtArgs>[];
+        restoreRequests: Prisma.$NodeRestoreRequestPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
@@ -2293,6 +2476,7 @@ export interface Prisma__ContentNodeClient<T, Null = never, ExtArgs extends runt
     quiz<T extends Prisma.ContentNode$quizArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContentNode$quizArgs<ExtArgs>>): Prisma.Prisma__QuizClient<runtime.Types.Result.GetResult<Prisma.$QuizPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
     progress<T extends Prisma.ContentNode$progressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContentNode$progressArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LessonProgressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     lastAccessedBy<T extends Prisma.ContentNode$lastAccessedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContentNode$lastAccessedByArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    restoreRequests<T extends Prisma.ContentNode$restoreRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContentNode$restoreRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NodeRestoreRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2798,6 +2982,29 @@ export type ContentNode$lastAccessedByArgs<ExtArgs extends runtime.Types.Extensi
     take?: number;
     skip?: number;
     distinct?: Prisma.EnrollmentScalarFieldEnum | Prisma.EnrollmentScalarFieldEnum[];
+};
+/**
+ * ContentNode.restoreRequests
+ */
+export type ContentNode$restoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NodeRestoreRequest
+     */
+    select?: Prisma.NodeRestoreRequestSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the NodeRestoreRequest
+     */
+    omit?: Prisma.NodeRestoreRequestOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.NodeRestoreRequestInclude<ExtArgs> | null;
+    where?: Prisma.NodeRestoreRequestWhereInput;
+    orderBy?: Prisma.NodeRestoreRequestOrderByWithRelationInput | Prisma.NodeRestoreRequestOrderByWithRelationInput[];
+    cursor?: Prisma.NodeRestoreRequestWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.NodeRestoreRequestScalarFieldEnum | Prisma.NodeRestoreRequestScalarFieldEnum[];
 };
 /**
  * ContentNode without action

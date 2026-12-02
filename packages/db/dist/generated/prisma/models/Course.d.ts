@@ -305,6 +305,8 @@ export type CourseWhereInput = {
     revenueShares?: Prisma.CourseRevenueShareListRelationFilter;
     earnings?: Prisma.TeacherEarningListRelationFilter;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseListRelationFilter;
+    reviews?: Prisma.CourseReviewListRelationFilter;
+    restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter;
 };
 export type CourseOrderByWithRelationInput = {
     id?: Prisma.SortOrder;
@@ -343,6 +345,8 @@ export type CourseOrderByWithRelationInput = {
     revenueShares?: Prisma.CourseRevenueShareOrderByRelationAggregateInput;
     earnings?: Prisma.TeacherEarningOrderByRelationAggregateInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseOrderByRelationAggregateInput;
+    reviews?: Prisma.CourseReviewOrderByRelationAggregateInput;
+    restoreRequests?: Prisma.NodeRestoreRequestOrderByRelationAggregateInput;
     _relevance?: Prisma.CourseOrderByRelevanceInput;
 };
 export type CourseWhereUniqueInput = Prisma.AtLeast<{
@@ -385,6 +389,8 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
     revenueShares?: Prisma.CourseRevenueShareListRelationFilter;
     earnings?: Prisma.TeacherEarningListRelationFilter;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseListRelationFilter;
+    reviews?: Prisma.CourseReviewListRelationFilter;
+    restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter;
 }, "id" | "slug">;
 export type CourseOrderByWithAggregationInput = {
     id?: Prisma.SortOrder;
@@ -473,6 +479,8 @@ export type CourseCreateInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateInput = {
     id?: string;
@@ -509,6 +517,8 @@ export type CourseUncheckedCreateInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -545,6 +555,8 @@ export type CourseUpdateInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -581,6 +593,8 @@ export type CourseUncheckedUpdateInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateManyInput = {
     id?: string;
@@ -997,6 +1011,30 @@ export type CourseUpdateOneRequiredWithoutDailyAnalyticsNestedInput = {
     connect?: Prisma.CourseWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutDailyAnalyticsInput, Prisma.CourseUpdateWithoutDailyAnalyticsInput>, Prisma.CourseUncheckedUpdateWithoutDailyAnalyticsInput>;
 };
+export type CourseCreateNestedOneWithoutReviewsInput = {
+    create?: Prisma.XOR<Prisma.CourseCreateWithoutReviewsInput, Prisma.CourseUncheckedCreateWithoutReviewsInput>;
+    connectOrCreate?: Prisma.CourseCreateOrConnectWithoutReviewsInput;
+    connect?: Prisma.CourseWhereUniqueInput;
+};
+export type CourseUpdateOneRequiredWithoutReviewsNestedInput = {
+    create?: Prisma.XOR<Prisma.CourseCreateWithoutReviewsInput, Prisma.CourseUncheckedCreateWithoutReviewsInput>;
+    connectOrCreate?: Prisma.CourseCreateOrConnectWithoutReviewsInput;
+    upsert?: Prisma.CourseUpsertWithoutReviewsInput;
+    connect?: Prisma.CourseWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutReviewsInput, Prisma.CourseUpdateWithoutReviewsInput>, Prisma.CourseUncheckedUpdateWithoutReviewsInput>;
+};
+export type CourseCreateNestedOneWithoutRestoreRequestsInput = {
+    create?: Prisma.XOR<Prisma.CourseCreateWithoutRestoreRequestsInput, Prisma.CourseUncheckedCreateWithoutRestoreRequestsInput>;
+    connectOrCreate?: Prisma.CourseCreateOrConnectWithoutRestoreRequestsInput;
+    connect?: Prisma.CourseWhereUniqueInput;
+};
+export type CourseUpdateOneRequiredWithoutRestoreRequestsNestedInput = {
+    create?: Prisma.XOR<Prisma.CourseCreateWithoutRestoreRequestsInput, Prisma.CourseUncheckedCreateWithoutRestoreRequestsInput>;
+    connectOrCreate?: Prisma.CourseCreateOrConnectWithoutRestoreRequestsInput;
+    upsert?: Prisma.CourseUpsertWithoutRestoreRequestsInput;
+    connect?: Prisma.CourseWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutRestoreRequestsInput, Prisma.CourseUpdateWithoutRestoreRequestsInput>, Prisma.CourseUncheckedUpdateWithoutRestoreRequestsInput>;
+};
 export type CourseCreateWithoutCourseAdminInput = {
     id?: string;
     slug: string;
@@ -1031,6 +1069,8 @@ export type CourseCreateWithoutCourseAdminInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutCourseAdminInput = {
     id?: string;
@@ -1066,6 +1106,8 @@ export type CourseUncheckedCreateWithoutCourseAdminInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutCourseAdminInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1147,6 +1189,8 @@ export type CourseCreateWithoutSlugRedirectsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutSlugRedirectsInput = {
     id?: string;
@@ -1182,6 +1226,8 @@ export type CourseUncheckedCreateWithoutSlugRedirectsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutSlugRedirectsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1230,6 +1276,8 @@ export type CourseUpdateWithoutSlugRedirectsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutSlugRedirectsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1265,6 +1313,8 @@ export type CourseUncheckedUpdateWithoutSlugRedirectsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutTeachersInput = {
     id?: string;
@@ -1300,6 +1350,8 @@ export type CourseCreateWithoutTeachersInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutTeachersInput = {
     id?: string;
@@ -1335,6 +1387,8 @@ export type CourseUncheckedCreateWithoutTeachersInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutTeachersInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1383,6 +1437,8 @@ export type CourseUpdateWithoutTeachersInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutTeachersInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1418,6 +1474,8 @@ export type CourseUncheckedUpdateWithoutTeachersInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutNodesInput = {
     id?: string;
@@ -1453,6 +1511,8 @@ export type CourseCreateWithoutNodesInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutNodesInput = {
     id?: string;
@@ -1488,6 +1548,8 @@ export type CourseUncheckedCreateWithoutNodesInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutNodesInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1536,6 +1598,8 @@ export type CourseUpdateWithoutNodesInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutNodesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1571,6 +1635,8 @@ export type CourseUncheckedUpdateWithoutNodesInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutRevisionsInput = {
     id?: string;
@@ -1606,6 +1672,8 @@ export type CourseCreateWithoutRevisionsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutRevisionsInput = {
     id?: string;
@@ -1641,6 +1709,8 @@ export type CourseUncheckedCreateWithoutRevisionsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutRevisionsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1689,6 +1759,8 @@ export type CourseUpdateWithoutRevisionsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutRevisionsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1724,6 +1796,8 @@ export type CourseUncheckedUpdateWithoutRevisionsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutMediaAssetsInput = {
     id?: string;
@@ -1759,6 +1833,8 @@ export type CourseCreateWithoutMediaAssetsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutMediaAssetsInput = {
     id?: string;
@@ -1794,6 +1870,8 @@ export type CourseUncheckedCreateWithoutMediaAssetsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutMediaAssetsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1833,6 +1911,8 @@ export type CourseCreateWithoutThumbnailInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutThumbnailInput = {
     id?: string;
@@ -1868,6 +1948,8 @@ export type CourseUncheckedCreateWithoutThumbnailInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutThumbnailInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -1920,6 +2002,8 @@ export type CourseUpdateWithoutMediaAssetsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutMediaAssetsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1955,6 +2039,8 @@ export type CourseUncheckedUpdateWithoutMediaAssetsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUpsertWithWhereUniqueWithoutThumbnailInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2003,6 +2089,8 @@ export type CourseCreateWithoutQuizzesInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutQuizzesInput = {
     id?: string;
@@ -2038,6 +2126,8 @@ export type CourseUncheckedCreateWithoutQuizzesInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutQuizzesInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2086,6 +2176,8 @@ export type CourseUpdateWithoutQuizzesInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutQuizzesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2121,6 +2213,8 @@ export type CourseUncheckedUpdateWithoutQuizzesInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutQuizAttemptsInput = {
     id?: string;
@@ -2156,6 +2250,8 @@ export type CourseCreateWithoutQuizAttemptsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutQuizAttemptsInput = {
     id?: string;
@@ -2191,6 +2287,8 @@ export type CourseUncheckedCreateWithoutQuizAttemptsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutQuizAttemptsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2239,6 +2337,8 @@ export type CourseUpdateWithoutQuizAttemptsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutQuizAttemptsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2274,6 +2374,8 @@ export type CourseUncheckedUpdateWithoutQuizAttemptsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutEnrollmentsInput = {
     id?: string;
@@ -2309,6 +2411,8 @@ export type CourseCreateWithoutEnrollmentsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutEnrollmentsInput = {
     id?: string;
@@ -2344,6 +2448,8 @@ export type CourseUncheckedCreateWithoutEnrollmentsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutEnrollmentsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2392,6 +2498,8 @@ export type CourseUpdateWithoutEnrollmentsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2427,6 +2535,8 @@ export type CourseUncheckedUpdateWithoutEnrollmentsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutLessonProgressInput = {
     id?: string;
@@ -2462,6 +2572,8 @@ export type CourseCreateWithoutLessonProgressInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutLessonProgressInput = {
     id?: string;
@@ -2497,6 +2609,8 @@ export type CourseUncheckedCreateWithoutLessonProgressInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutLessonProgressInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2545,6 +2659,8 @@ export type CourseUpdateWithoutLessonProgressInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutLessonProgressInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2580,6 +2696,8 @@ export type CourseUncheckedUpdateWithoutLessonProgressInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutCouponsInput = {
     id?: string;
@@ -2615,6 +2733,8 @@ export type CourseCreateWithoutCouponsInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutCouponsInput = {
     id?: string;
@@ -2650,6 +2770,8 @@ export type CourseUncheckedCreateWithoutCouponsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutCouponsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2698,6 +2820,8 @@ export type CourseUpdateWithoutCouponsInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutCouponsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2733,6 +2857,8 @@ export type CourseUncheckedUpdateWithoutCouponsInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutOrdersInput = {
     id?: string;
@@ -2768,6 +2894,8 @@ export type CourseCreateWithoutOrdersInput = {
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutOrdersInput = {
     id?: string;
@@ -2803,6 +2931,8 @@ export type CourseUncheckedCreateWithoutOrdersInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutOrdersInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -2851,6 +2981,8 @@ export type CourseUpdateWithoutOrdersInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutOrdersInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -2886,6 +3018,8 @@ export type CourseUncheckedUpdateWithoutOrdersInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutRevenueSharesInput = {
     id?: string;
@@ -2921,6 +3055,8 @@ export type CourseCreateWithoutRevenueSharesInput = {
     orders?: Prisma.OrderCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutRevenueSharesInput = {
     id?: string;
@@ -2956,6 +3092,8 @@ export type CourseUncheckedCreateWithoutRevenueSharesInput = {
     orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutRevenueSharesInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -3004,6 +3142,8 @@ export type CourseUpdateWithoutRevenueSharesInput = {
     orders?: Prisma.OrderUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutRevenueSharesInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3039,6 +3179,8 @@ export type CourseUncheckedUpdateWithoutRevenueSharesInput = {
     orders?: Prisma.OrderUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutEarningsInput = {
     id?: string;
@@ -3074,6 +3216,8 @@ export type CourseCreateWithoutEarningsInput = {
     orders?: Prisma.OrderCreateNestedManyWithoutCourseInput;
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutEarningsInput = {
     id?: string;
@@ -3109,6 +3253,8 @@ export type CourseUncheckedCreateWithoutEarningsInput = {
     orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCourseInput;
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutEarningsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -3157,6 +3303,8 @@ export type CourseUpdateWithoutEarningsInput = {
     orders?: Prisma.OrderUpdateManyWithoutCourseNestedInput;
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutEarningsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3192,6 +3340,8 @@ export type CourseUncheckedUpdateWithoutEarningsInput = {
     orders?: Prisma.OrderUncheckedUpdateManyWithoutCourseNestedInput;
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateWithoutDailyAnalyticsInput = {
     id?: string;
@@ -3227,6 +3377,8 @@ export type CourseCreateWithoutDailyAnalyticsInput = {
     orders?: Prisma.OrderCreateNestedManyWithoutCourseInput;
     revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
 };
 export type CourseUncheckedCreateWithoutDailyAnalyticsInput = {
     id?: string;
@@ -3262,6 +3414,8 @@ export type CourseUncheckedCreateWithoutDailyAnalyticsInput = {
     orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCourseInput;
     revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
     earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
 };
 export type CourseCreateOrConnectWithoutDailyAnalyticsInput = {
     where: Prisma.CourseWhereUniqueInput;
@@ -3310,6 +3464,8 @@ export type CourseUpdateWithoutDailyAnalyticsInput = {
     orders?: Prisma.OrderUpdateManyWithoutCourseNestedInput;
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutDailyAnalyticsInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3345,6 +3501,330 @@ export type CourseUncheckedUpdateWithoutDailyAnalyticsInput = {
     orders?: Prisma.OrderUncheckedUpdateManyWithoutCourseNestedInput;
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
+};
+export type CourseCreateWithoutReviewsInput = {
+    id?: string;
+    slug: string;
+    title: string;
+    subtitle?: string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language: $Enums.Locale;
+    price: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: string;
+    status?: $Enums.CourseStatus;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteReason?: string | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    courseAdmin: Prisma.UserCreateNestedOneWithoutAdminOfCoursesInput;
+    thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutThumbnailOfInput;
+    slugRedirects?: Prisma.CourseSlugRedirectCreateNestedManyWithoutCourseInput;
+    teachers?: Prisma.CourseTeacherCreateNestedManyWithoutCourseInput;
+    nodes?: Prisma.ContentNodeCreateNestedManyWithoutCourseInput;
+    revisions?: Prisma.ContentRevisionCreateNestedManyWithoutCourseInput;
+    mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutCourseInput;
+    quizzes?: Prisma.QuizCreateNestedManyWithoutCourseInput;
+    quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutCourseInput;
+    enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput;
+    lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput;
+    coupons?: Prisma.CouponCreateNestedManyWithoutCourseInput;
+    orders?: Prisma.OrderCreateNestedManyWithoutCourseInput;
+    revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
+    earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutCourseInput;
+};
+export type CourseUncheckedCreateWithoutReviewsInput = {
+    id?: string;
+    slug: string;
+    title: string;
+    subtitle?: string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language: $Enums.Locale;
+    thumbnailMediaId?: string | null;
+    price: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: string;
+    status?: $Enums.CourseStatus;
+    courseAdminId: string;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteReason?: string | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    slugRedirects?: Prisma.CourseSlugRedirectUncheckedCreateNestedManyWithoutCourseInput;
+    teachers?: Prisma.CourseTeacherUncheckedCreateNestedManyWithoutCourseInput;
+    nodes?: Prisma.ContentNodeUncheckedCreateNestedManyWithoutCourseInput;
+    revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutCourseInput;
+    mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutCourseInput;
+    quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutCourseInput;
+    quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutCourseInput;
+    enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput;
+    coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutCourseInput;
+    orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCourseInput;
+    revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
+    earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutCourseInput;
+};
+export type CourseCreateOrConnectWithoutReviewsInput = {
+    where: Prisma.CourseWhereUniqueInput;
+    create: Prisma.XOR<Prisma.CourseCreateWithoutReviewsInput, Prisma.CourseUncheckedCreateWithoutReviewsInput>;
+};
+export type CourseUpsertWithoutReviewsInput = {
+    update: Prisma.XOR<Prisma.CourseUpdateWithoutReviewsInput, Prisma.CourseUncheckedUpdateWithoutReviewsInput>;
+    create: Prisma.XOR<Prisma.CourseCreateWithoutReviewsInput, Prisma.CourseUncheckedCreateWithoutReviewsInput>;
+    where?: Prisma.CourseWhereInput;
+};
+export type CourseUpdateToOneWithWhereWithoutReviewsInput = {
+    where?: Prisma.CourseWhereInput;
+    data: Prisma.XOR<Prisma.CourseUpdateWithoutReviewsInput, Prisma.CourseUncheckedUpdateWithoutReviewsInput>;
+};
+export type CourseUpdateWithoutReviewsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale;
+    price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    courseAdmin?: Prisma.UserUpdateOneRequiredWithoutAdminOfCoursesNestedInput;
+    thumbnail?: Prisma.MediaAssetUpdateOneWithoutThumbnailOfNestedInput;
+    slugRedirects?: Prisma.CourseSlugRedirectUpdateManyWithoutCourseNestedInput;
+    teachers?: Prisma.CourseTeacherUpdateManyWithoutCourseNestedInput;
+    nodes?: Prisma.ContentNodeUpdateManyWithoutCourseNestedInput;
+    revisions?: Prisma.ContentRevisionUpdateManyWithoutCourseNestedInput;
+    mediaAssets?: Prisma.MediaAssetUpdateManyWithoutCourseNestedInput;
+    quizzes?: Prisma.QuizUpdateManyWithoutCourseNestedInput;
+    quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutCourseNestedInput;
+    enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput;
+    lessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput;
+    coupons?: Prisma.CouponUpdateManyWithoutCourseNestedInput;
+    orders?: Prisma.OrderUpdateManyWithoutCourseNestedInput;
+    revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
+    earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
+};
+export type CourseUncheckedUpdateWithoutReviewsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale;
+    thumbnailMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus;
+    courseAdminId?: Prisma.StringFieldUpdateOperationsInput | string;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    slugRedirects?: Prisma.CourseSlugRedirectUncheckedUpdateManyWithoutCourseNestedInput;
+    teachers?: Prisma.CourseTeacherUncheckedUpdateManyWithoutCourseNestedInput;
+    nodes?: Prisma.ContentNodeUncheckedUpdateManyWithoutCourseNestedInput;
+    revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutCourseNestedInput;
+    mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutCourseNestedInput;
+    quizzes?: Prisma.QuizUncheckedUpdateManyWithoutCourseNestedInput;
+    quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutCourseNestedInput;
+    enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput;
+    coupons?: Prisma.CouponUncheckedUpdateManyWithoutCourseNestedInput;
+    orders?: Prisma.OrderUncheckedUpdateManyWithoutCourseNestedInput;
+    revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
+    earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
+};
+export type CourseCreateWithoutRestoreRequestsInput = {
+    id?: string;
+    slug: string;
+    title: string;
+    subtitle?: string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language: $Enums.Locale;
+    price: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: string;
+    status?: $Enums.CourseStatus;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteReason?: string | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    courseAdmin: Prisma.UserCreateNestedOneWithoutAdminOfCoursesInput;
+    thumbnail?: Prisma.MediaAssetCreateNestedOneWithoutThumbnailOfInput;
+    slugRedirects?: Prisma.CourseSlugRedirectCreateNestedManyWithoutCourseInput;
+    teachers?: Prisma.CourseTeacherCreateNestedManyWithoutCourseInput;
+    nodes?: Prisma.ContentNodeCreateNestedManyWithoutCourseInput;
+    revisions?: Prisma.ContentRevisionCreateNestedManyWithoutCourseInput;
+    mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutCourseInput;
+    quizzes?: Prisma.QuizCreateNestedManyWithoutCourseInput;
+    quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutCourseInput;
+    enrollments?: Prisma.EnrollmentCreateNestedManyWithoutCourseInput;
+    lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutCourseInput;
+    coupons?: Prisma.CouponCreateNestedManyWithoutCourseInput;
+    orders?: Prisma.OrderCreateNestedManyWithoutCourseInput;
+    revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutCourseInput;
+    earnings?: Prisma.TeacherEarningCreateNestedManyWithoutCourseInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewCreateNestedManyWithoutCourseInput;
+};
+export type CourseUncheckedCreateWithoutRestoreRequestsInput = {
+    id?: string;
+    slug: string;
+    title: string;
+    subtitle?: string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language: $Enums.Locale;
+    thumbnailMediaId?: string | null;
+    price: runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: string;
+    status?: $Enums.CourseStatus;
+    courseAdminId: string;
+    publishedAt?: Date | string | null;
+    firstPublishedAt?: Date | string | null;
+    createdById: string;
+    deletedAt?: Date | string | null;
+    deletedById?: string | null;
+    deleteReason?: string | null;
+    lockVersion?: number;
+    createdAt?: Date | string;
+    updatedAt?: Date | string;
+    slugRedirects?: Prisma.CourseSlugRedirectUncheckedCreateNestedManyWithoutCourseInput;
+    teachers?: Prisma.CourseTeacherUncheckedCreateNestedManyWithoutCourseInput;
+    nodes?: Prisma.ContentNodeUncheckedCreateNestedManyWithoutCourseInput;
+    revisions?: Prisma.ContentRevisionUncheckedCreateNestedManyWithoutCourseInput;
+    mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutCourseInput;
+    quizzes?: Prisma.QuizUncheckedCreateNestedManyWithoutCourseInput;
+    quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutCourseInput;
+    enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutCourseInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutCourseInput;
+    coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutCourseInput;
+    orders?: Prisma.OrderUncheckedCreateNestedManyWithoutCourseInput;
+    revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutCourseInput;
+    earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutCourseInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedCreateNestedManyWithoutCourseInput;
+    reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutCourseInput;
+};
+export type CourseCreateOrConnectWithoutRestoreRequestsInput = {
+    where: Prisma.CourseWhereUniqueInput;
+    create: Prisma.XOR<Prisma.CourseCreateWithoutRestoreRequestsInput, Prisma.CourseUncheckedCreateWithoutRestoreRequestsInput>;
+};
+export type CourseUpsertWithoutRestoreRequestsInput = {
+    update: Prisma.XOR<Prisma.CourseUpdateWithoutRestoreRequestsInput, Prisma.CourseUncheckedUpdateWithoutRestoreRequestsInput>;
+    create: Prisma.XOR<Prisma.CourseCreateWithoutRestoreRequestsInput, Prisma.CourseUncheckedCreateWithoutRestoreRequestsInput>;
+    where?: Prisma.CourseWhereInput;
+};
+export type CourseUpdateToOneWithWhereWithoutRestoreRequestsInput = {
+    where?: Prisma.CourseWhereInput;
+    data: Prisma.XOR<Prisma.CourseUpdateWithoutRestoreRequestsInput, Prisma.CourseUncheckedUpdateWithoutRestoreRequestsInput>;
+};
+export type CourseUpdateWithoutRestoreRequestsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale;
+    price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    courseAdmin?: Prisma.UserUpdateOneRequiredWithoutAdminOfCoursesNestedInput;
+    thumbnail?: Prisma.MediaAssetUpdateOneWithoutThumbnailOfNestedInput;
+    slugRedirects?: Prisma.CourseSlugRedirectUpdateManyWithoutCourseNestedInput;
+    teachers?: Prisma.CourseTeacherUpdateManyWithoutCourseNestedInput;
+    nodes?: Prisma.ContentNodeUpdateManyWithoutCourseNestedInput;
+    revisions?: Prisma.ContentRevisionUpdateManyWithoutCourseNestedInput;
+    mediaAssets?: Prisma.MediaAssetUpdateManyWithoutCourseNestedInput;
+    quizzes?: Prisma.QuizUpdateManyWithoutCourseNestedInput;
+    quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutCourseNestedInput;
+    enrollments?: Prisma.EnrollmentUpdateManyWithoutCourseNestedInput;
+    lessonProgress?: Prisma.LessonProgressUpdateManyWithoutCourseNestedInput;
+    coupons?: Prisma.CouponUpdateManyWithoutCourseNestedInput;
+    orders?: Prisma.OrderUpdateManyWithoutCourseNestedInput;
+    revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
+    earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+};
+export type CourseUncheckedUpdateWithoutRestoreRequestsInput = {
+    id?: Prisma.StringFieldUpdateOperationsInput | string;
+    slug?: Prisma.StringFieldUpdateOperationsInput | string;
+    title?: Prisma.StringFieldUpdateOperationsInput | string;
+    subtitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    overview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue;
+    language?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale;
+    thumbnailMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string;
+    currency?: Prisma.StringFieldUpdateOperationsInput | string;
+    status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus;
+    courseAdminId?: Prisma.StringFieldUpdateOperationsInput | string;
+    publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    firstPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    createdById?: Prisma.StringFieldUpdateOperationsInput | string;
+    deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+    deletedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    deleteReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    lockVersion?: Prisma.IntFieldUpdateOperationsInput | number;
+    createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+    slugRedirects?: Prisma.CourseSlugRedirectUncheckedUpdateManyWithoutCourseNestedInput;
+    teachers?: Prisma.CourseTeacherUncheckedUpdateManyWithoutCourseNestedInput;
+    nodes?: Prisma.ContentNodeUncheckedUpdateManyWithoutCourseNestedInput;
+    revisions?: Prisma.ContentRevisionUncheckedUpdateManyWithoutCourseNestedInput;
+    mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutCourseNestedInput;
+    quizzes?: Prisma.QuizUncheckedUpdateManyWithoutCourseNestedInput;
+    quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutCourseNestedInput;
+    enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutCourseNestedInput;
+    lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutCourseNestedInput;
+    coupons?: Prisma.CouponUncheckedUpdateManyWithoutCourseNestedInput;
+    orders?: Prisma.OrderUncheckedUpdateManyWithoutCourseNestedInput;
+    revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
+    earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
+    dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseCreateManyCourseAdminInput = {
     id?: string;
@@ -3401,6 +3881,8 @@ export type CourseUpdateWithoutCourseAdminInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutCourseAdminInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3436,6 +3918,8 @@ export type CourseUncheckedUpdateWithoutCourseAdminInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateManyWithoutCourseAdminInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3513,6 +3997,8 @@ export type CourseUpdateWithoutThumbnailInput = {
     revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateWithoutThumbnailInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3548,6 +4034,8 @@ export type CourseUncheckedUpdateWithoutThumbnailInput = {
     revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutCourseNestedInput;
     earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutCourseNestedInput;
     dailyAnalytics?: Prisma.AnalyticsDailyCourseUncheckedUpdateManyWithoutCourseNestedInput;
+    reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutCourseNestedInput;
+    restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutCourseNestedInput;
 };
 export type CourseUncheckedUpdateManyWithoutThumbnailInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -3588,6 +4076,8 @@ export type CourseCountOutputType = {
     revenueShares: number;
     earnings: number;
     dailyAnalytics: number;
+    reviews: number;
+    restoreRequests: number;
 };
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     slugRedirects?: boolean | CourseCountOutputTypeCountSlugRedirectsArgs;
@@ -3604,6 +4094,8 @@ export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
     revenueShares?: boolean | CourseCountOutputTypeCountRevenueSharesArgs;
     earnings?: boolean | CourseCountOutputTypeCountEarningsArgs;
     dailyAnalytics?: boolean | CourseCountOutputTypeCountDailyAnalyticsArgs;
+    reviews?: boolean | CourseCountOutputTypeCountReviewsArgs;
+    restoreRequests?: boolean | CourseCountOutputTypeCountRestoreRequestsArgs;
 };
 /**
  * CourseCountOutputType without action
@@ -3698,6 +4190,18 @@ export type CourseCountOutputTypeCountEarningsArgs<ExtArgs extends runtime.Types
 export type CourseCountOutputTypeCountDailyAnalyticsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.AnalyticsDailyCourseWhereInput;
 };
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.CourseReviewWhereInput;
+};
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountRestoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.NodeRestoreRequestWhereInput;
+};
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     id?: boolean;
     slug?: boolean;
@@ -3735,6 +4239,8 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     revenueShares?: boolean | Prisma.Course$revenueSharesArgs<ExtArgs>;
     earnings?: boolean | Prisma.Course$earningsArgs<ExtArgs>;
     dailyAnalytics?: boolean | Prisma.Course$dailyAnalyticsArgs<ExtArgs>;
+    reviews?: boolean | Prisma.Course$reviewsArgs<ExtArgs>;
+    restoreRequests?: boolean | Prisma.Course$restoreRequestsArgs<ExtArgs>;
     _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["course"]>;
 export type CourseSelectScalar = {
@@ -3777,6 +4283,8 @@ export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     revenueShares?: boolean | Prisma.Course$revenueSharesArgs<ExtArgs>;
     earnings?: boolean | Prisma.Course$earningsArgs<ExtArgs>;
     dailyAnalytics?: boolean | Prisma.Course$dailyAnalyticsArgs<ExtArgs>;
+    reviews?: boolean | Prisma.Course$reviewsArgs<ExtArgs>;
+    restoreRequests?: boolean | Prisma.Course$restoreRequestsArgs<ExtArgs>;
     _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3798,6 +4306,8 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
         revenueShares: Prisma.$CourseRevenueSharePayload<ExtArgs>[];
         earnings: Prisma.$TeacherEarningPayload<ExtArgs>[];
         dailyAnalytics: Prisma.$AnalyticsDailyCoursePayload<ExtArgs>[];
+        reviews: Prisma.$CourseReviewPayload<ExtArgs>[];
+        restoreRequests: Prisma.$NodeRestoreRequestPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         id: string;
@@ -4126,6 +4636,8 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
     revenueShares<T extends Prisma.Course$revenueSharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$revenueSharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseRevenueSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     earnings<T extends Prisma.Course$earningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$earningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherEarningPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     dailyAnalytics<T extends Prisma.Course$dailyAnalyticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$dailyAnalyticsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnalyticsDailyCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    reviews<T extends Prisma.Course$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    restoreRequests<T extends Prisma.Course$restoreRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$restoreRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NodeRestoreRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4842,6 +5354,52 @@ export type Course$dailyAnalyticsArgs<ExtArgs extends runtime.Types.Extensions.I
     take?: number;
     skip?: number;
     distinct?: Prisma.AnalyticsDailyCourseScalarFieldEnum | Prisma.AnalyticsDailyCourseScalarFieldEnum[];
+};
+/**
+ * Course.reviews
+ */
+export type Course$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CourseReview
+     */
+    select?: Prisma.CourseReviewSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the CourseReview
+     */
+    omit?: Prisma.CourseReviewOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.CourseReviewInclude<ExtArgs> | null;
+    where?: Prisma.CourseReviewWhereInput;
+    orderBy?: Prisma.CourseReviewOrderByWithRelationInput | Prisma.CourseReviewOrderByWithRelationInput[];
+    cursor?: Prisma.CourseReviewWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.CourseReviewScalarFieldEnum | Prisma.CourseReviewScalarFieldEnum[];
+};
+/**
+ * Course.restoreRequests
+ */
+export type Course$restoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NodeRestoreRequest
+     */
+    select?: Prisma.NodeRestoreRequestSelect<ExtArgs> | null;
+    /**
+     * Omit specific fields from the NodeRestoreRequest
+     */
+    omit?: Prisma.NodeRestoreRequestOmit<ExtArgs> | null;
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: Prisma.NodeRestoreRequestInclude<ExtArgs> | null;
+    where?: Prisma.NodeRestoreRequestWhereInput;
+    orderBy?: Prisma.NodeRestoreRequestOrderByWithRelationInput | Prisma.NodeRestoreRequestOrderByWithRelationInput[];
+    cursor?: Prisma.NodeRestoreRequestWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.NodeRestoreRequestScalarFieldEnum | Prisma.NodeRestoreRequestScalarFieldEnum[];
 };
 /**
  * Course without action

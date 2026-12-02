@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RestoreDto = exports.DraftDto = exports.AttachmentDto = exports.UpdateNodeDto = exports.CreateNodeDto = void 0;
+exports.RestoreRequestDto = exports.RestoreDto = exports.DraftDto = exports.AttachmentDto = exports.UpdateNodeDto = exports.CreateNodeDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
@@ -98,7 +98,7 @@ __decorate([
 ], AttachmentDto.prototype, "label", void 0);
 class DraftDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { lockVersion: { required: false, type: () => Number, description: "Required when a draft already exists (409 STALE_WRITE on a mismatch).", minimum: 0 }, title: { required: true, type: () => String, maxLength: 255 }, contentKind: { required: true, enum: ["VIDEO", "PDF", "IMAGE", "FILE", "TEXT"], enum: ['TEXT', 'PDF', 'VIDEO', 'IMAGE', 'FILE'] }, body: { required: false, type: "object", additionalProperties: true, nullable: true, description: "Tiptap JSON (text body or the caption of a media lesson)." }, mediaAssetId: { required: false, type: () => String, nullable: true, format: "uuid" }, estimatedMinutes: { required: false, type: () => Number, nullable: true, minimum: 0, maximum: 10000 }, attachments: { required: false, type: () => [require("./content.dto").AttachmentDto], maxItems: 20 } };
+        return { lockVersion: { required: false, type: () => Number, description: "Required when a draft already exists (409 STALE_WRITE on a mismatch).", minimum: 0 }, title: { required: true, type: () => String, maxLength: 255 }, contentKind: { required: true, enum: ["TEXT", "PDF", "VIDEO", "IMAGE", "FILE"], enum: ['TEXT', 'PDF', 'VIDEO', 'IMAGE', 'FILE'] }, body: { required: false, type: "object", additionalProperties: true, nullable: true, description: "Tiptap JSON (text body or the caption of a media lesson)." }, mediaAssetId: { required: false, type: () => String, nullable: true, format: "uuid" }, estimatedMinutes: { required: false, type: () => Number, nullable: true, minimum: 0, maximum: 10000 }, attachments: { required: false, type: () => [require("./content.dto").AttachmentDto], maxItems: 20 } };
     }
 }
 exports.DraftDto = DraftDto;
@@ -159,4 +159,16 @@ __decorate([
     (0, class_validator_1.MaxLength)(500),
     __metadata("design:type", String)
 ], RestoreDto.prototype, "reason", void 0);
+class RestoreRequestDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { reason: { required: false, type: () => String, maxLength: 500 } };
+    }
+}
+exports.RestoreRequestDto = RestoreRequestDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(500),
+    __metadata("design:type", String)
+], RestoreRequestDto.prototype, "reason", void 0);
 //# sourceMappingURL=content.dto.js.map

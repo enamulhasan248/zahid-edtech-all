@@ -264,3 +264,19 @@ export type PaymentGatewayEvent = Prisma.PaymentGatewayEventModel;
  * X-03: every signed URL issued or refused.
  */
 export type MediaAccessLog = Prisma.MediaAccessLogModel;
+/**
+ * Model CourseReview
+ * Student course reviews (Brief Q3). One per student per course; only students with an
+ * ACTIVE enrollment may write one (API check). Admins hide abusive ones (moderation, audited).
+ */
+export type CourseReview = Prisma.CourseReviewModel;
+/**
+ * Model NodeRestoreRequest
+ * Teacher asks the platform admin to restore a deleted batch (Brief Q13, W2-13 / W3-07).
+ */
+export type NodeRestoreRequest = Prisma.NodeRestoreRequestModel;
+/**
+ * Model ContactMessage
+ * Public contact form (Brief Q12, W1-28). Read and closed by the platform admin.
+ */
+export type ContactMessage = Prisma.ContactMessageModel;

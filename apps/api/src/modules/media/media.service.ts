@@ -50,12 +50,13 @@ export class MediaService implements OnModuleInit {
     this.registry.schedule({ id: 'media.cleanup', queue: 'maintenance', pattern: '15 * * * *' }, () => this.cleanup());
   }
 
-  async createUpload(ctx: RequestCtx, d: { courseId: string; kind: MediaKind; filename: string; mimeType: string; sizeBytes: number }) {
+  /** courseId null = the caller's own file (avatar, IMAGE only), stored under users/<id>/. */
+  async createUpload(ctx: RequestCtx, d: { courseId: string | null; kind: MediaKind; filename: string; mimeType: string; sizeBytes: number }) {
     const limit = LIMITS[d.kind];
     if (!limit.types.includes(d.mimeType)) throw new AppError('VALIDATION_FAILED', { fields: { mimeType: 'FILE_TYPE' } });
     if (d.sizeBytes > limit.maxBytes) throw new AppError('VALIDATION_FAILED', { fields: { sizeBytes: 'FILE_TOO_LARGE' }, maxBytes: limit.maxBytes });
     const id = uuidv7();
-    const storageKey = `courses/${d.courseId}/${id}/${safeFilename(d.filename)}`;
+    const storageKey = `${d.courseId ? `courses/${d.courseId}` : `users/${ctx.userId}`}/${id}/${safeFilename(d.filename)}`;
     const isVideo = d.kind === 'VIDEO';
     await withAudit(
       this.prisma.db,
@@ -199,7 +200,7 @@ export class MediaService implements OnModuleInit {
     };
   }
 
-  private async require(id: string) {
+  async require(id: string) {
     const a = await this.prisma.db.mediaAsset.findUnique({ where: { id } });
     if (!a) throw new AppError('NOT_FOUND');
     return a;

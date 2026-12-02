@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UserListQuery = exports.ResetPasswordDto = exports.ReasonDto = exports.CreateTeacherDto = exports.UpdateMeDto = void 0;
+exports.AvatarUploadDto = exports.UserListQuery = exports.ResetPasswordDto = exports.ReasonDto = exports.CreateTeacherDto = exports.UpdateMeDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
@@ -17,7 +17,7 @@ const pagination_1 = require("../../common/pagination");
 const trim = () => (0, class_transformer_1.Transform)(({ value }) => (typeof value === 'string' ? value.trim() : value));
 class UpdateMeDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { fullName: { required: false, type: () => String, maxLength: 150 }, preferredLocale: { required: false, enum: ["en", "bn"], enum: ['en', 'bn'] }, bio: { required: false, type: () => String, maxLength: 5000 }, email: { required: false, type: () => String, description: "Changing it clears verification and sends a new link (V-05).", maxLength: 254, format: "email" } };
+        return { fullName: { required: false, type: () => String, maxLength: 150 }, preferredLocale: { required: false, enum: ["en", "bn"], enum: ['en', 'bn'] }, bio: { required: false, type: () => String, maxLength: 5000 }, headline: { required: false, type: () => String, description: "Teacher one-liner (Brief Q2).", maxLength: 160 }, avatarMediaId: { required: false, description: "null removes the photo; set a photo with POST /me/avatar + complete.", enum: [null] }, email: { required: false, type: () => String, description: "Changing it clears verification and sends a new link (V-05).", maxLength: 254, format: "email" } };
     }
 }
 exports.UpdateMeDto = UpdateMeDto;
@@ -43,13 +43,25 @@ __decorate([
 __decorate([
     (0, class_validator_1.IsOptional)(),
     trim(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(160),
+    __metadata("design:type", String)
+], UpdateMeDto.prototype, "headline", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsIn)([null]),
+    __metadata("design:type", void 0)
+], UpdateMeDto.prototype, "avatarMediaId", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    trim(),
     (0, class_validator_1.IsEmail)(),
     (0, class_validator_1.MaxLength)(254),
     __metadata("design:type", String)
 ], UpdateMeDto.prototype, "email", void 0);
 class CreateTeacherDto {
     static _OPENAPI_METADATA_FACTORY() {
-        return { email: { required: true, type: () => String, maxLength: 254, format: "email" }, fullName: { required: true, type: () => String, maxLength: 150 }, preferredLocale: { required: true, enum: ["en", "bn"], enum: ['en', 'bn'] }, bio: { required: false, type: () => String, maxLength: 5000 }, sendWelcome: { required: true, type: () => Boolean } };
+        return { email: { required: true, type: () => String, maxLength: 254, format: "email" }, fullName: { required: true, type: () => String, maxLength: 150 }, preferredLocale: { required: true, enum: ["en", "bn"], enum: ['en', 'bn'] }, bio: { required: false, type: () => String, maxLength: 5000 }, headline: { required: false, type: () => String, maxLength: 160 }, sendWelcome: { required: true, type: () => Boolean } };
     }
 }
 exports.CreateTeacherDto = CreateTeacherDto;
@@ -76,6 +88,13 @@ __decorate([
     (0, class_validator_1.MaxLength)(5000),
     __metadata("design:type", String)
 ], CreateTeacherDto.prototype, "bio", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    trim(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(160),
+    __metadata("design:type", String)
+], CreateTeacherDto.prototype, "headline", void 0);
 __decorate([
     (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
@@ -125,4 +144,28 @@ __decorate([
     (0, class_validator_1.MaxLength)(100),
     __metadata("design:type", String)
 ], UserListQuery.prototype, "q", void 0);
+class AvatarUploadDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { filename: { required: true, type: () => String, maxLength: 255 }, mimeType: { required: true, type: () => String, maxLength: 127 }, sizeBytes: { required: true, type: () => Number, minimum: 1 } };
+    }
+}
+exports.AvatarUploadDto = AvatarUploadDto;
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(255),
+    __metadata("design:type", String)
+], AvatarUploadDto.prototype, "filename", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.MaxLength)(127),
+    __metadata("design:type", String)
+], AvatarUploadDto.prototype, "mimeType", void 0);
+__decorate([
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    __metadata("design:type", Number)
+], AvatarUploadDto.prototype, "sizeBytes", void 0);
 //# sourceMappingURL=users.dto.js.map

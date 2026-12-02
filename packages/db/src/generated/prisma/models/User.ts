@@ -59,6 +59,7 @@ export type UserMinAggregateOutputType = {
   statusReason: string | null
   preferredLocale: $Enums.Locale | null
   bio: string | null
+  headline: string | null
   avatarMediaId: string | null
   failedLoginCount: number | null
   lockedUntil: Date | null
@@ -89,6 +90,7 @@ export type UserMaxAggregateOutputType = {
   statusReason: string | null
   preferredLocale: $Enums.Locale | null
   bio: string | null
+  headline: string | null
   avatarMediaId: string | null
   failedLoginCount: number | null
   lockedUntil: Date | null
@@ -119,6 +121,7 @@ export type UserCountAggregateOutputType = {
   statusReason: number
   preferredLocale: number
   bio: number
+  headline: number
   avatarMediaId: number
   failedLoginCount: number
   lockedUntil: number
@@ -165,6 +168,7 @@ export type UserMinAggregateInputType = {
   statusReason?: true
   preferredLocale?: true
   bio?: true
+  headline?: true
   avatarMediaId?: true
   failedLoginCount?: true
   lockedUntil?: true
@@ -195,6 +199,7 @@ export type UserMaxAggregateInputType = {
   statusReason?: true
   preferredLocale?: true
   bio?: true
+  headline?: true
   avatarMediaId?: true
   failedLoginCount?: true
   lockedUntil?: true
@@ -225,6 +230,7 @@ export type UserCountAggregateInputType = {
   statusReason?: true
   preferredLocale?: true
   bio?: true
+  headline?: true
   avatarMediaId?: true
   failedLoginCount?: true
   lockedUntil?: true
@@ -342,6 +348,7 @@ export type UserGroupByOutputType = {
   statusReason: string | null
   preferredLocale: $Enums.Locale
   bio: string | null
+  headline: string | null
   avatarMediaId: string | null
   failedLoginCount: number
   lockedUntil: Date | null
@@ -395,6 +402,7 @@ export type UserWhereInput = {
   statusReason?: Prisma.StringNullableFilter<"User"> | string | null
   preferredLocale?: Prisma.EnumLocaleFilter<"User"> | $Enums.Locale
   bio?: Prisma.StringNullableFilter<"User"> | string | null
+  headline?: Prisma.StringNullableFilter<"User"> | string | null
   avatarMediaId?: Prisma.StringNullableFilter<"User"> | string | null
   failedLoginCount?: Prisma.IntFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -421,6 +429,9 @@ export type UserWhereInput = {
   revenueShares?: Prisma.CourseRevenueShareListRelationFilter
   earnings?: Prisma.TeacherEarningListRelationFilter
   payouts?: Prisma.TeacherPayoutListRelationFilter
+  reviews?: Prisma.CourseReviewListRelationFilter
+  restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter
+  contactMessages?: Prisma.ContactMessageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -441,6 +452,7 @@ export type UserOrderByWithRelationInput = {
   statusReason?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredLocale?: Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarMediaId?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginCount?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -467,6 +479,9 @@ export type UserOrderByWithRelationInput = {
   revenueShares?: Prisma.CourseRevenueShareOrderByRelationAggregateInput
   earnings?: Prisma.TeacherEarningOrderByRelationAggregateInput
   payouts?: Prisma.TeacherPayoutOrderByRelationAggregateInput
+  reviews?: Prisma.CourseReviewOrderByRelationAggregateInput
+  restoreRequests?: Prisma.NodeRestoreRequestOrderByRelationAggregateInput
+  contactMessages?: Prisma.ContactMessageOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -491,6 +506,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   statusReason?: Prisma.StringNullableFilter<"User"> | string | null
   preferredLocale?: Prisma.EnumLocaleFilter<"User"> | $Enums.Locale
   bio?: Prisma.StringNullableFilter<"User"> | string | null
+  headline?: Prisma.StringNullableFilter<"User"> | string | null
   avatarMediaId?: Prisma.StringNullableFilter<"User"> | string | null
   failedLoginCount?: Prisma.IntFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -517,6 +533,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   revenueShares?: Prisma.CourseRevenueShareListRelationFilter
   earnings?: Prisma.TeacherEarningListRelationFilter
   payouts?: Prisma.TeacherPayoutListRelationFilter
+  reviews?: Prisma.CourseReviewListRelationFilter
+  restoreRequests?: Prisma.NodeRestoreRequestListRelationFilter
+  contactMessages?: Prisma.ContactMessageListRelationFilter
 }, "id" | "emailNormalized" | "verifiedPhone">
 
 export type UserOrderByWithAggregationInput = {
@@ -537,6 +556,7 @@ export type UserOrderByWithAggregationInput = {
   statusReason?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredLocale?: Prisma.SortOrder
   bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  headline?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarMediaId?: Prisma.SortOrderInput | Prisma.SortOrder
   failedLoginCount?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -575,6 +595,7 @@ export type UserScalarWhereWithAggregatesInput = {
   statusReason?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   preferredLocale?: Prisma.EnumLocaleWithAggregatesFilter<"User"> | $Enums.Locale
   bio?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  headline?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatarMediaId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   failedLoginCount?: Prisma.IntWithAggregatesFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -605,6 +626,7 @@ export type UserCreateInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -628,6 +650,9 @@ export type UserCreateInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -648,6 +673,7 @@ export type UserUncheckedCreateInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -671,6 +697,9 @@ export type UserUncheckedCreateInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -691,6 +720,7 @@ export type UserUpdateInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -714,6 +744,9 @@ export type UserUpdateInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -734,6 +767,7 @@ export type UserUncheckedUpdateInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -757,6 +791,9 @@ export type UserUncheckedUpdateInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -777,6 +814,7 @@ export type UserCreateManyInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -807,6 +845,7 @@ export type UserUpdateManyMutationInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -834,6 +873,7 @@ export type UserUncheckedUpdateManyInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -870,6 +910,7 @@ export type UserCountOrderByAggregateInput = {
   statusReason?: Prisma.SortOrder
   preferredLocale?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
   avatarMediaId?: Prisma.SortOrder
   failedLoginCount?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
@@ -907,6 +948,7 @@ export type UserMaxOrderByAggregateInput = {
   statusReason?: Prisma.SortOrder
   preferredLocale?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
   avatarMediaId?: Prisma.SortOrder
   failedLoginCount?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
@@ -937,6 +979,7 @@ export type UserMinOrderByAggregateInput = {
   statusReason?: Prisma.SortOrder
   preferredLocale?: Prisma.SortOrder
   bio?: Prisma.SortOrder
+  headline?: Prisma.SortOrder
   avatarMediaId?: Prisma.SortOrder
   failedLoginCount?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
@@ -1334,6 +1377,50 @@ export type UserUpdateOneRequiredWithoutPayoutsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPayoutsInput, Prisma.UserUpdateWithoutPayoutsInput>, Prisma.UserUncheckedUpdateWithoutPayoutsInput>
 }
 
+export type UserCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.UserUpsertWithoutReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewsInput, Prisma.UserUpdateWithoutReviewsInput>, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+}
+
+export type UserCreateNestedOneWithoutRestoreRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRestoreRequestsInput, Prisma.UserUncheckedCreateWithoutRestoreRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRestoreRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRestoreRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRestoreRequestsInput, Prisma.UserUncheckedCreateWithoutRestoreRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRestoreRequestsInput
+  upsert?: Prisma.UserUpsertWithoutRestoreRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRestoreRequestsInput, Prisma.UserUpdateWithoutRestoreRequestsInput>, Prisma.UserUncheckedUpdateWithoutRestoreRequestsInput>
+}
+
+export type UserCreateNestedOneWithoutContactMessagesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutContactMessagesInput, Prisma.UserUncheckedCreateWithoutContactMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutContactMessagesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutContactMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutContactMessagesInput, Prisma.UserUncheckedCreateWithoutContactMessagesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutContactMessagesInput
+  upsert?: Prisma.UserUpsertWithoutContactMessagesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutContactMessagesInput, Prisma.UserUpdateWithoutContactMessagesInput>, Prisma.UserUncheckedUpdateWithoutContactMessagesInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   email: string
@@ -1352,6 +1439,7 @@ export type UserCreateWithoutSessionsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -1374,6 +1462,9 @@ export type UserCreateWithoutSessionsInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1394,6 +1485,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -1416,6 +1508,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1452,6 +1547,7 @@ export type UserUpdateWithoutSessionsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1474,6 +1570,9 @@ export type UserUpdateWithoutSessionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1494,6 +1593,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1516,6 +1616,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutVerificationTokensInput = {
@@ -1536,6 +1639,7 @@ export type UserCreateWithoutVerificationTokensInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -1558,6 +1662,9 @@ export type UserCreateWithoutVerificationTokensInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutVerificationTokensInput = {
@@ -1578,6 +1685,7 @@ export type UserUncheckedCreateWithoutVerificationTokensInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -1600,6 +1708,9 @@ export type UserUncheckedCreateWithoutVerificationTokensInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutVerificationTokensInput = {
@@ -1636,6 +1747,7 @@ export type UserUpdateWithoutVerificationTokensInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1658,6 +1770,9 @@ export type UserUpdateWithoutVerificationTokensInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerificationTokensInput = {
@@ -1678,6 +1793,7 @@ export type UserUncheckedUpdateWithoutVerificationTokensInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1700,6 +1816,9 @@ export type UserUncheckedUpdateWithoutVerificationTokensInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTouchesInput = {
@@ -1720,6 +1839,7 @@ export type UserCreateWithoutTouchesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -1742,6 +1862,9 @@ export type UserCreateWithoutTouchesInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTouchesInput = {
@@ -1762,6 +1885,7 @@ export type UserUncheckedCreateWithoutTouchesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -1784,6 +1908,9 @@ export type UserUncheckedCreateWithoutTouchesInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTouchesInput = {
@@ -1809,6 +1936,7 @@ export type UserCreateWithoutFirstTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -1831,6 +1959,9 @@ export type UserCreateWithoutFirstTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFirstTouchInput = {
@@ -1851,6 +1982,7 @@ export type UserUncheckedCreateWithoutFirstTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -1873,6 +2005,9 @@ export type UserUncheckedCreateWithoutFirstTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFirstTouchInput = {
@@ -1903,6 +2038,7 @@ export type UserCreateWithoutSignupTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -1925,6 +2061,9 @@ export type UserCreateWithoutSignupTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSignupTouchInput = {
@@ -1945,6 +2084,7 @@ export type UserUncheckedCreateWithoutSignupTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -1967,6 +2107,9 @@ export type UserUncheckedCreateWithoutSignupTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSignupTouchInput = {
@@ -2008,6 +2151,7 @@ export type UserUpdateWithoutTouchesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2030,6 +2174,9 @@ export type UserUpdateWithoutTouchesInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTouchesInput = {
@@ -2050,6 +2197,7 @@ export type UserUncheckedUpdateWithoutTouchesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2072,6 +2220,9 @@ export type UserUncheckedUpdateWithoutTouchesInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutFirstTouchInput = {
@@ -2111,6 +2262,7 @@ export type UserScalarWhereInput = {
   statusReason?: Prisma.StringNullableFilter<"User"> | string | null
   preferredLocale?: Prisma.EnumLocaleFilter<"User"> | $Enums.Locale
   bio?: Prisma.StringNullableFilter<"User"> | string | null
+  headline?: Prisma.StringNullableFilter<"User"> | string | null
   avatarMediaId?: Prisma.StringNullableFilter<"User"> | string | null
   failedLoginCount?: Prisma.IntFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
@@ -2157,6 +2309,7 @@ export type UserCreateWithoutAdminOfCoursesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2179,6 +2332,9 @@ export type UserCreateWithoutAdminOfCoursesInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminOfCoursesInput = {
@@ -2199,6 +2355,7 @@ export type UserUncheckedCreateWithoutAdminOfCoursesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -2221,6 +2378,9 @@ export type UserUncheckedCreateWithoutAdminOfCoursesInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminOfCoursesInput = {
@@ -2257,6 +2417,7 @@ export type UserUpdateWithoutAdminOfCoursesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2279,6 +2440,9 @@ export type UserUpdateWithoutAdminOfCoursesInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminOfCoursesInput = {
@@ -2299,6 +2463,7 @@ export type UserUncheckedUpdateWithoutAdminOfCoursesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2321,6 +2486,9 @@ export type UserUncheckedUpdateWithoutAdminOfCoursesInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeachingInput = {
@@ -2341,6 +2509,7 @@ export type UserCreateWithoutTeachingInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2363,6 +2532,9 @@ export type UserCreateWithoutTeachingInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeachingInput = {
@@ -2383,6 +2555,7 @@ export type UserUncheckedCreateWithoutTeachingInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -2405,6 +2578,9 @@ export type UserUncheckedCreateWithoutTeachingInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeachingInput = {
@@ -2441,6 +2617,7 @@ export type UserUpdateWithoutTeachingInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2463,6 +2640,9 @@ export type UserUpdateWithoutTeachingInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingInput = {
@@ -2483,6 +2663,7 @@ export type UserUncheckedUpdateWithoutTeachingInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2505,6 +2686,9 @@ export type UserUncheckedUpdateWithoutTeachingInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAvatarInput = {
@@ -2525,6 +2709,7 @@ export type UserCreateWithoutAvatarInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2547,6 +2732,9 @@ export type UserCreateWithoutAvatarInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAvatarInput = {
@@ -2567,6 +2755,7 @@ export type UserUncheckedCreateWithoutAvatarInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2589,6 +2778,9 @@ export type UserUncheckedCreateWithoutAvatarInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAvatarInput = {
@@ -2635,6 +2827,7 @@ export type UserCreateWithoutQuizAttemptsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2657,6 +2850,9 @@ export type UserCreateWithoutQuizAttemptsInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutQuizAttemptsInput = {
@@ -2677,6 +2873,7 @@ export type UserUncheckedCreateWithoutQuizAttemptsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -2699,6 +2896,9 @@ export type UserUncheckedCreateWithoutQuizAttemptsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutQuizAttemptsInput = {
@@ -2735,6 +2935,7 @@ export type UserUpdateWithoutQuizAttemptsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2757,6 +2958,9 @@ export type UserUpdateWithoutQuizAttemptsInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuizAttemptsInput = {
@@ -2777,6 +2981,7 @@ export type UserUncheckedUpdateWithoutQuizAttemptsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2799,6 +3004,9 @@ export type UserUncheckedUpdateWithoutQuizAttemptsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEnrollmentsInput = {
@@ -2819,6 +3027,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -2841,6 +3050,9 @@ export type UserCreateWithoutEnrollmentsInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEnrollmentsInput = {
@@ -2861,6 +3073,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -2883,6 +3096,9 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEnrollmentsInput = {
@@ -2919,6 +3135,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2941,6 +3158,9 @@ export type UserUpdateWithoutEnrollmentsInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnrollmentsInput = {
@@ -2961,6 +3181,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2983,6 +3204,9 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutLessonProgressInput = {
@@ -3003,6 +3227,7 @@ export type UserCreateWithoutLessonProgressInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3025,6 +3250,9 @@ export type UserCreateWithoutLessonProgressInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLessonProgressInput = {
@@ -3045,6 +3273,7 @@ export type UserUncheckedCreateWithoutLessonProgressInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3067,6 +3296,9 @@ export type UserUncheckedCreateWithoutLessonProgressInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLessonProgressInput = {
@@ -3103,6 +3335,7 @@ export type UserUpdateWithoutLessonProgressInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3125,6 +3358,9 @@ export type UserUpdateWithoutLessonProgressInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLessonProgressInput = {
@@ -3145,6 +3381,7 @@ export type UserUncheckedUpdateWithoutLessonProgressInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3167,6 +3404,9 @@ export type UserUncheckedUpdateWithoutLessonProgressInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCouponRedemptionsInput = {
@@ -3187,6 +3427,7 @@ export type UserCreateWithoutCouponRedemptionsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3209,6 +3450,9 @@ export type UserCreateWithoutCouponRedemptionsInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCouponRedemptionsInput = {
@@ -3229,6 +3473,7 @@ export type UserUncheckedCreateWithoutCouponRedemptionsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3251,6 +3496,9 @@ export type UserUncheckedCreateWithoutCouponRedemptionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCouponRedemptionsInput = {
@@ -3287,6 +3535,7 @@ export type UserUpdateWithoutCouponRedemptionsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3309,6 +3558,9 @@ export type UserUpdateWithoutCouponRedemptionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCouponRedemptionsInput = {
@@ -3329,6 +3581,7 @@ export type UserUncheckedUpdateWithoutCouponRedemptionsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3351,6 +3604,9 @@ export type UserUncheckedUpdateWithoutCouponRedemptionsInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOrdersInput = {
@@ -3371,6 +3627,7 @@ export type UserCreateWithoutOrdersInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3393,6 +3650,9 @@ export type UserCreateWithoutOrdersInput = {
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -3413,6 +3673,7 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3435,6 +3696,9 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -3471,6 +3735,7 @@ export type UserUpdateWithoutOrdersInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3493,6 +3758,9 @@ export type UserUpdateWithoutOrdersInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -3513,6 +3781,7 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3535,6 +3804,9 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRevenueSharesInput = {
@@ -3555,6 +3827,7 @@ export type UserCreateWithoutRevenueSharesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3577,6 +3850,9 @@ export type UserCreateWithoutRevenueSharesInput = {
   couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRevenueSharesInput = {
@@ -3597,6 +3873,7 @@ export type UserUncheckedCreateWithoutRevenueSharesInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3619,6 +3896,9 @@ export type UserUncheckedCreateWithoutRevenueSharesInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRevenueSharesInput = {
@@ -3655,6 +3935,7 @@ export type UserUpdateWithoutRevenueSharesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3677,6 +3958,9 @@ export type UserUpdateWithoutRevenueSharesInput = {
   couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRevenueSharesInput = {
@@ -3697,6 +3981,7 @@ export type UserUncheckedUpdateWithoutRevenueSharesInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3719,6 +4004,9 @@ export type UserUncheckedUpdateWithoutRevenueSharesInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEarningsInput = {
@@ -3739,6 +4027,7 @@ export type UserCreateWithoutEarningsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3761,6 +4050,9 @@ export type UserCreateWithoutEarningsInput = {
   couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEarningsInput = {
@@ -3781,6 +4073,7 @@ export type UserUncheckedCreateWithoutEarningsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3803,6 +4096,9 @@ export type UserUncheckedCreateWithoutEarningsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEarningsInput = {
@@ -3839,6 +4135,7 @@ export type UserUpdateWithoutEarningsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3861,6 +4158,9 @@ export type UserUpdateWithoutEarningsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEarningsInput = {
@@ -3881,6 +4181,7 @@ export type UserUncheckedUpdateWithoutEarningsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3903,6 +4204,9 @@ export type UserUncheckedUpdateWithoutEarningsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPayoutsInput = {
@@ -3923,6 +4227,7 @@ export type UserCreateWithoutPayoutsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -3945,6 +4250,9 @@ export type UserCreateWithoutPayoutsInput = {
   couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
   revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutsInput = {
@@ -3965,6 +4273,7 @@ export type UserUncheckedCreateWithoutPayoutsInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -3987,6 +4296,9 @@ export type UserUncheckedCreateWithoutPayoutsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
   revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
   earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutsInput = {
@@ -4023,6 +4335,7 @@ export type UserUpdateWithoutPayoutsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4045,6 +4358,9 @@ export type UserUpdateWithoutPayoutsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutsInput = {
@@ -4065,6 +4381,7 @@ export type UserUncheckedUpdateWithoutPayoutsInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4087,6 +4404,609 @@ export type UserUncheckedUpdateWithoutPayoutsInput = {
   couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatar?: Prisma.MediaAssetCreateNestedOneWithoutAvatarOfInput
+  firstTouch?: Prisma.AttributionTouchCreateNestedOneWithoutFirstTouchOfInput
+  signupTouch?: Prisma.AttributionTouchCreateNestedOneWithoutSignupOfInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewsInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  avatarMediaId?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  firstTouchId?: bigint | number | null
+  signupTouchId?: bigint | number | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchUncheckedCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherUncheckedCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+}
+
+export type UserUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewsInput, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewsInput, Prisma.UserUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewsInput, Prisma.UserUncheckedUpdateWithoutReviewsInput>
+}
+
+export type UserUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatar?: Prisma.MediaAssetUpdateOneWithoutAvatarOfNestedInput
+  firstTouch?: Prisma.AttributionTouchUpdateOneWithoutFirstTouchOfNestedInput
+  signupTouch?: Prisma.AttributionTouchUpdateOneWithoutSignupOfNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  signupTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUncheckedUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUncheckedUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUncheckedUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRestoreRequestsInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatar?: Prisma.MediaAssetCreateNestedOneWithoutAvatarOfInput
+  firstTouch?: Prisma.AttributionTouchCreateNestedOneWithoutFirstTouchOfInput
+  signupTouch?: Prisma.AttributionTouchCreateNestedOneWithoutSignupOfInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRestoreRequestsInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  avatarMediaId?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  firstTouchId?: bigint | number | null
+  signupTouchId?: bigint | number | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchUncheckedCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherUncheckedCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRestoreRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRestoreRequestsInput, Prisma.UserUncheckedCreateWithoutRestoreRequestsInput>
+}
+
+export type UserUpsertWithoutRestoreRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRestoreRequestsInput, Prisma.UserUncheckedUpdateWithoutRestoreRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRestoreRequestsInput, Prisma.UserUncheckedCreateWithoutRestoreRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRestoreRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRestoreRequestsInput, Prisma.UserUncheckedUpdateWithoutRestoreRequestsInput>
+}
+
+export type UserUpdateWithoutRestoreRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatar?: Prisma.MediaAssetUpdateOneWithoutAvatarOfNestedInput
+  firstTouch?: Prisma.AttributionTouchUpdateOneWithoutFirstTouchOfNestedInput
+  signupTouch?: Prisma.AttributionTouchUpdateOneWithoutSignupOfNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRestoreRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  signupTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUncheckedUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUncheckedUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUncheckedUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutContactMessagesInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  avatar?: Prisma.MediaAssetCreateNestedOneWithoutAvatarOfInput
+  firstTouch?: Prisma.AttributionTouchCreateNestedOneWithoutFirstTouchOfInput
+  signupTouch?: Prisma.AttributionTouchCreateNestedOneWithoutSignupOfInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutContactMessagesInput = {
+  id?: string
+  email: string
+  emailNormalized?: string
+  emailVerifiedAt?: Date | string | null
+  passwordHash?: string | null
+  passwordChangedAt?: Date | string | null
+  mustChangePassword?: boolean
+  tempPasswordExpiresAt?: Date | string | null
+  fullName: string
+  phone?: string | null
+  phoneVerifiedAt?: Date | string | null
+  verifiedPhone?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  statusReason?: string | null
+  preferredLocale?: $Enums.Locale
+  bio?: string | null
+  headline?: string | null
+  avatarMediaId?: string | null
+  failedLoginCount?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  firstTouchId?: bigint | number | null
+  signupTouchId?: bigint | number | null
+  createdById?: string | null
+  lockVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedCreateNestedManyWithoutUserInput
+  touches?: Prisma.AttributionTouchUncheckedCreateNestedManyWithoutUserInput
+  adminOfCourses?: Prisma.CourseUncheckedCreateNestedManyWithoutCourseAdminInput
+  teaching?: Prisma.CourseTeacherUncheckedCreateNestedManyWithoutUserInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutUserInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutUserInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedCreateNestedManyWithoutUserInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedCreateNestedManyWithoutTeacherInput
+  earnings?: Prisma.TeacherEarningUncheckedCreateNestedManyWithoutTeacherInput
+  payouts?: Prisma.TeacherPayoutUncheckedCreateNestedManyWithoutTeacherInput
+  reviews?: Prisma.CourseReviewUncheckedCreateNestedManyWithoutUserInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutContactMessagesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutContactMessagesInput, Prisma.UserUncheckedCreateWithoutContactMessagesInput>
+}
+
+export type UserUpsertWithoutContactMessagesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutContactMessagesInput, Prisma.UserUncheckedUpdateWithoutContactMessagesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutContactMessagesInput, Prisma.UserUncheckedCreateWithoutContactMessagesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutContactMessagesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutContactMessagesInput, Prisma.UserUncheckedUpdateWithoutContactMessagesInput>
+}
+
+export type UserUpdateWithoutContactMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatar?: Prisma.MediaAssetUpdateOneWithoutAvatarOfNestedInput
+  firstTouch?: Prisma.AttributionTouchUpdateOneWithoutFirstTouchOfNestedInput
+  signupTouch?: Prisma.AttributionTouchUpdateOneWithoutSignupOfNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutContactMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tempPasswordExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  verifiedPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  firstTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  signupTouchId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lockVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  verificationTokens?: Prisma.VerificationTokenUncheckedUpdateManyWithoutUserNestedInput
+  touches?: Prisma.AttributionTouchUncheckedUpdateManyWithoutUserNestedInput
+  adminOfCourses?: Prisma.CourseUncheckedUpdateManyWithoutCourseAdminNestedInput
+  teaching?: Prisma.CourseTeacherUncheckedUpdateManyWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutUserNestedInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutUserNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  couponRedemptions?: Prisma.CouponRedemptionUncheckedUpdateManyWithoutUserNestedInput
+  revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
+  earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
+  payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
 }
 
 export type UserCreateManyFirstTouchInput = {
@@ -4107,6 +5027,7 @@ export type UserCreateManyFirstTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -4136,6 +5057,7 @@ export type UserCreateManySignupTouchInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   avatarMediaId?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
@@ -4165,6 +5087,7 @@ export type UserUpdateWithoutFirstTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4187,6 +5110,9 @@ export type UserUpdateWithoutFirstTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFirstTouchInput = {
@@ -4207,6 +5133,7 @@ export type UserUncheckedUpdateWithoutFirstTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4229,6 +5156,9 @@ export type UserUncheckedUpdateWithoutFirstTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutFirstTouchInput = {
@@ -4249,6 +5179,7 @@ export type UserUncheckedUpdateManyWithoutFirstTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4278,6 +5209,7 @@ export type UserUpdateWithoutSignupTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4300,6 +5232,9 @@ export type UserUpdateWithoutSignupTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSignupTouchInput = {
@@ -4320,6 +5255,7 @@ export type UserUncheckedUpdateWithoutSignupTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4342,6 +5278,9 @@ export type UserUncheckedUpdateWithoutSignupTouchInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutSignupTouchInput = {
@@ -4362,6 +5301,7 @@ export type UserUncheckedUpdateManyWithoutSignupTouchInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarMediaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4391,6 +5331,7 @@ export type UserCreateManyAvatarInput = {
   statusReason?: string | null
   preferredLocale?: $Enums.Locale
   bio?: string | null
+  headline?: string | null
   failedLoginCount?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
@@ -4420,6 +5361,7 @@ export type UserUpdateWithoutAvatarInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4442,6 +5384,9 @@ export type UserUpdateWithoutAvatarInput = {
   revenueShares?: Prisma.CourseRevenueShareUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAvatarInput = {
@@ -4462,6 +5407,7 @@ export type UserUncheckedUpdateWithoutAvatarInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4484,6 +5430,9 @@ export type UserUncheckedUpdateWithoutAvatarInput = {
   revenueShares?: Prisma.CourseRevenueShareUncheckedUpdateManyWithoutTeacherNestedInput
   earnings?: Prisma.TeacherEarningUncheckedUpdateManyWithoutTeacherNestedInput
   payouts?: Prisma.TeacherPayoutUncheckedUpdateManyWithoutTeacherNestedInput
+  reviews?: Prisma.CourseReviewUncheckedUpdateManyWithoutUserNestedInput
+  restoreRequests?: Prisma.NodeRestoreRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutAvatarInput = {
@@ -4504,6 +5453,7 @@ export type UserUncheckedUpdateManyWithoutAvatarInput = {
   statusReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredLocale?: Prisma.EnumLocaleFieldUpdateOperationsInput | $Enums.Locale
   bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  headline?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failedLoginCount?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4534,6 +5484,9 @@ export type UserCountOutputType = {
   revenueShares: number
   earnings: number
   payouts: number
+  reviews: number
+  restoreRequests: number
+  contactMessages: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4550,6 +5503,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   revenueShares?: boolean | UserCountOutputTypeCountRevenueSharesArgs
   earnings?: boolean | UserCountOutputTypeCountEarningsArgs
   payouts?: boolean | UserCountOutputTypeCountPayoutsArgs
+  reviews?: boolean | UserCountOutputTypeCountReviewsArgs
+  restoreRequests?: boolean | UserCountOutputTypeCountRestoreRequestsArgs
+  contactMessages?: boolean | UserCountOutputTypeCountContactMessagesArgs
 }
 
 /**
@@ -4653,6 +5609,27 @@ export type UserCountOutputTypeCountPayoutsArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.TeacherPayoutWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseReviewWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRestoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NodeRestoreRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountContactMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContactMessageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -4672,6 +5649,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   statusReason?: boolean
   preferredLocale?: boolean
   bio?: boolean
+  headline?: boolean
   avatarMediaId?: boolean
   failedLoginCount?: boolean
   lockedUntil?: boolean
@@ -4698,6 +5676,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   revenueShares?: boolean | Prisma.User$revenueSharesArgs<ExtArgs>
   earnings?: boolean | Prisma.User$earningsArgs<ExtArgs>
   payouts?: boolean | Prisma.User$payoutsArgs<ExtArgs>
+  reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
+  restoreRequests?: boolean | Prisma.User$restoreRequestsArgs<ExtArgs>
+  contactMessages?: boolean | Prisma.User$contactMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -4721,6 +5702,7 @@ export type UserSelectScalar = {
   statusReason?: boolean
   preferredLocale?: boolean
   bio?: boolean
+  headline?: boolean
   avatarMediaId?: boolean
   failedLoginCount?: boolean
   lockedUntil?: boolean
@@ -4733,7 +5715,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "emailNormalized" | "emailVerifiedAt" | "passwordHash" | "passwordChangedAt" | "mustChangePassword" | "tempPasswordExpiresAt" | "fullName" | "phone" | "phoneVerifiedAt" | "verifiedPhone" | "role" | "status" | "statusReason" | "preferredLocale" | "bio" | "avatarMediaId" | "failedLoginCount" | "lockedUntil" | "lastLoginAt" | "firstTouchId" | "signupTouchId" | "createdById" | "lockVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "emailNormalized" | "emailVerifiedAt" | "passwordHash" | "passwordChangedAt" | "mustChangePassword" | "tempPasswordExpiresAt" | "fullName" | "phone" | "phoneVerifiedAt" | "verifiedPhone" | "role" | "status" | "statusReason" | "preferredLocale" | "bio" | "headline" | "avatarMediaId" | "failedLoginCount" | "lockedUntil" | "lastLoginAt" | "firstTouchId" | "signupTouchId" | "createdById" | "lockVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   avatar?: boolean | Prisma.User$avatarArgs<ExtArgs>
   firstTouch?: boolean | Prisma.User$firstTouchArgs<ExtArgs>
@@ -4751,6 +5733,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   revenueShares?: boolean | Prisma.User$revenueSharesArgs<ExtArgs>
   earnings?: boolean | Prisma.User$earningsArgs<ExtArgs>
   payouts?: boolean | Prisma.User$payoutsArgs<ExtArgs>
+  reviews?: boolean | Prisma.User$reviewsArgs<ExtArgs>
+  restoreRequests?: boolean | Prisma.User$restoreRequestsArgs<ExtArgs>
+  contactMessages?: boolean | Prisma.User$contactMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -4773,6 +5758,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     revenueShares: Prisma.$CourseRevenueSharePayload<ExtArgs>[]
     earnings: Prisma.$TeacherEarningPayload<ExtArgs>[]
     payouts: Prisma.$TeacherPayoutPayload<ExtArgs>[]
+    reviews: Prisma.$CourseReviewPayload<ExtArgs>[]
+    restoreRequests: Prisma.$NodeRestoreRequestPayload<ExtArgs>[]
+    contactMessages: Prisma.$ContactMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4809,6 +5797,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     statusReason: string | null
     preferredLocale: $Enums.Locale
     bio: string | null
+    /**
+     * One-line teacher headline on the teachers directory and profile (Brief Q2, D-015).
+     */
+    headline: string | null
     avatarMediaId: string | null
     failedLoginCount: number
     lockedUntil: Date | null
@@ -5178,6 +6170,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   revenueShares<T extends Prisma.User$revenueSharesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$revenueSharesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseRevenueSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   earnings<T extends Prisma.User$earningsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$earningsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherEarningPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payouts<T extends Prisma.User$payoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeacherPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviews<T extends Prisma.User$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  restoreRequests<T extends Prisma.User$restoreRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$restoreRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NodeRestoreRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contactMessages<T extends Prisma.User$contactMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contactMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5224,6 +6219,7 @@ export interface UserFieldRefs {
   readonly statusReason: Prisma.FieldRef<"User", 'String'>
   readonly preferredLocale: Prisma.FieldRef<"User", 'Locale'>
   readonly bio: Prisma.FieldRef<"User", 'String'>
+  readonly headline: Prisma.FieldRef<"User", 'String'>
   readonly avatarMediaId: Prisma.FieldRef<"User", 'String'>
   readonly failedLoginCount: Prisma.FieldRef<"User", 'Int'>
   readonly lockedUntil: Prisma.FieldRef<"User", 'DateTime'>
@@ -5948,6 +6944,78 @@ export type User$payoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.TeacherPayoutScalarFieldEnum | Prisma.TeacherPayoutScalarFieldEnum[]
+}
+
+/**
+ * User.reviews
+ */
+export type User$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseReview
+   */
+  select?: Prisma.CourseReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseReview
+   */
+  omit?: Prisma.CourseReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseReviewInclude<ExtArgs> | null
+  where?: Prisma.CourseReviewWhereInput
+  orderBy?: Prisma.CourseReviewOrderByWithRelationInput | Prisma.CourseReviewOrderByWithRelationInput[]
+  cursor?: Prisma.CourseReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseReviewScalarFieldEnum | Prisma.CourseReviewScalarFieldEnum[]
+}
+
+/**
+ * User.restoreRequests
+ */
+export type User$restoreRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NodeRestoreRequest
+   */
+  select?: Prisma.NodeRestoreRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NodeRestoreRequest
+   */
+  omit?: Prisma.NodeRestoreRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NodeRestoreRequestInclude<ExtArgs> | null
+  where?: Prisma.NodeRestoreRequestWhereInput
+  orderBy?: Prisma.NodeRestoreRequestOrderByWithRelationInput | Prisma.NodeRestoreRequestOrderByWithRelationInput[]
+  cursor?: Prisma.NodeRestoreRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NodeRestoreRequestScalarFieldEnum | Prisma.NodeRestoreRequestScalarFieldEnum[]
+}
+
+/**
+ * User.contactMessages
+ */
+export type User$contactMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactMessage
+   */
+  select?: Prisma.ContactMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContactMessage
+   */
+  omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  where?: Prisma.ContactMessageWhereInput
+  orderBy?: Prisma.ContactMessageOrderByWithRelationInput | Prisma.ContactMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ContactMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContactMessageScalarFieldEnum | Prisma.ContactMessageScalarFieldEnum[]
 }
 
 /**

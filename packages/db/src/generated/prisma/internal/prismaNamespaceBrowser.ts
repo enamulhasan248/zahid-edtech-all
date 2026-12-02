@@ -91,7 +91,10 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   AuthEvent: 'AuthEvent',
   PaymentGatewayEvent: 'PaymentGatewayEvent',
-  MediaAccessLog: 'MediaAccessLog'
+  MediaAccessLog: 'MediaAccessLog',
+  CourseReview: 'CourseReview',
+  NodeRestoreRequest: 'NodeRestoreRequest',
+  ContactMessage: 'ContactMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -128,6 +131,7 @@ export const UserScalarFieldEnum = {
   statusReason: 'statusReason',
   preferredLocale: 'preferredLocale',
   bio: 'bio',
+  headline: 'headline',
   avatarMediaId: 'avatarMediaId',
   failedLoginCount: 'failedLoginCount',
   lockedUntil: 'lockedUntil',
@@ -937,6 +941,57 @@ export const MediaAccessLogScalarFieldEnum = {
 export type MediaAccessLogScalarFieldEnum = (typeof MediaAccessLogScalarFieldEnum)[keyof typeof MediaAccessLogScalarFieldEnum]
 
 
+export const CourseReviewScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  userId: 'userId',
+  rating: 'rating',
+  body: 'body',
+  status: 'status',
+  hiddenReason: 'hiddenReason',
+  hiddenById: 'hiddenById',
+  lockVersion: 'lockVersion',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseReviewScalarFieldEnum = (typeof CourseReviewScalarFieldEnum)[keyof typeof CourseReviewScalarFieldEnum]
+
+
+export const NodeRestoreRequestScalarFieldEnum = {
+  id: 'id',
+  nodeId: 'nodeId',
+  courseId: 'courseId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  status: 'status',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  resolutionNote: 'resolutionNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NodeRestoreRequestScalarFieldEnum = (typeof NodeRestoreRequestScalarFieldEnum)[keyof typeof NodeRestoreRequestScalarFieldEnum]
+
+
+export const ContactMessageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  message: 'message',
+  locale: 'locale',
+  userId: 'userId',
+  status: 'status',
+  handledById: 'handledById',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -978,6 +1033,7 @@ export const UserOrderByRelevanceFieldEnum = {
   verifiedPhone: 'verifiedPhone',
   statusReason: 'statusReason',
   bio: 'bio',
+  headline: 'headline',
   avatarMediaId: 'avatarMediaId',
   createdById: 'createdById'
 } as const
@@ -1491,4 +1547,41 @@ export const MediaAccessLogOrderByRelevanceFieldEnum = {
 } as const
 
 export type MediaAccessLogOrderByRelevanceFieldEnum = (typeof MediaAccessLogOrderByRelevanceFieldEnum)[keyof typeof MediaAccessLogOrderByRelevanceFieldEnum]
+
+
+export const CourseReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  userId: 'userId',
+  body: 'body',
+  hiddenReason: 'hiddenReason',
+  hiddenById: 'hiddenById'
+} as const
+
+export type CourseReviewOrderByRelevanceFieldEnum = (typeof CourseReviewOrderByRelevanceFieldEnum)[keyof typeof CourseReviewOrderByRelevanceFieldEnum]
+
+
+export const NodeRestoreRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  nodeId: 'nodeId',
+  courseId: 'courseId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  resolvedById: 'resolvedById',
+  resolutionNote: 'resolutionNote'
+} as const
+
+export type NodeRestoreRequestOrderByRelevanceFieldEnum = (typeof NodeRestoreRequestOrderByRelevanceFieldEnum)[keyof typeof NodeRestoreRequestOrderByRelevanceFieldEnum]
+
+
+export const ContactMessageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  message: 'message',
+  userId: 'userId',
+  handledById: 'handledById'
+} as const
+
+export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum]
 

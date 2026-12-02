@@ -432,3 +432,28 @@ export const GatewayProcessOutcome = {
 } as const
 
 export type GatewayProcessOutcome = (typeof GatewayProcessOutcome)[keyof typeof GatewayProcessOutcome]
+
+
+export const ReviewStatus = {
+  VISIBLE: 'VISIBLE',
+  HIDDEN: 'HIDDEN'
+} as const
+
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]
+
+
+export const RestoreRequestStatus = {
+  REQUESTED: 'REQUESTED',
+  RESTORED: 'RESTORED',
+  DECLINED: 'DECLINED'
+} as const
+
+export type RestoreRequestStatus = (typeof RestoreRequestStatus)[keyof typeof RestoreRequestStatus]
+
+
+export const ContactStatus = {
+  NEW: 'NEW',
+  HANDLED: 'HANDLED'
+} as const
+
+export type ContactStatus = (typeof ContactStatus)[keyof typeof ContactStatus]

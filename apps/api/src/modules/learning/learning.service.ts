@@ -65,6 +65,17 @@ export class LearningService {
     return { courseId, percent: pct.get(courseId)!.percent, lessonsDone: pct.get(courseId)!.done, lessonsTotal: pct.get(courseId)!.total, lastNodeId: e.lastNodeId, completedAt: e.completedAt, tree: decorate(tree) };
   }
 
+  /** W1-22 completion certificate (Brief Q7): derived from the enrollment; the number is the enrollment id. */
+  async certificate(ctx: RequestCtx, courseId: string) {
+    const e = await this.prisma.db.enrollment.findUnique({
+      where: { userId_courseId: { userId: ctx.userId!, courseId } },
+      include: { user: { select: { fullName: true } }, course: { select: { title: true, slug: true, language: true } } },
+    });
+    if (!e || e.status !== 'ACTIVE' || !e.completedAt) throw new AppError('NOT_FOUND');
+    const teachers = (await this.catalog.summariesOf([courseId])).get(courseId)?.teachers.map((t) => t.fullName) ?? [];
+    return { certificateNo: e.id, studentName: e.user.fullName, courseTitle: e.course.title, courseSlug: e.course.slug, language: e.course.language, teachers, completedAt: e.completedAt };
+  }
+
   // ---- A-04 manual access (platform admin; DB: GRANT_FORBIDDEN for anyone else) ----
   async grant(ctx: RequestCtx, userId: string, courseId: string, reason: string) {
     const existing = await this.prisma.db.enrollment.findUnique({ where: { userId_courseId: { userId, courseId } } });
@@ -128,7 +139,7 @@ export class LearningService {
     if (!node || node.deletedAt) throw new AppError('NOT_FOUND');
     const userId = ctx.userId!;
     const now = new Date();
-    await withAudit(this.prisma.db, ctx, async (tx) => {
+    const write = () => withAudit(this.prisma.db, ctx, async (tx) => {
       const prev = await tx.lessonProgress.findUnique({ where: { userId_nodeId: { userId, nodeId } } });
       const status = prev?.status === 'COMPLETED' || d.completed ? 'COMPLETED' : 'IN_PROGRESS';
       const data = {
@@ -142,6 +153,11 @@ export class LearningService {
       if (prev) await tx.lessonProgress.update({ where: { id: prev.id }, data });
       else await tx.lessonProgress.create({ data: { ...data, userId, nodeId, courseId: node.courseId, firstViewedAt: now } });
       await tx.enrollment.update({ where: { userId_courseId: { userId, courseId: node.courseId } }, data: { lastNodeId: nodeId, lastAccessedAt: now } });
+    });
+    // Two beacons racing on the first view both try to insert: the loser retries as an update.
+    await write().catch((e) => {
+      if ((e as { code?: string }).code !== 'P2002') throw e;
+      return write();
     });
     const p = await this.prisma.db.lessonProgress.findUniqueOrThrow({ where: { userId_nodeId: { userId, nodeId } } });
     const pct = (await this.percents(userId, [node.courseId])).get(node.courseId)!;

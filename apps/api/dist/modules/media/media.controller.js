@@ -21,11 +21,27 @@ const decorators_1 = require("../../common/auth/decorators");
 const ids_1 = require("../../common/ids");
 const request_context_1 = require("../../common/request-context");
 const media_dto_1 = require("./media.dto");
+const errors_1 = require("../../common/errors");
+const users_dto_1 = require("../users/users.dto");
+const users_service_1 = require("../users/users.service");
 const media_service_1 = require("./media.service");
 /** T-04 uploads (api-contract.md Studio — media). */
 let MediaController = class MediaController {
-    constructor(media) {
+    constructor(media, users) {
         this.media = media;
+        this.users = users;
+    }
+    /** W2-20 / W1-15 profile photo: presigned upload of the caller's own image (no course). */
+    avatarUpload(ctx, dto) {
+        return this.media.createUpload(ctx, { ...dto, courseId: null, kind: 'IMAGE' });
+    }
+    /** Checks the stored file, then makes it the caller's public photo. */
+    async avatarComplete(ctx, id) {
+        const a = await this.media.require(id);
+        if (a.courseId || a.createdById !== ctx.userId)
+            throw new errors_1.AppError('NOT_FOUND');
+        await this.media.complete(ctx, id);
+        return this.users.setAvatar(ctx, id);
     }
     createUpload(ctx, dto) {
         return this.media.createUpload(ctx, dto);
@@ -55,6 +71,29 @@ let MediaController = class MediaController {
     }
 };
 exports.MediaController = MediaController;
+__decorate([
+    openapi.ApiOperation({ summary: "W2-20 / W1-15 profile photo: presigned upload of the caller's own image (no course)." }),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.Post)('me/avatar'),
+    openapi.ApiResponse({ status: 201 }),
+    __param(0, (0, request_context_1.Ctx)()),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, users_dto_1.AvatarUploadDto]),
+    __metadata("design:returntype", void 0)
+], MediaController.prototype, "avatarUpload", null);
+__decorate([
+    openapi.ApiOperation({ summary: "Checks the stored file, then makes it the caller's public photo." }),
+    (0, swagger_1.ApiBearerAuth)(),
+    (0, common_1.HttpCode)(200),
+    (0, common_1.Post)('me/avatar/:id/complete'),
+    openapi.ApiResponse({ status: 200, type: Object }),
+    __param(0, (0, request_context_1.Ctx)()),
+    __param(1, (0, common_1.Param)('id', ids_1.IdPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String]),
+    __metadata("design:returntype", Promise)
+], MediaController.prototype, "avatarComplete", null);
 __decorate([
     (0, swagger_1.ApiBearerAuth)(),
     (0, decorators_1.CourseRole)('TEACHER'),
@@ -143,6 +182,7 @@ __decorate([
 exports.MediaController = MediaController = __decorate([
     (0, swagger_1.ApiTags)('media'),
     (0, common_1.Controller)(),
-    __metadata("design:paramtypes", [media_service_1.MediaService])
+    __metadata("design:paramtypes", [media_service_1.MediaService,
+        users_service_1.UsersService])
 ], MediaController);
 //# sourceMappingURL=media.controller.js.map

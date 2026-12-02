@@ -49,8 +49,8 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SearchLogScalarFieldEnum = exports.AnalyticsEventScalarFieldEnum = exports.TransactionLogScalarFieldEnum = exports.TeacherPayoutScalarFieldEnum = exports.TeacherEarningScalarFieldEnum = exports.CourseRevenueShareScalarFieldEnum = exports.RefundScalarFieldEnum = exports.PaymentScalarFieldEnum = exports.OrderScalarFieldEnum = exports.OrderNumberCounterScalarFieldEnum = exports.CouponRedemptionScalarFieldEnum = exports.CouponScalarFieldEnum = exports.LessonProgressScalarFieldEnum = exports.EnrollmentScalarFieldEnum = exports.QuizAttemptAnswerScalarFieldEnum = exports.QuizAttemptScalarFieldEnum = exports.QuizOptionScalarFieldEnum = exports.QuizQuestionScalarFieldEnum = exports.QuizScalarFieldEnum = exports.MediaAssetScalarFieldEnum = exports.ContentRevisionAttachmentScalarFieldEnum = exports.ContentRevisionScalarFieldEnum = exports.ContentNodeScalarFieldEnum = exports.CourseTeacherScalarFieldEnum = exports.CourseSlugRedirectScalarFieldEnum = exports.CourseScalarFieldEnum = exports.PlatformSettingScalarFieldEnum = exports.AttributionTouchScalarFieldEnum = exports.VerificationTokenScalarFieldEnum = exports.AuthSessionScalarFieldEnum = exports.UserScalarFieldEnum = exports.TransactionIsolationLevel = exports.ModelName = exports.AnyNull = exports.JsonNull = exports.DbNull = exports.NullTypes = exports.prismaVersion = exports.getExtensionContext = exports.Decimal = exports.Sql = exports.raw = exports.join = exports.empty = exports.sql = exports.PrismaClientValidationError = exports.PrismaClientInitializationError = exports.PrismaClientRustPanicError = exports.PrismaClientUnknownRequestError = exports.PrismaClientKnownRequestError = void 0;
-exports.NotificationLogOrderByRelevanceFieldEnum = exports.AnalyticsDailyCourseOrderByRelevanceFieldEnum = exports.AnalyticsDailySourceOrderByRelevanceFieldEnum = exports.AdSpendOrderByRelevanceFieldEnum = exports.SearchLogOrderByRelevanceFieldEnum = exports.AnalyticsEventOrderByRelevanceFieldEnum = exports.TransactionLogOrderByRelevanceFieldEnum = exports.TeacherPayoutOrderByRelevanceFieldEnum = exports.TeacherEarningOrderByRelevanceFieldEnum = exports.CourseRevenueShareOrderByRelevanceFieldEnum = exports.RefundOrderByRelevanceFieldEnum = exports.PaymentOrderByRelevanceFieldEnum = exports.OrderOrderByRelevanceFieldEnum = exports.CouponRedemptionOrderByRelevanceFieldEnum = exports.CouponOrderByRelevanceFieldEnum = exports.LessonProgressOrderByRelevanceFieldEnum = exports.EnrollmentOrderByRelevanceFieldEnum = exports.QuizAttemptAnswerOrderByRelevanceFieldEnum = exports.QuizAttemptOrderByRelevanceFieldEnum = exports.QuizOptionOrderByRelevanceFieldEnum = exports.QuizQuestionOrderByRelevanceFieldEnum = exports.QuizOrderByRelevanceFieldEnum = exports.MediaAssetOrderByRelevanceFieldEnum = exports.ContentRevisionAttachmentOrderByRelevanceFieldEnum = exports.ContentRevisionOrderByRelevanceFieldEnum = exports.ContentNodeOrderByRelevanceFieldEnum = exports.CourseTeacherOrderByRelevanceFieldEnum = exports.CourseSlugRedirectOrderByRelevanceFieldEnum = exports.CourseOrderByRelevanceFieldEnum = exports.PlatformSettingOrderByRelevanceFieldEnum = exports.QueryMode = exports.JsonNullValueFilter = exports.AttributionTouchOrderByRelevanceFieldEnum = exports.VerificationTokenOrderByRelevanceFieldEnum = exports.AuthSessionOrderByRelevanceFieldEnum = exports.UserOrderByRelevanceFieldEnum = exports.NullsOrder = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.MediaAccessLogScalarFieldEnum = exports.PaymentGatewayEventScalarFieldEnum = exports.AuthEventScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.OutboxEventScalarFieldEnum = exports.NotificationSuppressionScalarFieldEnum = exports.NotificationLogScalarFieldEnum = exports.AnalyticsDailyCourseScalarFieldEnum = exports.AnalyticsDailySourceScalarFieldEnum = exports.AdSpendScalarFieldEnum = void 0;
-exports.defineExtension = exports.MediaAccessLogOrderByRelevanceFieldEnum = exports.PaymentGatewayEventOrderByRelevanceFieldEnum = exports.AuthEventOrderByRelevanceFieldEnum = exports.AuditLogOrderByRelevanceFieldEnum = exports.OutboxEventOrderByRelevanceFieldEnum = exports.NotificationSuppressionOrderByRelevanceFieldEnum = void 0;
+exports.AdSpendOrderByRelevanceFieldEnum = exports.SearchLogOrderByRelevanceFieldEnum = exports.AnalyticsEventOrderByRelevanceFieldEnum = exports.TransactionLogOrderByRelevanceFieldEnum = exports.TeacherPayoutOrderByRelevanceFieldEnum = exports.TeacherEarningOrderByRelevanceFieldEnum = exports.CourseRevenueShareOrderByRelevanceFieldEnum = exports.RefundOrderByRelevanceFieldEnum = exports.PaymentOrderByRelevanceFieldEnum = exports.OrderOrderByRelevanceFieldEnum = exports.CouponRedemptionOrderByRelevanceFieldEnum = exports.CouponOrderByRelevanceFieldEnum = exports.LessonProgressOrderByRelevanceFieldEnum = exports.EnrollmentOrderByRelevanceFieldEnum = exports.QuizAttemptAnswerOrderByRelevanceFieldEnum = exports.QuizAttemptOrderByRelevanceFieldEnum = exports.QuizOptionOrderByRelevanceFieldEnum = exports.QuizQuestionOrderByRelevanceFieldEnum = exports.QuizOrderByRelevanceFieldEnum = exports.MediaAssetOrderByRelevanceFieldEnum = exports.ContentRevisionAttachmentOrderByRelevanceFieldEnum = exports.ContentRevisionOrderByRelevanceFieldEnum = exports.ContentNodeOrderByRelevanceFieldEnum = exports.CourseTeacherOrderByRelevanceFieldEnum = exports.CourseSlugRedirectOrderByRelevanceFieldEnum = exports.CourseOrderByRelevanceFieldEnum = exports.PlatformSettingOrderByRelevanceFieldEnum = exports.QueryMode = exports.JsonNullValueFilter = exports.AttributionTouchOrderByRelevanceFieldEnum = exports.VerificationTokenOrderByRelevanceFieldEnum = exports.AuthSessionOrderByRelevanceFieldEnum = exports.UserOrderByRelevanceFieldEnum = exports.NullsOrder = exports.NullableJsonNullValueInput = exports.JsonNullValueInput = exports.SortOrder = exports.ContactMessageScalarFieldEnum = exports.NodeRestoreRequestScalarFieldEnum = exports.CourseReviewScalarFieldEnum = exports.MediaAccessLogScalarFieldEnum = exports.PaymentGatewayEventScalarFieldEnum = exports.AuthEventScalarFieldEnum = exports.AuditLogScalarFieldEnum = exports.OutboxEventScalarFieldEnum = exports.NotificationSuppressionScalarFieldEnum = exports.NotificationLogScalarFieldEnum = exports.AnalyticsDailyCourseScalarFieldEnum = exports.AnalyticsDailySourceScalarFieldEnum = exports.AdSpendScalarFieldEnum = void 0;
+exports.defineExtension = exports.ContactMessageOrderByRelevanceFieldEnum = exports.NodeRestoreRequestOrderByRelevanceFieldEnum = exports.CourseReviewOrderByRelevanceFieldEnum = exports.MediaAccessLogOrderByRelevanceFieldEnum = exports.PaymentGatewayEventOrderByRelevanceFieldEnum = exports.AuthEventOrderByRelevanceFieldEnum = exports.AuditLogOrderByRelevanceFieldEnum = exports.OutboxEventOrderByRelevanceFieldEnum = exports.NotificationSuppressionOrderByRelevanceFieldEnum = exports.NotificationLogOrderByRelevanceFieldEnum = exports.AnalyticsDailyCourseOrderByRelevanceFieldEnum = exports.AnalyticsDailySourceOrderByRelevanceFieldEnum = void 0;
 const runtime = __importStar(require("@prisma/client/runtime/client"));
 /**
  * Prisma Errors
@@ -145,7 +145,10 @@ exports.ModelName = {
     AuditLog: 'AuditLog',
     AuthEvent: 'AuthEvent',
     PaymentGatewayEvent: 'PaymentGatewayEvent',
-    MediaAccessLog: 'MediaAccessLog'
+    MediaAccessLog: 'MediaAccessLog',
+    CourseReview: 'CourseReview',
+    NodeRestoreRequest: 'NodeRestoreRequest',
+    ContactMessage: 'ContactMessage'
 };
 /**
  * Enums
@@ -174,6 +177,7 @@ exports.UserScalarFieldEnum = {
     statusReason: 'statusReason',
     preferredLocale: 'preferredLocale',
     bio: 'bio',
+    headline: 'headline',
     avatarMediaId: 'avatarMediaId',
     failedLoginCount: 'failedLoginCount',
     lockedUntil: 'lockedUntil',
@@ -819,6 +823,45 @@ exports.MediaAccessLogScalarFieldEnum = {
     urlExpiresAt: 'urlExpiresAt',
     createdAt: 'createdAt'
 };
+exports.CourseReviewScalarFieldEnum = {
+    id: 'id',
+    courseId: 'courseId',
+    userId: 'userId',
+    rating: 'rating',
+    body: 'body',
+    status: 'status',
+    hiddenReason: 'hiddenReason',
+    hiddenById: 'hiddenById',
+    lockVersion: 'lockVersion',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.NodeRestoreRequestScalarFieldEnum = {
+    id: 'id',
+    nodeId: 'nodeId',
+    courseId: 'courseId',
+    requestedById: 'requestedById',
+    reason: 'reason',
+    status: 'status',
+    resolvedById: 'resolvedById',
+    resolvedAt: 'resolvedAt',
+    resolutionNote: 'resolutionNote',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+exports.ContactMessageScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    message: 'message',
+    locale: 'locale',
+    userId: 'userId',
+    status: 'status',
+    handledById: 'handledById',
+    handledAt: 'handledAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
 exports.SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -844,6 +887,7 @@ exports.UserOrderByRelevanceFieldEnum = {
     verifiedPhone: 'verifiedPhone',
     statusReason: 'statusReason',
     bio: 'bio',
+    headline: 'headline',
     avatarMediaId: 'avatarMediaId',
     createdById: 'createdById'
 };
@@ -1190,5 +1234,30 @@ exports.MediaAccessLogOrderByRelevanceFieldEnum = {
     denyReason: 'denyReason',
     ip: 'ip',
     userAgent: 'userAgent'
+};
+exports.CourseReviewOrderByRelevanceFieldEnum = {
+    id: 'id',
+    courseId: 'courseId',
+    userId: 'userId',
+    body: 'body',
+    hiddenReason: 'hiddenReason',
+    hiddenById: 'hiddenById'
+};
+exports.NodeRestoreRequestOrderByRelevanceFieldEnum = {
+    id: 'id',
+    nodeId: 'nodeId',
+    courseId: 'courseId',
+    requestedById: 'requestedById',
+    reason: 'reason',
+    resolvedById: 'resolvedById',
+    resolutionNote: 'resolutionNote'
+};
+exports.ContactMessageOrderByRelevanceFieldEnum = {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    message: 'message',
+    userId: 'userId',
+    handledById: 'handledById'
 };
 exports.defineExtension = runtime.Extensions.defineExtension;

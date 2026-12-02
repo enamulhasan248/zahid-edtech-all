@@ -67,6 +67,9 @@ export declare const ModelName: {
     readonly AuthEvent: "AuthEvent";
     readonly PaymentGatewayEvent: "PaymentGatewayEvent";
     readonly MediaAccessLog: "MediaAccessLog";
+    readonly CourseReview: "CourseReview";
+    readonly NodeRestoreRequest: "NodeRestoreRequest";
+    readonly ContactMessage: "ContactMessage";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -94,6 +97,7 @@ export declare const UserScalarFieldEnum: {
     readonly statusReason: "statusReason";
     readonly preferredLocale: "preferredLocale";
     readonly bio: "bio";
+    readonly headline: "headline";
     readonly avatarMediaId: "avatarMediaId";
     readonly failedLoginCount: "failedLoginCount";
     readonly lockedUntil: "lockedUntil";
@@ -780,6 +784,48 @@ export declare const MediaAccessLogScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type MediaAccessLogScalarFieldEnum = (typeof MediaAccessLogScalarFieldEnum)[keyof typeof MediaAccessLogScalarFieldEnum];
+export declare const CourseReviewScalarFieldEnum: {
+    readonly id: "id";
+    readonly courseId: "courseId";
+    readonly userId: "userId";
+    readonly rating: "rating";
+    readonly body: "body";
+    readonly status: "status";
+    readonly hiddenReason: "hiddenReason";
+    readonly hiddenById: "hiddenById";
+    readonly lockVersion: "lockVersion";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type CourseReviewScalarFieldEnum = (typeof CourseReviewScalarFieldEnum)[keyof typeof CourseReviewScalarFieldEnum];
+export declare const NodeRestoreRequestScalarFieldEnum: {
+    readonly id: "id";
+    readonly nodeId: "nodeId";
+    readonly courseId: "courseId";
+    readonly requestedById: "requestedById";
+    readonly reason: "reason";
+    readonly status: "status";
+    readonly resolvedById: "resolvedById";
+    readonly resolvedAt: "resolvedAt";
+    readonly resolutionNote: "resolutionNote";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type NodeRestoreRequestScalarFieldEnum = (typeof NodeRestoreRequestScalarFieldEnum)[keyof typeof NodeRestoreRequestScalarFieldEnum];
+export declare const ContactMessageScalarFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly email: "email";
+    readonly message: "message";
+    readonly locale: "locale";
+    readonly userId: "userId";
+    readonly status: "status";
+    readonly handledById: "handledById";
+    readonly handledAt: "handledAt";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
@@ -809,6 +855,7 @@ export declare const UserOrderByRelevanceFieldEnum: {
     readonly verifiedPhone: "verifiedPhone";
     readonly statusReason: "statusReason";
     readonly bio: "bio";
+    readonly headline: "headline";
     readonly avatarMediaId: "avatarMediaId";
     readonly createdById: "createdById";
 };
@@ -1198,3 +1245,31 @@ export declare const MediaAccessLogOrderByRelevanceFieldEnum: {
     readonly userAgent: "userAgent";
 };
 export type MediaAccessLogOrderByRelevanceFieldEnum = (typeof MediaAccessLogOrderByRelevanceFieldEnum)[keyof typeof MediaAccessLogOrderByRelevanceFieldEnum];
+export declare const CourseReviewOrderByRelevanceFieldEnum: {
+    readonly id: "id";
+    readonly courseId: "courseId";
+    readonly userId: "userId";
+    readonly body: "body";
+    readonly hiddenReason: "hiddenReason";
+    readonly hiddenById: "hiddenById";
+};
+export type CourseReviewOrderByRelevanceFieldEnum = (typeof CourseReviewOrderByRelevanceFieldEnum)[keyof typeof CourseReviewOrderByRelevanceFieldEnum];
+export declare const NodeRestoreRequestOrderByRelevanceFieldEnum: {
+    readonly id: "id";
+    readonly nodeId: "nodeId";
+    readonly courseId: "courseId";
+    readonly requestedById: "requestedById";
+    readonly reason: "reason";
+    readonly resolvedById: "resolvedById";
+    readonly resolutionNote: "resolutionNote";
+};
+export type NodeRestoreRequestOrderByRelevanceFieldEnum = (typeof NodeRestoreRequestOrderByRelevanceFieldEnum)[keyof typeof NodeRestoreRequestOrderByRelevanceFieldEnum];
+export declare const ContactMessageOrderByRelevanceFieldEnum: {
+    readonly id: "id";
+    readonly name: "name";
+    readonly email: "email";
+    readonly message: "message";
+    readonly userId: "userId";
+    readonly handledById: "handledById";
+};
+export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum];

@@ -437,7 +437,10 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   AuthEvent: 'AuthEvent',
   PaymentGatewayEvent: 'PaymentGatewayEvent',
-  MediaAccessLog: 'MediaAccessLog'
+  MediaAccessLog: 'MediaAccessLog',
+  CourseReview: 'CourseReview',
+  NodeRestoreRequest: 'NodeRestoreRequest',
+  ContactMessage: 'ContactMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -453,7 +456,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authSession" | "verificationToken" | "attributionTouch" | "platformSetting" | "course" | "courseSlugRedirect" | "courseTeacher" | "contentNode" | "contentRevision" | "contentRevisionAttachment" | "mediaAsset" | "quiz" | "quizQuestion" | "quizOption" | "quizAttempt" | "quizAttemptAnswer" | "enrollment" | "lessonProgress" | "coupon" | "couponRedemption" | "orderNumberCounter" | "order" | "payment" | "refund" | "courseRevenueShare" | "teacherEarning" | "teacherPayout" | "transactionLog" | "analyticsEvent" | "searchLog" | "adSpend" | "analyticsDailySource" | "analyticsDailyCourse" | "notificationLog" | "notificationSuppression" | "outboxEvent" | "auditLog" | "authEvent" | "paymentGatewayEvent" | "mediaAccessLog"
+    modelProps: "user" | "authSession" | "verificationToken" | "attributionTouch" | "platformSetting" | "course" | "courseSlugRedirect" | "courseTeacher" | "contentNode" | "contentRevision" | "contentRevisionAttachment" | "mediaAsset" | "quiz" | "quizQuestion" | "quizOption" | "quizAttempt" | "quizAttemptAnswer" | "enrollment" | "lessonProgress" | "coupon" | "couponRedemption" | "orderNumberCounter" | "order" | "payment" | "refund" | "courseRevenueShare" | "teacherEarning" | "teacherPayout" | "transactionLog" | "analyticsEvent" | "searchLog" | "adSpend" | "analyticsDailySource" | "analyticsDailyCourse" | "notificationLog" | "notificationSuppression" | "outboxEvent" | "auditLog" | "authEvent" | "paymentGatewayEvent" | "mediaAccessLog" | "courseReview" | "nodeRestoreRequest" | "contactMessage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3163,6 +3166,204 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CourseReview: {
+      payload: Prisma.$CourseReviewPayload<ExtArgs>
+      fields: Prisma.CourseReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CourseReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CourseReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.CourseReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CourseReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        findMany: {
+          args: Prisma.CourseReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>[]
+        }
+        create: {
+          args: Prisma.CourseReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        createMany: {
+          args: Prisma.CourseReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CourseReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        update: {
+          args: Prisma.CourseReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.CourseReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CourseReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CourseReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.CourseReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCourseReview>
+        }
+        groupBy: {
+          args: Prisma.CourseReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourseReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CourseReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourseReviewCountAggregateOutputType> | number
+        }
+      }
+    }
+    NodeRestoreRequest: {
+      payload: Prisma.$NodeRestoreRequestPayload<ExtArgs>
+      fields: Prisma.NodeRestoreRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NodeRestoreRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NodeRestoreRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.NodeRestoreRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NodeRestoreRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        findMany: {
+          args: Prisma.NodeRestoreRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>[]
+        }
+        create: {
+          args: Prisma.NodeRestoreRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        createMany: {
+          args: Prisma.NodeRestoreRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.NodeRestoreRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        update: {
+          args: Prisma.NodeRestoreRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.NodeRestoreRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NodeRestoreRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.NodeRestoreRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NodeRestoreRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.NodeRestoreRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNodeRestoreRequest>
+        }
+        groupBy: {
+          args: Prisma.NodeRestoreRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NodeRestoreRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NodeRestoreRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NodeRestoreRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    ContactMessage: {
+      payload: Prisma.$ContactMessagePayload<ExtArgs>
+      fields: Prisma.ContactMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContactMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContactMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.ContactMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContactMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        findMany: {
+          args: Prisma.ContactMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>[]
+        }
+        create: {
+          args: Prisma.ContactMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        createMany: {
+          args: Prisma.ContactMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ContactMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        update: {
+          args: Prisma.ContactMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.ContactMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContactMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ContactMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContactMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.ContactMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContactMessage>
+        }
+        groupBy: {
+          args: Prisma.ContactMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContactMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContactMessageCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3220,6 +3421,7 @@ export const UserScalarFieldEnum = {
   statusReason: 'statusReason',
   preferredLocale: 'preferredLocale',
   bio: 'bio',
+  headline: 'headline',
   avatarMediaId: 'avatarMediaId',
   failedLoginCount: 'failedLoginCount',
   lockedUntil: 'lockedUntil',
@@ -4029,6 +4231,57 @@ export const MediaAccessLogScalarFieldEnum = {
 export type MediaAccessLogScalarFieldEnum = (typeof MediaAccessLogScalarFieldEnum)[keyof typeof MediaAccessLogScalarFieldEnum]
 
 
+export const CourseReviewScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  userId: 'userId',
+  rating: 'rating',
+  body: 'body',
+  status: 'status',
+  hiddenReason: 'hiddenReason',
+  hiddenById: 'hiddenById',
+  lockVersion: 'lockVersion',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseReviewScalarFieldEnum = (typeof CourseReviewScalarFieldEnum)[keyof typeof CourseReviewScalarFieldEnum]
+
+
+export const NodeRestoreRequestScalarFieldEnum = {
+  id: 'id',
+  nodeId: 'nodeId',
+  courseId: 'courseId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  status: 'status',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  resolutionNote: 'resolutionNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NodeRestoreRequestScalarFieldEnum = (typeof NodeRestoreRequestScalarFieldEnum)[keyof typeof NodeRestoreRequestScalarFieldEnum]
+
+
+export const ContactMessageScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  message: 'message',
+  locale: 'locale',
+  userId: 'userId',
+  status: 'status',
+  handledById: 'handledById',
+  handledAt: 'handledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4070,6 +4323,7 @@ export const UserOrderByRelevanceFieldEnum = {
   verifiedPhone: 'verifiedPhone',
   statusReason: 'statusReason',
   bio: 'bio',
+  headline: 'headline',
   avatarMediaId: 'avatarMediaId',
   createdById: 'createdById'
 } as const
@@ -4585,6 +4839,43 @@ export const MediaAccessLogOrderByRelevanceFieldEnum = {
 export type MediaAccessLogOrderByRelevanceFieldEnum = (typeof MediaAccessLogOrderByRelevanceFieldEnum)[keyof typeof MediaAccessLogOrderByRelevanceFieldEnum]
 
 
+export const CourseReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  userId: 'userId',
+  body: 'body',
+  hiddenReason: 'hiddenReason',
+  hiddenById: 'hiddenById'
+} as const
+
+export type CourseReviewOrderByRelevanceFieldEnum = (typeof CourseReviewOrderByRelevanceFieldEnum)[keyof typeof CourseReviewOrderByRelevanceFieldEnum]
+
+
+export const NodeRestoreRequestOrderByRelevanceFieldEnum = {
+  id: 'id',
+  nodeId: 'nodeId',
+  courseId: 'courseId',
+  requestedById: 'requestedById',
+  reason: 'reason',
+  resolvedById: 'resolvedById',
+  resolutionNote: 'resolutionNote'
+} as const
+
+export type NodeRestoreRequestOrderByRelevanceFieldEnum = (typeof NodeRestoreRequestOrderByRelevanceFieldEnum)[keyof typeof NodeRestoreRequestOrderByRelevanceFieldEnum]
+
+
+export const ContactMessageOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  message: 'message',
+  userId: 'userId',
+  handledById: 'handledById'
+} as const
+
+export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -4928,6 +5219,27 @@ export type EnumGatewayProcessOutcomeFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'ReviewStatus'
+ */
+export type EnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RestoreRequestStatus'
+ */
+export type EnumRestoreRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RestoreRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ContactStatus'
+ */
+export type EnumContactStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContactStatus'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -5125,6 +5437,9 @@ export type GlobalOmitConfig = {
   authEvent?: Prisma.AuthEventOmit
   paymentGatewayEvent?: Prisma.PaymentGatewayEventOmit
   mediaAccessLog?: Prisma.MediaAccessLogOmit
+  courseReview?: Prisma.CourseReviewOmit
+  nodeRestoreRequest?: Prisma.NodeRestoreRequestOmit
+  contactMessage?: Prisma.ContactMessageOmit
 }
 
 /* Types for Logging */

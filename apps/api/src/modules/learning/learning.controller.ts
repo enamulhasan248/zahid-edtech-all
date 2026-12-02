@@ -25,6 +25,11 @@ export class LearningController {
     return this.learning.courseProgress(ctx, courseId);
   }
 
+  @Get('courses/:courseId/certificate')
+  certificate(@Ctx() ctx: RequestCtx, @Param('courseId', IdPipe) courseId: string) {
+    return this.learning.certificate(ctx, courseId);
+  }
+
   @Throttle({ default: { limit: 120, ttl: 60_000 } }) @Put('progress/:nodeId')
   save(@Ctx() ctx: RequestCtx, @Param('nodeId', IdPipe) nodeId: string, @Body() dto: ProgressDto) {
     return this.learning.saveProgress(ctx, nodeId, dto);

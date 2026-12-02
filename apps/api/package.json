@@ -13,6 +13,7 @@
     "test": "jest --config jest.config.js",
     "test:api": "jest --config test/jest-api.config.js --runInBand",
     "openapi": "node dist/openapi.js",
+    "seed:demo": "node --env-file=.env scripts/seed-demo.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:api && pnpm build"
   },
   "packageManager": "pnpm@12.25.1",

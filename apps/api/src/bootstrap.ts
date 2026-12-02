@@ -15,7 +15,7 @@ export function configureApp(app: INestApplication, env: Env) {
   http.set('trust proxy', env.TRUST_PROXY); // real client IP behind Caddy (number of proxy hops)
   http.disable('x-powered-by');
   (app as NestExpressApplication).useBodyParser('json', { limit: '1mb' }); // lesson bodies (Tiptap JSON)
-  app.use(securityHeaders);
+  app.use(securityHeaders(env.WEB_ORIGIN));
   app.use(cookieParser());
   app.setGlobalPrefix(API_PREFIX, { exclude: ['healthz', 'readyz'] });
   app.useGlobalPipes(validationPipe);

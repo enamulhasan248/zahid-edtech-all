@@ -51,6 +51,12 @@ export class AdminCoursesController {
     return this.content.restore(ctx, id, dto.reason);
   }
 
+  /** Brief Q13: turn down a restore request (restoring the batch closes it automatically). */
+  @HttpCode(200) @Post('restore-requests/:id/decline')
+  declineRestore(@Ctx() ctx: RequestCtx, @Param('id', IdPipe) id: string, @Body() dto: AdminReasonDto) {
+    return this.content.declineRestore(ctx, id, dto.reason);
+  }
+
   @Get('enrollments')
   enrollments(@Query() q: EnrollmentQuery) {
     return this.learning.adminList(q);
