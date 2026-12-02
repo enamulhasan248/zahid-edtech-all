@@ -1,0 +1,7 @@
+$ next start -p 3125
+▲ Next.js 16.4.6
+- Local:         http://localhost:3125
+- Network:       http://192.168.31.82:3125
+✓ Ready in 643ms
+✓ Running next.config.ts took 134ms
+[ELIFECYCLE] Command failed with exit code 1.

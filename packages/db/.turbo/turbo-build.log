@@ -1,0 +1,7 @@
+$ prisma generate && tsc -p tsconfig.build.json && node -e "require('fs').writeFileSync('dist/package.json','{\"type\":\"commonjs\"}')"
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma\schema.prisma.
+
+✔ Generated Prisma Client (7.10.1) to .\src\generated\prisma in 545ms
+

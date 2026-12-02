@@ -1,0 +1,11 @@
+ Container zahidedtechplatformproject-mysql-1 Running 
+ Container zahidedtechplatformproject-mysql-1 Waiting 
+ Container zahidedtechplatformproject-mysql-1 Healthy 
+41 models, 40 enums, 691 fields
+schema checks passed
+applying .tmp/000_init.sql … ok
+applying prisma/sql/001_rules.sql … ok
+applying prisma/sql/002_audit_triggers.sql … ok
+.....................................................................................................
+
+101 passed, 0 failed

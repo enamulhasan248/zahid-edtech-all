@@ -1,0 +1,51 @@
+$ pnpm lint && pnpm typecheck && pnpm test && pnpm test:api && pnpm build
+$ eslint "src/**/*.ts" "test/**/*.ts"
+$ tsc --noEmit
+$ jest --config jest.config.js
+PASS src/modules/analytics/channel.spec.ts (20.407 s)
+PASS src/jobs/queues.spec.ts (20.903 s)
+PASS src/modules/auth/password.spec.ts (22.199 s)
+PASS src/common/errors.spec.ts (23.682 s)
+PASS src/modules/quizzes/attempts.spec.ts (23.711 s)
+PASS src/common/guards.spec.ts (25.106 s)
+PASS src/modules/content/builder.spec.ts (25.276 s)
+PASS src/common/validation.spec.ts (25.862 s)
+PASS src/modules/commerce/commerce.spec.ts (25.946 s)
+PASS src/common/observability.spec.ts (26.176 s)
+PASS src/modules/ops/ops.spec.ts (26.371 s)
+
+Test Suites: 11 passed, 11 total
+Tests:       49 passed, 49 total
+Snapshots:   0 total
+Time:        33.698 s
+Ran all test suites.
+$ jest --config test/jest-api.config.js --runInBand
+Loaded Prisma config from prisma.config.ts.
+
+applying .tmp/000_init_api.sql … ok
+applying prisma/sql/001_rules.sql … ok
+applying prisma/sql/002_audit_triggers.sql … ok
+PASS test/payments.api.ts (37.538 s)
+PASS test/learning.api.ts (23.046 s)
+PASS test/admin.api.ts (23.834 s)
+PASS test/auth.api.ts (16.008 s)
+PASS test/journeys.api.ts (10.573 s)
+PASS test/permissions.api.ts (13.444 s)
+PASS test/content.api.ts (10.584 s)
+PASS test/analytics.api.ts (8.76 s)
+PASS test/courses.api.ts (8.513 s)
+PASS test/users.api.ts (8.025 s)
+PASS test/media.api.ts
+PASS test/pipeline.api.ts
+[31m[Nest] 31276  - [39m12/02/2026, 2:52:23 AM [31m  ERROR[39m [38;5;3m[queue:maintenance] [39m[31mdead-letter no-such-job id=76: no handler for maintenance:no-such-job[39m
+[31m[Nest] 31276  - [39m12/02/2026, 2:52:23 AM [31m  ERROR[39m [38;5;3m[queue:maintenance] [39m[31mdead-letter no-such-job id=76: no handler for maintenance:no-such-job[39m
+PASS test/worker.api.ts
+PASS test/emails.api.ts
+PASS test/health.api.ts
+
+Test Suites: 15 passed, 15 total
+Tests:       103 passed, 103 total
+Snapshots:   0 total
+Time:        178.811 s
+Ran all test suites.
+$ nest build

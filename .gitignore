@@ -1,24 +1,28 @@
-# deps / build
+# # deps / build
+# node_modules/
+# .next/
+# out/
+# dist/
+# dist-worker/
+# .turbo/
+# coverage/
+# *.tsbuildinfo
+
+# # generated
+# **/src/generated/
+
+# # secrets
+# .env
+# .env.*
+# !.env.example
+# Documents/Credentials.txt
+
+# # local scratch
+# .tmp/
+# map.txt
+# *.log
+# .DS_Store
+# Thumbs.db
+
+# Required: exceeds GitHub 100MB file limit; restore with pnpm install
 node_modules/
-.next/
-out/
-dist/
-.turbo/
-coverage/
-*.tsbuildinfo
-
-# generated
-**/src/generated/
-
-# secrets
-.env
-.env.*
-!.env.example
-Documents/Credentials.txt
-
-# local scratch
-.tmp/
-map.txt
-*.log
-.DS_Store
-Thumbs.db
