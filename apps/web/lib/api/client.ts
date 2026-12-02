@@ -29,9 +29,6 @@ export interface RequestOptions {
   signal?: AbortSignal
 }
 
-export const API_MODE: 'mock' | 'live' =
-  process.env.NEXT_PUBLIC_API_MODE === 'live' ? 'live' : 'mock'
-
 // ---- Access token: memory only (Arch §5); refresh token is an httpOnly cookie. ----
 // Browser-only: module state on the server is shared by every request, so a token there would leak
 // between users. Server renders are always anonymous (public pages only).
@@ -127,7 +124,7 @@ export function createApiClient(transport: Transport) {
 const liveTransport: Transport = async ({ method, path, query, body, headers }) => {
   const base =
     typeof window === 'undefined'
-      ? (process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL)
+      ? process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL
       : process.env.NEXT_PUBLIC_API_URL
   const qs = query.size ? `?${query}` : ''
   const res = await fetch(`${base ?? '/api/v1'}${path}${qs}`, {
@@ -139,14 +136,11 @@ const liveTransport: Transport = async ({ method, path, query, body, headers }) 
     },
     body: body === undefined ? undefined : JSON.stringify(body),
     credentials: 'include',
+    // page_leave is sent while the tab closes.
+    keepalive: path.startsWith('/analytics/'),
   })
   const text = await res.text()
   return { status: res.status, body: text ? JSON.parse(text) : null }
 }
 
-const transport: Transport =
-  API_MODE === 'live'
-    ? liveTransport
-    : async (req) => (await import('./mock/transport')).mockTransport(req)
-
-export const { request, refreshSession } = createApiClient(transport)
+export const { request, refreshSession } = createApiClient(liveTransport)

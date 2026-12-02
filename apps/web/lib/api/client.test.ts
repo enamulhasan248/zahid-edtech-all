@@ -21,7 +21,11 @@ it('sends query, auth, request id and idempotency key', async () => {
   const { transport, calls } = fakeTransport(() => ({ status: 200, body: { ok: true } }))
   const { request } = createApiClient(transport)
   await expect(
-    request('/orders', { method: 'POST', query: { a: 1, b: undefined, c: '' }, idempotencyKey: 'k1' }),
+    request('/orders', {
+      method: 'POST',
+      query: { a: 1, b: undefined, c: '' },
+      idempotencyKey: 'k1',
+    }),
   ).resolves.toEqual({ ok: true })
   expect(calls[0].query.toString()).toBe('a=1')
   expect(calls[0].headers.authorization).toBe('Bearer t1')
@@ -39,7 +43,9 @@ it('keeps the same idempotency key on the retry after a refresh', async () => {
   })
   const key = newIdempotencyKey()
   await createApiClient(transport).request('/orders/1/pay', { method: 'POST', idempotencyKey: key })
-  const keys = calls.filter((c) => c.path === '/orders/1/pay').map((c) => c.headers['idempotency-key'])
+  const keys = calls
+    .filter((c) => c.path === '/orders/1/pay')
+    .map((c) => c.headers['idempotency-key'])
   expect(keys).toEqual([key, key])
 })
 

@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { onAccessTokenChange, refreshSession, setAccessToken } from '@/lib/api/client'
 import * as authApi from '@/lib/api/endpoints/auth'
-import type { AuthUser } from '@/lib/api/types'
+import type { AuthTokens, AuthUser } from '@/lib/api/types'
 
 export type SessionStatus = 'loading' | 'anonymous' | 'authenticated'
 
@@ -20,6 +20,8 @@ interface SessionValue {
   status: SessionStatus
   user: AuthUser | null
   login: (email: string, password: string) => Promise<AuthUser>
+  /** Start a session from tokens the API already issued (register, change-password). */
+  signIn: (tokens: AuthTokens) => void
   logout: () => Promise<void>
   /** Re-read the user after profile or password changes. */
   reload: () => Promise<void>
@@ -58,13 +60,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   // A failed silent refresh anywhere clears the token: treat it as signed out.
   useEffect(() => onAccessTokenChange((token) => token === null && signedOut()), [signedOut])
 
-  const login = useCallback(async (email: string, password: string) => {
-    const { accessToken, user: u } = await authApi.login(email, password)
+  const signIn = useCallback(({ accessToken, user: u }: AuthTokens) => {
     setAccessToken(accessToken)
     setUser(u)
     setStatus('authenticated')
-    return u
   }, [])
+
+  const login = useCallback(
+    async (email: string, password: string) => {
+      const tokens = await authApi.login(email, password)
+      signIn(tokens)
+      return tokens.user
+    },
+    [signIn],
+  )
 
   const logout = useCallback(async () => {
     try {
@@ -75,8 +84,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ status, user, login, logout, reload }),
-    [status, user, login, logout, reload],
+    () => ({ status, user, login, signIn, logout, reload }),
+    [status, user, login, signIn, logout, reload],
   )
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }

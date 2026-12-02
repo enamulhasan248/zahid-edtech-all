@@ -22,7 +22,7 @@ export const getCourse = (slug: string) => request<CourseDetail>(`/courses/${enc
 export const getCourseOutline = (slug: string) =>
   request<OutlineNode[]>(`/courses/${enc(slug)}/outline`)
 
-export const listTeachers = (query: { q?: string; page?: number } = {}) =>
+export const listTeachers = (query: { q?: string; page?: number; pageSize?: number } = {}) =>
   request<Page<TeacherProfile>>('/teachers', { query })
 
 export const getTeacher = (id: string) => request<TeacherProfile>(`/teachers/${enc(id)}`)

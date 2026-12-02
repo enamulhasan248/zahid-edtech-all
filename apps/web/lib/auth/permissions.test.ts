@@ -12,6 +12,8 @@ const base: AuthUser = {
   mustChangePassword: false,
   tempPasswordExpiresAt: null,
   avatarUrl: null,
+  bio: null,
+  headline: null,
   courseRoles: [],
 }
 const student = base

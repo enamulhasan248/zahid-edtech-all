@@ -1,8 +1,9 @@
 'use client'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { useState, type ReactNode } from 'react'
+import { Suspense, useState, type ReactNode } from 'react'
 import { Toaster } from 'sonner'
+import { AnalyticsTracker } from '@/lib/analytics'
 import { isApiError } from '@/lib/api/errors'
 import { SessionProvider } from '@/lib/auth/session'
 
@@ -25,6 +26,9 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={client}>
       <SessionProvider>{children}</SessionProvider>
+      <Suspense fallback={null}>
+        <AnalyticsTracker />
+      </Suspense>
       <Toaster
         position="bottom-left"
         toastOptions={{
