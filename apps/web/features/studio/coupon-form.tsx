@@ -115,7 +115,7 @@ export function CouponTable({
 }: {
   coupons: Coupon[]
   onToggle: (c: Coupon) => void
-  onRaise: (c: Coupon) => void
+  onRaise?: (c: Coupon) => void
   extraColumn?: { header: string; cell: (c: Coupon) => React.ReactNode }
 }) {
   const t = useTranslations('coupons')
@@ -162,7 +162,7 @@ export function CouponTable({
               <Button size="sm" onClick={() => onToggle(x)}>
                 {x.isActive ? t('pause') : t('resume')}
               </Button>
-              {x.maxRedemptions != null && (
+              {onRaise && x.maxRedemptions != null && (
                 <Button size="sm" variant="ghost" onClick={() => onRaise(x)}>
                   {t('raise')}
                 </Button>
