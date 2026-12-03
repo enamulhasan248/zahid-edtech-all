@@ -1,53 +1,37 @@
 # State
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Phase
-Backend Phase 3 — Slices 0–5 + BE-6.1 + BE-6.3 DONE. Waiting: approval of the BE-6.2 artifact proposal (Dockerfile, prod compose, Caddyfile, CI, runbook). Frontend paused after FE-010 (next FE-011).
+Frontend Phase 2 DONE on branch `feat/web-frontend` (D-047): all 76 web pages/variants of Iterations 1–3 + NEW items, on the live API.
+Backend: Slices 0–6 done + NEW-items slice (D-046). Waiting: BE-6.2 artifact proposal (Dockerfile, prod compose, Caddy, CI, runbook).
 
-## Done
-- FE-001…FE-010; FE fixes D-039 (caller-owned Idempotency-Key, `/api/revalidate`, error copy). Web check green (35 tests).
-- DB verified live: 101/101 (`pnpm test:db`), after D-032 collation + D-033 portable script.
-- Repo: DB moved to `packages/db` (D-034), `packages/shared` (codes + status table + DTO types), Turborepo, compose Redis / S3 (SeaweedFS, D-040) / Mailpit.
-- Slice 0 (BE-0.1…0.6): `apps/api` pipeline, ports + stubs, health, worker (queues, registry, scheduler, outbox relay). 14 unit + 16 API tests; `pnpm check` (turbo) 4/4 green.
+## Done (this session)
+- Decisions D-044…D-049: live API only (mocks removed), lean UI stack, DB+API for NEW items, branch + per-slice commits, two bug fixes found by browser E2E, demo seed.
+- DB: migration `20261203000000_new_items` (users.headline, course_reviews, node_restore_requests, contact_messages; rules 003; audit triggers regen).
+- API: community module (reviews, contact), restore requests, certificate, avatar upload, headline; stub-checkout CSP fix; progress insert race fix. `test/community.api.ts`; full API suite green.
+- Web: kit (native dialog/details/forms, DataTable, QueryView, SVG charts, Tiptap editor, dnd-kit tree), shells (public, auth, account, learn, studio, admin), every page in `frontend-spec.md`; en+bn messages (1578 keys, parity script). Lint, typecheck, 31 tests, `next build` green (build also works with no API: `buildFallback`).
+- Browser E2E (playwright-core + system Chrome, scratch scripts, not in repo): purchase via stub gateway, studio build+publish, admin refund/teacher/settings; all pages smoke-tested for console/API errors.
 
-- Slice 1 (BE-1.1…1.5): auth (sessions, rotation, lockout, verify/reset), /me, admin users + teachers, touch, auth emails; migrations + `pnpm db:setup` (D-041); emails package (D-042). 38 unit + 41 API tests.
-- Slice 2 (BE-2.1…2.6): courses, teachers, coupons, content tree + drafts + publish/delete, media uploads + webhook + cleanup, quiz builder, cache invalidation via outbox. 43 unit + 60 API tests.
-- Slice 3 (BE-3.1…3.4): catalog + outline cache + search log + teachers, lesson view + signed media URLs (fn_can_access_node), public image redirect (D-043), progress, quiz taking. 44 unit + 70 API tests.
-- Slice 4 (BE-4.1…4.4): idempotency, coupon check, orders, payments via stub gateway (stateless val_id), IPN/redirect handler, reconcile + expire jobs, refunds (manual + gateway), receipt / refund / review emails. Payment scenario suite green incl. ledger reconciliation. 46 unit + 83 API tests.
-- Slice 5 (BE-5.1…5.6): admin courses/restore/enrollments, orders + payment review + coupons, payouts + ledger, analytics events + rollups + #1–#12, audit, ops (settings, jobs/DLQ, monitoring, ledger check, purge, backup). 47 unit + 97 API tests; 109 OpenAPI paths.
-- Slice 6: BE-6.1 hardening (route-wide permission test, headers, pino + redaction, Sentry, SSM); BE-6.3 final verification: trace 53/56 done (X-01 stub gateway, X-05 web-only, X-09 needs Caddy + a real backup run), payment scenario suite, end-to-end journey test. 49 unit + 103 API tests; `pnpm check` 5/5; DB 101/101.
-
-## How to run
-- Services: `docker compose up -d --wait` (MySQL :3307 root/root, Redis :6380, S3 :8333 localdev/localdev-secret, Mailpit :8025).
-- API checks: `pnpm --filter @shikhi/api check` (rebuilds `edtech_api_test`; `API_TEST_REUSE_DB=1` skips). Whole repo: `pnpm check`.
-- Build order: `@shikhi/db` and `@shikhi/shared` build to `dist/` first (turbo `^build`).
-- Windows: `python3` is the Store stub; scripts use `python`. Don't kill node by image name (VS Code uses node); use `timeout`.
+## How to run (local)
+1. `docker compose up -d --wait`; `pnpm db:setup` (applies migrations).
+2. `pnpm --filter @shikhi/api dev` (+ `dev:worker` for emails, cache busting, analytics rollups).
+3. Once: `pnpm --filter @shikhi/api seed:demo` (password `shikhi-demo-2026`: admin@shikhi.example, nusrat@/rafiq@/tanvir@/maliha@shikhi.example, ayesha@email.com …).
+4. `pnpm --filter @shikhi/web dev` → http://localhost:3000. Web env: `apps/web/.env.local` (copy of `.env.example`).
 
 ## Key facts
-- `payment_gateway_events`: raw columns + `signature_valid` frozen at insert (trg_pge_bu); only processing columns / payment_id update later.
-- Gateway validation runs inline in the IPN / redirect request (not queued); failures are picked up by `payments.reconcile`.
-- Prisma 7 errors: SIGNAL text in `meta.driverAdapterError.cause.originalMessage`; duplicate key = P2002 (no "Duplicate entry"); handled in `apps/api/src/common/errors.ts`.
-- `packages/db` build uses `rewriteRelativeImportExtensions` (generated client imports `.ts`).
-- OpenAPI: `pnpm --filter @shikhi/api build && node dist/openapi.js` → `apps/api/openapi.json` (no contract paths yet).
-
-## In progress
-- Nothing.
+- Analytics pages read rollups: worker runs "today" hourly (:05) and the last 3 days at 00:30 Dhaka; without the worker they show 0.
+- Next 16: app screens are client components inside Suspense; instant-navigation insights opt-in only (`validationLevel: manual-warning`).
+- Studio/admin page views are not sent to analytics (60/min event limit; not part of metrics #2/#3).
+- `payment_gateway_events` raw columns frozen at insert; gateway validation inline; reconcile job picks up failures.
+- Windows: `python3` is the Store stub; scripts use `python`. Don't kill node by image name; stop dev servers by port PID.
 
 ## Next step (exact)
-On approval: BE-6.2 artifacts. Then: SSLCommerz sandbox adapter when credentials arrive (D-038); FE work resumes at FE-011 (switch the web client to the live API).
+User review of branch `feat/web-frontend` → merge. Then BE-6.2 on approval; SSLCommerz sandbox adapter when credentials arrive (D-038); Playwright suite in repo (D-026) using the scratch flows as a start.
 
 ## Open questions / blockers
-- To confirm with user: D-042 (plain TS emails), D-043 (public image redirect).
-- Not enforced server-side: `mustChangePassword` (web redirects to /first-login). Two-tab refresh race: 10 s grace (`REFRESH_REUSE_GRACE_MS`).
-- Local S3 (SeaweedFS) ignores POST-policy conditions; AWS S3 enforces them; `complete` re-checks type + size either way.
-- Upload limits chosen (not in docs): video 2 GB, PDF 50 MB, image 10 MB, file 100 MB (`media.service.ts LIMITS`).
-- External (stubs in place): video host, email provider, SSLCommerz (later, D-038), domain.
-- Bangla brand name (D-019); Bangla error copy draft (Brief Q10).
-- Needs DB later (D-015 NEW): teacher headline, reviews, restore requests, certificates, contact messages.
-
-## Doc inconsistencies noted (not edited)
-- Spec header v0.1 vs filename v1.1; Spec §6 says schema TBD but DB is done.
-- V-05 verification at register vs DB at purchase (Q5 default: login allowed, buy blocked).
-- Plan's `docs/decisions.md` → here `Agentic_AI_Docs/decision.md`. DB has `TRUE_FALSE` quiz type.
-- Only the IPN comes from SSLCommerz IPs; success/fail/cancel are browser POSTs (parked, D-038).
-- `mapDbError()` built-in status table unused by the API (shared table wins); file left unchanged.
+- `.gitignore` was changed outside this work (ignores dist/, .env*, node_modules re-enabled) — left uncommitted for the user to decide.
+- To confirm: D-042 (plain TS emails), D-043 (public image redirect).
+- Legal texts (terms, privacy, refund) are drafts marked as such (Brief Q12). Support email `support@shikhi.example` is a placeholder.
+- Demo seed has no videos (no sample MP4); video player is wired to signed URLs but untested with real media.
+- External (stubs in place): video host, email provider, SSLCommerz (D-038), domain. Bangla brand name (D-019).
+- Course history (CA) includes order/payment audit rows of that course (backend scope; review whether teachers should see them).

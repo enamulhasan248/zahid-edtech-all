@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { cacheLife, cacheTag } from 'next/cache'
 import { Suspense } from 'react'
 import { listReviews, type Review } from '@/lib/api/endpoints/community'
+import { buildFallback } from '@/lib/api/public'
 import { Section } from '@/components/kit/sections'
 import { ReviewCard } from './review-card'
 
@@ -9,7 +10,10 @@ async function featured(): Promise<Review[]> {
   'use cache'
   cacheLife({ stale: 60, revalidate: 600, expire: 3600 })
   cacheTag('catalog')
-  return (await listReviews({ minRating: 4, pageSize: 3 })).items
+  return listReviews({ minRating: 4, pageSize: 3 }).then(
+    (p) => p.items,
+    (e) => buildFallback(e, []),
+  )
 }
 
 async function Strip() {

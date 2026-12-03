@@ -13,3 +13,10 @@ pnpm + Turborepo monorepo.
 
 Local services: `docker compose up -d --wait` → MySQL 8.4 :3307, Redis :6380, S3 (SeaweedFS) :8333, Mailpit :1025 / UI :8025.
 DB suite: `pnpm test:db`. Build all: `pnpm build`.
+
+## Run locally
+1. `docker compose up -d --wait` then `pnpm db:setup`
+2. API: `pnpm --filter @shikhi/api dev` and the worker `pnpm --filter @shikhi/api dev:worker`
+3. Demo data (once): `pnpm --filter @shikhi/api seed:demo` — every demo account uses `shikhi-demo-2026`
+   (admin@shikhi.example · teachers nusrat@/rafiq@/tanvir@/maliha@shikhi.example · students ayesha@email.com, imran.h@email.com …)
+4. Web: copy `apps/web/.env.example` to `apps/web/.env.local`, then `pnpm --filter @shikhi/web dev` → http://localhost:3000

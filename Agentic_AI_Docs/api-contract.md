@@ -21,7 +21,9 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 ## Me / users / teachers
 - `GET /me` | Any | → `AuthUser` (+`courseRoles`) | — | S-01 · F P
 - `PATCH /me` | Any | `{fullName?,preferredLocale?,bio?,avatarMediaId?,email?}` → `AuthUser` | `EMAIL_TAKEN`; email change clears verified (DB) + sends verify | S-01 · P
-- `GET /teachers` · `GET /teachers/:id` | Pub | → `Page<TeacherProfile>` / `TeacherProfile` (`headline:null`, no DB column) | — | D-015 NEW · F P
+- `GET /teachers` · `GET /teachers/:id` | Pub | → `Page<TeacherProfile>` / `TeacherProfile` (`headline` from `users.headline`) | — | D-046 · F
+- `PATCH /me` also takes `headline` and `avatarMediaId: null` (remove photo); `AuthUser` has `bio`, `headline`, `avatarUrl` | D-046
+- `POST /me/avatar` | Any | `{filename,mimeType,sizeBytes}` (image) → presigned upload · `POST /me/avatar/:id/complete` → `AuthUser` (asset PUBLIC) | `VALIDATION_FAILED{mimeType:FILE_TYPE}` | D-046
 
 ## Catalog (V-01…V-04, #12)
 - `GET /courses` | Pub | `CourseQuery{q,language,price,teacherId,sort,page,pageSize}` → `Page<CourseSummary>` | `v_course_catalog` | V-01 · A F
@@ -86,6 +88,14 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /courses/:courseId/media` · `DELETE /media/:id` | T | → assets + where used / 204 | `MEDIA_IN_USE` | T-04 (W2-10 NEW) · P
 - `GET /studio/quizzes/:id` · `PATCH /quizzes/:id` | T | settings `{lockVersion,passPercent,maxAttempts,…}` | `STALE_WRITE`, `QUIZ_IMMUTABLE` | T-05 · P
 - `POST /quizzes/:id/questions` · `PATCH/DELETE /questions/:id` | T | `{questionType,prompt,explanation?,points,sortKey,options:[{id?,label,isCorrect,sortKey}]}` | `QUESTION_DELETE_FORBIDDEN` (soft only), `QUIZ_INVALID` at publish | T-05 · P
+
+## Brief NEW items (D-046)
+- `GET /reviews` | Pub | `?courseId&minRating&page` → `Page<Review>` (visible only; `author.fullName`) · `CourseDetail.rating` = `{average,count}` or null
+- `GET/PUT /me/reviews/:courseId` | Any (PUT: ACTIVE enrollment) | `{rating 1–5, body?}` → review (one per student, edited in place) | `NOT_ENROLLED`
+- `POST /admin/reviews/:id/hide` `{reason}` · `/show` · `GET /admin/reviews?courseId&status` | A
+- `POST /contact` | Pub, 5/min | `{name,email,message,locale?}` → 204 · `GET /admin/contact-messages?status` · `POST /admin/contact-messages/:id/handle` | A
+- `POST /nodes/:id/restore-request` | T | `{reason?}` → request | `NODE_NOT_DELETED`, `NOT_BATCH_ROOT`, `DUPLICATE` (one open per batch); deleted lists carry `restoreRequest`, `deletedByName`; admin restore closes it; `POST /admin/restore-requests/:id/decline {reason}`
+- `GET /me/courses/:courseId/certificate` | Own, completed | → `{certificateNo,studentName,courseTitle,teachers[],completedAt}` | 404 until 100 %
 
 ## Admin (A only; A-01…A-08)
 - `GET /admin/users` `?role&status&q` · `GET /admin/users/:id` (orders, enrollments, sign-ins) | → users | — | A-02 · A
