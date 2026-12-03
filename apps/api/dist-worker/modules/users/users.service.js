@@ -8,12 +8,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UsersService = exports.normalizeEmail = void 0;
 const common_1 = require("@nestjs/common");
 const db_1 = require("@shikhi/db");
 const errors_1 = require("../../common/errors");
 const pagination_1 = require("../../common/pagination");
+const env_1 = require("../../config/env");
 const prisma_service_1 = require("../../infra/prisma.service");
 const outbox_1 = require("../notifications/outbox");
 const TEMP_PASSWORD_HOURS = 72; // T-01
@@ -21,8 +25,13 @@ const normalizeEmail = (email) => email.trim().toLowerCase();
 exports.normalizeEmail = normalizeEmail;
 /** Owns `users` (A-01, A-02, S-01). Auth reads and writes credential columns only through these methods. */
 let UsersService = class UsersService {
-    constructor(prisma) {
+    constructor(prisma, env) {
         this.prisma = prisma;
+        this.env = env;
+    }
+    /** Stable public avatar URL (D-043 redirect to a short signed URL). */
+    avatarUrl(mediaId) {
+        return mediaId ? `${this.env.API_PUBLIC_URL}/api/v1/media/${mediaId}/public` : null;
     }
     // ---- reads ----
     findByEmail(email) {
@@ -55,7 +64,9 @@ let UsersService = class UsersService {
             emailVerifiedAt: u.emailVerifiedAt?.toISOString() ?? null,
             mustChangePassword: u.mustChangePassword,
             tempPasswordExpiresAt: u.tempPasswordExpiresAt?.toISOString() ?? null,
-            avatarUrl: null, // public avatar URLs arrive with media (BE-2.4)
+            avatarUrl: this.avatarUrl(u.avatarMediaId),
+            bio: u.bio,
+            headline: u.headline,
             courseRoles: u.teaching.map((t) => ({ courseId: t.courseId, role: t.course.courseAdminId === u.id ? 'COURSE_ADMIN' : 'TEACHER' })),
         };
     }
@@ -88,7 +99,7 @@ let UsersService = class UsersService {
             throw new errors_1.AppError('EMAIL_TAKEN');
         const before = await this.findById(id);
         await (0, db_1.withAudit)(this.prisma.db, ctx, async (tx) => {
-            const u = await tx.user.update({ where: { id }, data: { fullName: d.fullName, preferredLocale: d.preferredLocale, bio: d.bio, email: d.email?.trim() } });
+            const u = await tx.user.update({ where: { id }, data: { fullName: d.fullName, preferredLocale: d.preferredLocale, bio: d.bio, headline: d.headline === undefined ? undefined : d.headline || null, email: d.email?.trim(), ...(d.avatarMediaId === null && { avatarMediaId: null }) } });
             // The trigger cleared email_verified_at if the address changed: send a new link (V-05).
             if (before?.emailVerifiedAt && !u.emailVerifiedAt)
                 await (0, outbox_1.enqueue)(tx, { eventType: 'EMAIL_VERIFICATION_REQUESTED', aggregateType: 'user', aggregateId: id });
@@ -102,7 +113,7 @@ let UsersService = class UsersService {
         const expiresAt = new Date(Date.now() + TEMP_PASSWORD_HOURS * 3600_000);
         const u = await (0, db_1.withAudit)(this.prisma.db, ctx, async (tx) => {
             const user = await tx.user.create({
-                data: { email: d.email.trim(), fullName: d.fullName, preferredLocale: d.preferredLocale, bio: d.bio, role: 'TEACHER', passwordHash, mustChangePassword: true, tempPasswordExpiresAt: expiresAt, createdById: ctx.userId },
+                data: { email: d.email.trim(), fullName: d.fullName, preferredLocale: d.preferredLocale, bio: d.bio, headline: d.headline || null, role: 'TEACHER', passwordHash, mustChangePassword: true, tempPasswordExpiresAt: expiresAt, createdById: ctx.userId },
             });
             if (d.sendWelcome)
                 await (0, outbox_1.enqueue)(tx, { eventType: 'TEACHER_CREATED', aggregateType: 'user', aggregateId: user.id, payload: { expiresInHours: TEMP_PASSWORD_HOURS } });
@@ -116,6 +127,17 @@ let UsersService = class UsersService {
         // DB: LAST_PLATFORM_ADMIN, STATUS_REASON_REQUIRED; suspension revokes every session (trigger).
         await (0, db_1.withAudit)(this.prisma.db, ctx, (tx) => tx.user.update({ where: { id }, data: { status, statusReason: status === 'ACTIVE' ? null : reason } }), { action, reason });
         return this.adminView(id);
+    }
+    /** Avatar: a READY image this user uploaded (no course) becomes their PUBLIC photo. */
+    async setAvatar(ctx, mediaId) {
+        const m = await this.prisma.db.mediaAsset.findUnique({ where: { id: mediaId } });
+        if (!m || m.courseId || m.createdById !== ctx.userId || m.kind !== 'IMAGE' || m.status !== 'READY')
+            throw new errors_1.AppError('NOT_FOUND');
+        await (0, db_1.withAudit)(this.prisma.db, ctx, async (tx) => {
+            await tx.mediaAsset.update({ where: { id: mediaId }, data: { visibility: 'PUBLIC' } });
+            await tx.user.update({ where: { id: ctx.userId }, data: { avatarMediaId: mediaId } });
+        }, { action: 'PROFILE_UPDATED' });
+        return this.authUser(ctx.userId);
     }
     /** Admin reset: a new temporary password (shown once) or a reset email. */
     async adminReset(ctx, id, mode, passwordHash) {
@@ -145,7 +167,7 @@ let UsersService = class UsersService {
             this.prisma.db.authEvent.findMany({ where: { userId: id }, orderBy: { id: 'desc' }, take: 20, select: { eventType: true, success: true, failureReason: true, ip: true, createdAt: true } }),
             this.authUser(id).then((a) => a.courseRoles),
         ]);
-        return { ...this.row(u), bio: u.bio, statusReason: u.statusReason, mustChangePassword: u.mustChangePassword, tempPasswordExpiresAt: u.tempPasswordExpiresAt, lockedUntil: u.lockedUntil, courseRoles: roles, recentSignIns: signIns };
+        return { ...this.row(u), bio: u.bio, headline: u.headline, avatarUrl: this.avatarUrl(u.avatarMediaId), statusReason: u.statusReason, mustChangePassword: u.mustChangePassword, tempPasswordExpiresAt: u.tempPasswordExpiresAt, lockedUntil: u.lockedUntil, courseRoles: roles, recentSignIns: signIns };
     }
     row(u) {
         return { id: u.id, email: u.email, fullName: u.fullName, role: u.role, status: u.status, preferredLocale: u.preferredLocale, emailVerifiedAt: u.emailVerifiedAt, lastLoginAt: u.lastLoginAt, createdAt: u.createdAt };
@@ -160,6 +182,7 @@ let UsersService = class UsersService {
 exports.UsersService = UsersService;
 exports.UsersService = UsersService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __param(1, (0, common_1.Inject)(env_1.ENV)),
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService, Object])
 ], UsersService);
 //# sourceMappingURL=users.service.js.map

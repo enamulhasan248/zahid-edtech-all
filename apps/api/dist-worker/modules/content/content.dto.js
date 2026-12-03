@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RestoreDto = exports.DraftDto = exports.AttachmentDto = exports.UpdateNodeDto = exports.CreateNodeDto = void 0;
+exports.RestoreRequestDto = exports.RestoreDto = exports.DraftDto = exports.AttachmentDto = exports.UpdateNodeDto = exports.CreateNodeDto = void 0;
 const openapi = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
 const class_validator_1 = require("class-validator");
@@ -159,4 +159,16 @@ __decorate([
     (0, class_validator_1.MaxLength)(500),
     __metadata("design:type", String)
 ], RestoreDto.prototype, "reason", void 0);
+class RestoreRequestDto {
+    static _OPENAPI_METADATA_FACTORY() {
+        return { reason: { required: false, type: () => String, maxLength: 500 } };
+    }
+}
+exports.RestoreRequestDto = RestoreRequestDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(500),
+    __metadata("design:type", String)
+], RestoreRequestDto.prototype, "reason", void 0);
 //# sourceMappingURL=content.dto.js.map

@@ -57,6 +57,7 @@ let MediaService = MediaService_1 = class MediaService {
         this.registry.handle('media', 'MEDIA_WEBHOOK', (j) => this.applyWebhook(j.data.payload));
         this.registry.schedule({ id: 'media.cleanup', queue: 'maintenance', pattern: '15 * * * *' }, () => this.cleanup());
     }
+    /** courseId null = the caller's own file (avatar, IMAGE only), stored under users/<id>/. */
     async createUpload(ctx, d) {
         const limit = exports.LIMITS[d.kind];
         if (!limit.types.includes(d.mimeType))
@@ -64,7 +65,7 @@ let MediaService = MediaService_1 = class MediaService {
         if (d.sizeBytes > limit.maxBytes)
             throw new errors_1.AppError('VALIDATION_FAILED', { fields: { sizeBytes: 'FILE_TOO_LARGE' }, maxBytes: limit.maxBytes });
         const id = (0, ids_1.uuidv7)();
-        const storageKey = `courses/${d.courseId}/${id}/${(0, exports.safeFilename)(d.filename)}`;
+        const storageKey = `${d.courseId ? `courses/${d.courseId}` : `users/${ctx.userId}`}/${id}/${(0, exports.safeFilename)(d.filename)}`;
         const isVideo = d.kind === 'VIDEO';
         await (0, db_1.withAudit)(this.prisma.db, ctx, (tx) => tx.mediaAsset.create({
             data: { id, courseId: d.courseId, kind: d.kind, provider: isVideo ? this.video.provider : 'S3', storageKey, bucket: this.storage.bucket, originalFilename: d.filename.slice(0, 255), mimeType: d.mimeType, sizeBytes: d.sizeBytes, createdById: ctx.userId },

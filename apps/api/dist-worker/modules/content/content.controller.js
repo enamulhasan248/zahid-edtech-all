@@ -51,6 +51,10 @@ let ContentController = class ContentController {
     unpublish(ctx, id) {
         return this.content.unpublish(ctx, id);
     }
+    /** W2-13 (Brief Q13): ask the platform admin to restore a deleted batch. */
+    requestRestore(ctx, id, dto) {
+        return this.content.requestRestore(ctx, id, dto.reason);
+    }
     remove(ctx, id) {
         return this.content.softDelete(ctx, id);
     }
@@ -139,6 +143,18 @@ __decorate([
     __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], ContentController.prototype, "unpublish", null);
+__decorate([
+    openapi.ApiOperation({ summary: "W2-13 (Brief Q13): ask the platform admin to restore a deleted batch." }),
+    (0, decorators_1.CourseRole)('TEACHER', 'id', 'node'),
+    (0, common_1.Post)('nodes/:id/restore-request'),
+    openapi.ApiResponse({ status: 201 }),
+    __param(0, (0, request_context_1.Ctx)()),
+    __param(1, (0, common_1.Param)('id', ids_1.IdPipe)),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, content_dto_1.RestoreRequestDto]),
+    __metadata("design:returntype", void 0)
+], ContentController.prototype, "requestRestore", null);
 __decorate([
     (0, decorators_1.CourseRole)('TEACHER', 'id', 'node'),
     (0, common_1.Delete)('nodes/:id'),

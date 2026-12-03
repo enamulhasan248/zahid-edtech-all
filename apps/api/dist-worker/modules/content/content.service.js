@@ -170,7 +170,43 @@ let ContentService = class ContentService {
         });
         const batchOf = new Map(rows.map((r) => [r.id, r.deleteBatchId]));
         const roots = rows.filter((r) => !r.parentId || batchOf.get(r.parentId) !== r.deleteBatchId);
-        return roots.map((r) => ({ ...r, count: rows.filter((x) => x.deleteBatchId === r.deleteBatchId).length }));
+        const [requests, deleters] = await Promise.all([
+            this.prisma.db.nodeRestoreRequest.findMany({ where: { nodeId: { in: roots.map((r) => r.id) } }, orderBy: { createdAt: 'desc' }, include: { requestedBy: { select: { fullName: true } } } }),
+            this.prisma.db.user.findMany({ where: { id: { in: roots.map((r) => r.deletedById).filter((x) => !!x) } }, select: { id: true, fullName: true } }),
+        ]);
+        const nameOf = new Map(deleters.map((u) => [u.id, u.fullName]));
+        return roots.map((r) => {
+            const req = requests.find((x) => x.nodeId === r.id);
+            return {
+                ...r,
+                deletedByName: r.deletedById ? (nameOf.get(r.deletedById) ?? null) : null,
+                count: rows.filter((x) => x.deleteBatchId === r.deleteBatchId).length,
+                restoreRequest: req
+                    ? { id: req.id, status: req.status, reason: req.reason, requestedBy: req.requestedBy.fullName, createdAt: req.createdAt, resolutionNote: req.resolutionNote, resolvedAt: req.resolvedAt }
+                    : null,
+            };
+        });
+    }
+    /** Brief Q13: a course teacher asks the platform admin to restore a deleted batch (one open request per batch). */
+    async requestRestore(ctx, id, reason) {
+        const n = await this.requireNode(id, true);
+        if (!n.deletedAt)
+            throw new errors_1.AppError('NODE_NOT_DELETED');
+        const parent = n.parentId ? await this.prisma.db.contentNode.findUnique({ where: { id: n.parentId }, select: { deleteBatchId: true } }) : null;
+        if (parent && parent.deleteBatchId === n.deleteBatchId)
+            throw new errors_1.AppError('NOT_BATCH_ROOT');
+        if (await this.prisma.db.nodeRestoreRequest.count({ where: { nodeId: id, status: 'REQUESTED' } }))
+            throw new errors_1.AppError('DUPLICATE');
+        return (0, db_1.withAudit)(this.prisma.db, ctx, (tx) => tx.nodeRestoreRequest.create({ data: { nodeId: id, courseId: n.courseId, requestedById: ctx.userId, reason: reason?.trim() || null } }), { action: 'RESTORE_REQUESTED' });
+    }
+    /** The admin turns a request down (the batch stays deleted). */
+    async declineRestore(ctx, requestId, note) {
+        const r = await this.prisma.db.nodeRestoreRequest.findUnique({ where: { id: requestId } });
+        if (!r)
+            throw new errors_1.AppError('NOT_FOUND');
+        if (r.status !== 'REQUESTED')
+            throw new errors_1.AppError('DUPLICATE');
+        return (0, db_1.withAudit)(this.prisma.db, ctx, (tx) => tx.nodeRestoreRequest.update({ where: { id: requestId }, data: { status: 'DECLINED', resolvedById: ctx.userId, resolvedAt: new Date(), resolutionNote: note } }), { action: 'RESTORE_DECLINED', reason: note });
     }
     /** A-03 / T-07 restore (admin route): the exact batch via sp_restore_node. */
     async restore(ctx, id, reason) {
@@ -179,6 +215,7 @@ let ContentService = class ContentService {
             throw new errors_1.AppError('NOT_FOUND');
         await (0, db_1.withAudit)(this.prisma.db, ctx, async (tx) => {
             await tx.$executeRaw `CALL sp_restore_node(${id}, ${ctx.userId})`; // DB: NODE_NOT_DELETED, NOT_BATCH_ROOT, PARENT_DELETED; SORT_KEY_CONFLICT → move the live sibling first (deleted nodes are frozen)
+            await tx.nodeRestoreRequest.updateMany({ where: { nodeId: id, status: 'REQUESTED' }, data: { status: 'RESTORED', resolvedById: ctx.userId, resolvedAt: new Date(), resolutionNote: reason } });
             await this.courses.changed(tx, n.courseId);
         }, { action: 'NODE_RESTORED', reason });
         await this.courses.dropOutline(n.courseId);

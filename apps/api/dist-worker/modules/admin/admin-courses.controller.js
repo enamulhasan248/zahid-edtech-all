@@ -52,6 +52,10 @@ let AdminCoursesController = class AdminCoursesController {
     restore(ctx, id, dto) {
         return this.content.restore(ctx, id, dto.reason);
     }
+    /** Brief Q13: turn down a restore request (restoring the batch closes it automatically). */
+    declineRestore(ctx, id, dto) {
+        return this.content.declineRestore(ctx, id, dto.reason);
+    }
     enrollments(q) {
         return this.learning.adminList(q);
     }
@@ -109,6 +113,18 @@ __decorate([
     __metadata("design:paramtypes", [Object, String, admin_dto_1.AdminReasonDto]),
     __metadata("design:returntype", void 0)
 ], AdminCoursesController.prototype, "restore", null);
+__decorate([
+    openapi.ApiOperation({ summary: "Brief Q13: turn down a restore request (restoring the batch closes it automatically)." }),
+    (0, common_1.HttpCode)(200),
+    (0, common_1.Post)('restore-requests/:id/decline'),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, request_context_1.Ctx)()),
+    __param(1, (0, common_1.Param)('id', ids_1.IdPipe)),
+    __param(2, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String, admin_dto_1.AdminReasonDto]),
+    __metadata("design:returntype", void 0)
+], AdminCoursesController.prototype, "declineRestore", null);
 __decorate([
     (0, common_1.Get)('enrollments'),
     openapi.ApiResponse({ status: 200 }),

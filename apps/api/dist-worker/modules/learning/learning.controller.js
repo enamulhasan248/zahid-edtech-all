@@ -34,6 +34,9 @@ let LearningController = class LearningController {
     progress(ctx, courseId) {
         return this.learning.courseProgress(ctx, courseId);
     }
+    certificate(ctx, courseId) {
+        return this.learning.certificate(ctx, courseId);
+    }
     save(ctx, nodeId, dto) {
         return this.learning.saveProgress(ctx, nodeId, dto);
     }
@@ -56,6 +59,15 @@ __decorate([
     __metadata("design:paramtypes", [Object, String]),
     __metadata("design:returntype", void 0)
 ], LearningController.prototype, "progress", null);
+__decorate([
+    (0, common_1.Get)('courses/:courseId/certificate'),
+    openapi.ApiResponse({ status: 200 }),
+    __param(0, (0, request_context_1.Ctx)()),
+    __param(1, (0, common_1.Param)('courseId', ids_1.IdPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, String]),
+    __metadata("design:returntype", void 0)
+], LearningController.prototype, "certificate", null);
 __decorate([
     (0, throttler_1.Throttle)({ default: { limit: 120, ttl: 60_000 } }),
     (0, common_1.Put)('progress/:nodeId'),

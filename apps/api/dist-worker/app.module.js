@@ -21,6 +21,7 @@ const health_controller_1 = require("./health/health.controller");
 const infra_module_1 = require("./infra/infra.module");
 const redis_1 = require("./infra/redis");
 const queue_module_1 = require("./jobs/queue.module");
+const community_module_1 = require("./modules/community/community.module");
 const admin_module_1 = require("./modules/admin/admin.module");
 const analytics_module_1 = require("./modules/analytics/analytics.module");
 const audit_controller_1 = require("./modules/audit/audit.controller");
@@ -39,7 +40,7 @@ const settings_module_1 = require("./modules/settings/settings.module");
 const users_module_1 = require("./modules/users/users.module");
 const ports_module_1 = require("./ports/ports.module");
 /** Domain modules shared by the API and the worker (added slice by slice). */
-exports.DOMAIN_MODULES = [settings_module_1.SettingsModule, notifications_module_1.NotificationsModule, users_module_1.UsersModule, analytics_module_1.AnalyticsModule, auth_module_1.AuthModule, courses_module_1.CoursesModule, quizzes_module_1.QuizzesModule, content_module_1.ContentModule, media_module_1.MediaModule, learning_module_1.LearningModule, payments_module_1.PaymentsModule, commerce_module_1.CommerceModule, payouts_module_1.PayoutsModule, audit_controller_1.AuditModule, ops_controller_1.OpsModule, admin_module_1.AdminModule];
+exports.DOMAIN_MODULES = [settings_module_1.SettingsModule, notifications_module_1.NotificationsModule, users_module_1.UsersModule, analytics_module_1.AnalyticsModule, auth_module_1.AuthModule, courses_module_1.CoursesModule, quizzes_module_1.QuizzesModule, content_module_1.ContentModule, media_module_1.MediaModule, learning_module_1.LearningModule, payments_module_1.PaymentsModule, commerce_module_1.CommerceModule, payouts_module_1.PayoutsModule, audit_controller_1.AuditModule, ops_controller_1.OpsModule, admin_module_1.AdminModule, community_module_1.CommunityModule];
 /** HTTP process. Guards run in the pipeline order of Arch §4: throttle → JWT → roles → course role. */
 let AppModule = AppModule_1 = class AppModule {
     static forRoot(env, extra = []) {
