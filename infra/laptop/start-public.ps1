@@ -24,6 +24,9 @@ if (-not $WebUrl -and (Test-Path $envFile)) {
 if (-not $WebUrl) { throw 'First run: pass -WebUrl https://<your-project>.vercel.app' }
 $WebUrl = $WebUrl.TrimEnd('/')
 
+# PS 5.1 turns any stderr line of a native command into a fatal error under 'Stop' (docker logs progress there);
+# native commands are checked with $LASTEXITCODE instead.
+$ErrorActionPreference = 'Continue'
 Push-Location $root
 try {
   docker compose up -d --wait
@@ -31,6 +34,7 @@ try {
   pnpm turbo run build --filter=@shikhi/api...
   if ($LASTEXITCODE) { throw 'API build failed' }
 } finally { Pop-Location }
+$ErrorActionPreference = 'Stop'
 
 $procs = @()
 function Start-Tunnel([int]$Port, [string]$Name) {
@@ -75,7 +79,10 @@ TRUST_PROXY=2
 
   if ($Seed) {
     Push-Location $api
-    try { node --env-file=.env.public scripts/seed-demo.mjs } finally { Pop-Location }
+    $ErrorActionPreference = 'Continue'
+    # The seed doesn't read .env itself (unlike main/worker); the later file wins.
+    try { node --env-file=.env --env-file=.env.public scripts/seed-demo.mjs } finally { Pop-Location; $ErrorActionPreference = 'Stop' }
+    if ($LASTEXITCODE) { throw 'Demo seed failed (see output above)' }
   }
 
   Write-Host ''
