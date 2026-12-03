@@ -7,6 +7,7 @@
 # Tunnel URLs change on every run: copy the printed values into Vercel and redeploy. Ctrl+C stops everything.
 param([string]$WebUrl, [switch]$Seed)
 $ErrorActionPreference = 'Stop'
+$port = 4100 # not 4000, so `pnpm dev` can run at the same time
 
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
 $api = Join-Path $root 'apps\api'
@@ -53,7 +54,7 @@ function Start-Tunnel([int]$Port, [string]$Name) {
 }
 
 try {
-  $apiUrl = Start-Tunnel 4000 'api'
+  $apiUrl = Start-Tunnel $port 'api'
   $filesUrl = Start-Tunnel 8333 'files'
 
   # Only what differs from apps/api/.env (which still fills in the rest). ASCII: Node's env parser chokes on a BOM.
@@ -63,6 +64,7 @@ WEB_REVALIDATE_URL=$WebUrl/api/revalidate
 API_PUBLIC_URL=$apiUrl
 S3_ENDPOINT=$filesUrl
 TRUST_PROXY=2
+PORT=$port
 "@ | Set-Content -Encoding ascii $envFile
 
   foreach ($entry in 'main', 'worker') {
@@ -73,7 +75,7 @@ TRUST_PROXY=2
   $ready = $false
   for ($i = 0; $i -lt 60 -and -not $ready; $i++) {
     Start-Sleep -Seconds 1
-    try { $ready = (Invoke-WebRequest "http://localhost:4000/readyz" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch {}
+    try { $ready = (Invoke-WebRequest "http://localhost:$port/readyz" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch {}
   }
   if (-not $ready) { throw "API did not become ready; see $logs\main.err.log" }
 
