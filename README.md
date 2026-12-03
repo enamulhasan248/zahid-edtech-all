@@ -15,8 +15,9 @@ Local services: `docker compose up -d --wait` → MySQL 8.4 :3307, Redis :6380, 
 DB suite: `pnpm test:db`. Build all: `pnpm build`.
 
 ## Run locally
+0. After cloning: `pnpm install`, copy `apps/api/.env.example` → `apps/api/.env` and `apps/web/.env.example` → `apps/web/.env.local`, then `pnpm build` (generates the Prisma client and builds the shared packages; build output is not committed)
 1. `docker compose up -d --wait` then `pnpm db:setup`
 2. API: `pnpm --filter @shikhi/api dev` and the worker `pnpm --filter @shikhi/api dev:worker`
 3. Demo data (once): `pnpm --filter @shikhi/api seed:demo` — every demo account uses `shikhi-demo-2026`
    (admin@shikhi.example · teachers nusrat@/rafiq@/tanvir@/maliha@shikhi.example · students ayesha@email.com, imran.h@email.com …)
-4. Web: copy `apps/web/.env.example` to `apps/web/.env.local`, then `pnpm --filter @shikhi/web dev` → http://localhost:3000
+4. Web: `pnpm --filter @shikhi/web dev` → http://localhost:3000

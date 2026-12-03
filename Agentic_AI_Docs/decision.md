@@ -51,3 +51,4 @@ Format: `ID | Date | Decision | Why | Status`. "Doc" = fixed in source docs (app
 | D-047 | 2026-12-03 | Frontend work on branch `feat/web-frontend`, one commit per slice | User | approved |
 | D-048 | 2026-12-03 | Stub checkout page CSP `form-action` also allows WEB_ORIGIN (the post-payment 303 back to the web was blocked in real browsers); progress PUT retries once on the first-view insert race (409) | Found by browser E2E | approved (bug fixes) |
 | D-049 | 2026-12-03 | Demo seed `pnpm --filter @shikhi/api seed:demo` (local only): admin, 4 teachers, 4 students, 5 courses via the real API, purchases through the stub gateway; password `shikhi-demo-2026` | Usable dev data | approved |
+| D-050 | 2026-12-03 | Use .gitignore as written: build outputs (dist, dist-worker, .next, .turbo), generated Prisma client, .env*, Credentials.txt, scratch files are not tracked (supersedes the "commit full working state" commit d7bdbe2) | User | approved |
