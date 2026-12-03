@@ -13,7 +13,8 @@ export function LinkTabs({
   exact,
 }: {
   label: string
-  tabs: { href: string; label: ReactNode }[]
+  /** `match`: extra path prefixes that also select this tab (e.g. editors under Content). */
+  tabs: { href: string; label: ReactNode; match?: string[] }[]
   /** Match the pathname exactly (otherwise prefix match, longest wins). */
   exact?: boolean
 }) {
@@ -21,8 +22,9 @@ export function LinkTabs({
   const active = exact
     ? tabs.find((t) => t.href === pathname)?.href
     : tabs
-        .filter((t) => pathname === t.href || pathname.startsWith(`${t.href}/`))
-        .sort((a, b) => b.href.length - a.href.length)[0]?.href
+        .flatMap((t) => [t.href, ...(t.match ?? [])].map((p) => ({ p, href: t.href })))
+        .filter(({ p }) => pathname === p || pathname.startsWith(`${p}/`))
+        .sort((a, b) => b.p.length - a.p.length)[0]?.href
   return (
     <nav aria-label={label} className="flex overflow-x-auto border-b-2 border-ink">
       {tabs.map((t) => (

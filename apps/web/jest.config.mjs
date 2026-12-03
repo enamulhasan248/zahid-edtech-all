@@ -3,7 +3,7 @@ import nextJest from 'next/jest.js'
 const createJestConfig = nextJest({ dir: './' })
 
 // ESM-only packages Jest must transform (pnpm keeps them under node_modules/.pnpm/<name>@…).
-const ESM = ['next-intl', 'use-intl', '@formatjs', '@schummar', 'icu-minify', 'intl-messageformat']
+const ESM = ['next-intl', 'use-intl', '@formatjs', '@schummar', 'icu-minify', 'intl-messageformat', 'fractional-indexing']
 
 const config = createJestConfig({
   testEnvironment: 'jsdom',

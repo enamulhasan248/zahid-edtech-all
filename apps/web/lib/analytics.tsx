@@ -76,6 +76,8 @@ export function AnalyticsTracker() {
 
   // page_view on every route; page_leave with engaged time when the route changes or the tab hides.
   useEffect(() => {
+    // Engagement metrics (#2, #3) are about the public site; studio and admin screens are not counted.
+    if (/^\/(studio|admin)(\/|$)/.test(pathname)) return
     const v = visible.current
     v.since = document.visibilityState === 'visible' ? Date.now() : 0
     v.total = 0
