@@ -26,3 +26,6 @@ Thumbs.db
 
 # Required: exceeds GitHub 100MB file limit; restore with pnpm install
 node_modules/
+
+# VM storage keys (infra/vm)
+infra/vm/seaweedfs-s3.json

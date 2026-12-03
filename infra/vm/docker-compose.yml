@@ -1,0 +1,77 @@
+# Free test hosting: everything except the web app runs on one VM (web is on Vercel).
+# Run from this folder: docker compose up -d --build   (reads ./.env for values and ${...} below)
+x-app: &app
+  build: ../..
+  image: shikhi-api
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    mysql: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    command: # same settings as the local docker-compose.yml
+      - --default-time-zone=+00:00
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --log-bin-trust-function-creators=1
+      - --innodb-lock-wait-timeout=10
+    volumes: [mysql:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 30
+
+  # R2 can't be used: uploads are S3 presigned POST, which R2 doesn't support.
+  s3:
+    image: chrislusf/seaweedfs:4.56
+    restart: unless-stopped
+    command: ["server", "-s3", "-s3.config=/etc/seaweedfs/s3.json", "-dir=/data"]
+    volumes:
+      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+      - s3:/data
+
+  # Catches outgoing email; open the UI through an SSH tunnel (port 8025), never publicly — it shows reset links.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports: ["127.0.0.1:8025:8025"]
+
+  api:
+    <<: *app
+
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.js"]
+
+  caddy:
+    image: caddy:2.10
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      API_HOST: ${API_HOST}
+      FILES_HOST: ${FILES_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  mysql:
+  redis:
+  s3:
+  caddy:

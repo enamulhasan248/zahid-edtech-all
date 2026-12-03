@@ -1,0 +1,11 @@
+# Automatic HTTPS (Let's Encrypt) for both hostnames.
+{$API_HOST} {
+	reverse_proxy api:4000
+}
+
+{$FILES_HOST} {
+	request_body {
+		max_size 2GB
+	}
+	reverse_proxy s3:8333
+}
