@@ -41,7 +41,7 @@ export function DataTable<T>({
         {rows.map((r) => (
           <li
             key={rowKey(r)}
-            className={`flex flex-col gap-1.5 rule bg-white p-3 ${href ? 'cursor-pointer hover:bg-hover' : ''}`}
+            className={`flex flex-col gap-1.5 glass p-3.5 ${href ? 'cursor-pointer hover:bg-hover' : ''}`}
             onClick={href ? () => router.push(href(r)) : undefined}
           >
             {columns.map((c) => (
@@ -53,7 +53,7 @@ export function DataTable<T>({
           </li>
         ))}
       </ul>
-      <div className="hidden overflow-x-auto rule bg-white sm:block">
+      <div className="hidden overflow-x-auto glass sm:block">
         <table className="w-full border-collapse text-[13px]">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>
@@ -62,7 +62,7 @@ export function DataTable<T>({
                 <th
                   key={c.key}
                   scope="col"
-                  className={`border-b-2 border-ink bg-surface px-3.5 py-[11px] text-[11px] tracking-wider whitespace-nowrap uppercase ${c.numeric ? 'text-right' : 'text-left'}`}
+                  className={`border-b border-line bg-surface/60 px-4 py-3 text-[11px] font-semibold tracking-[.06em] whitespace-nowrap text-muted uppercase ${c.numeric ? 'text-right' : 'text-left'}`}
                 >
                   {c.header}
                 </th>
@@ -73,7 +73,7 @@ export function DataTable<T>({
             {rows.map((r) => (
               <tr
                 key={rowKey(r)}
-                className={href ? 'cursor-pointer hover:bg-hover' : ''}
+                className={`transition-colors duration-150 hover:bg-hover ${href ? 'cursor-pointer' : ''}`}
                 onClick={
                   href
                     ? (e) => {
@@ -87,7 +87,7 @@ export function DataTable<T>({
                 {columns.map((c) => (
                   <td
                     key={c.key}
-                    className={`border-b border-hairline px-3.5 py-3 align-middle ${c.numeric ? 'text-right' : ''}`}
+                    className={`border-b border-ink/5 px-4 py-3 align-middle ${c.numeric ? 'text-right' : ''}`}
                   >
                     {c.cell(r)}
                   </td>
@@ -131,7 +131,10 @@ export function Pager({
         <Button size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           {t('prev')}
         </Button>
-        <span className="px-3 py-1.5 text-[13px] font-bold" aria-current="page">
+        <span
+          className="rounded-[9px] bg-cta px-3.5 py-2 text-[13px] font-semibold text-white"
+          aria-current="page"
+        >
           {page} / {pages}
         </span>
         <Button size="sm" disabled={page >= pages} onClick={() => onPage(page + 1)}>

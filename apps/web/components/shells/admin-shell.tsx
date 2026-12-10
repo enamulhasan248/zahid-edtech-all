@@ -10,6 +10,8 @@ import { Avatar } from '@/components/ui/display'
 import { inputClass } from '@/components/ui/form'
 import { Icon, type IconName } from '@/components/ui/icon'
 import { LanguageSwitcher } from '@/components/kit/language-switcher'
+import { LogoMark } from '@/components/kit/course-bits'
+import { PageTransition } from '@/components/kit/motion'
 
 type Item = [href: string, key: string, icon: IconName]
 const GROUPS: [string, Item[]][] = [
@@ -64,7 +66,7 @@ const GROUPS: [string, Item[]][] = [
 ]
 const ALL = GROUPS.flatMap(([, items]) => items.map(([href]) => href))
 
-/** Prototype `E.sh.admin`: grouped dark side nav (menu on phones), global search, alerts, avatar. */
+/** Prototype `E.sh.admin`: grouped glass side nav (menu on phones), global search, alerts, avatar. */
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useTranslations('admin.nav')
   const pathname = usePathname()
@@ -83,10 +85,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
     (a, b) => b.length - a.length,
   )[0]
   const nav = (
-    <div className="flex flex-col pb-4">
+    <div className="flex flex-col gap-0.5 pb-2">
       {GROUPS.map(([group, items]) => (
         <div key={group}>
-          <div className="px-5 pt-3.5 pb-1 text-[11px] font-bold tracking-widest text-yellow uppercase lg:block">
+          <div className="px-3.5 pt-3.5 pb-1 text-[11px] font-semibold tracking-[.08em] text-muted uppercase">
             {t(`group.${group as 'overview'}`)}
           </div>
           {items.map(([href, key, icon]) => (
@@ -95,7 +97,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               href={href}
               onClick={() => setOpen(false)}
               aria-current={href === active ? 'page' : undefined}
-              className={`flex items-center gap-3 px-5 py-[9px] text-[13px] font-bold ${href === active ? 'bg-yellow text-ink' : 'hover:bg-white/10'}`}
+              className={`flex items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-sm ${href === active ? 'bg-cta font-semibold text-white' : 'font-medium text-body hover:bg-hover'}`}
             >
               <Icon name={icon} size={16} />
               {t(key as 'dashboard')}
@@ -106,22 +108,28 @@ export function AdminShell({ children }: { children: ReactNode }) {
     </div>
   )
   return (
-    <div className="flex min-h-dvh flex-col bg-bg sm:flex-row">
-      <nav aria-label={t('label')} className="shrink-0 bg-ink text-white sm:w-[230px]">
-        <div className="hidden px-5 pt-4 pb-2 text-lg font-extrabold sm:block">{t('console')}</div>
+    <div className="flex min-h-dvh flex-col sm:flex-row">
+      <nav
+        aria-label={t('label')}
+        className="m-2.5 shrink-0 glass p-1.5 sm:sticky sm:top-4 sm:my-4 sm:mr-0 sm:ml-4 sm:h-[calc(100dvh-32px)] sm:w-[236px] sm:overflow-y-auto sm:px-2.5 sm:py-4"
+      >
+        <div className="hidden items-center gap-2 px-1.5 pb-1.5 sm:flex">
+          <LogoMark size={26} />
+          <span className="text-base font-bold tracking-tight">{t('console')}</span>
+        </div>
         <button
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center gap-2.5 px-4 py-3 font-bold sm:hidden"
+          className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm font-semibold sm:hidden"
         >
           <Icon name={open ? 'x' : 'menu'} size={20} />
           {t('menu')}
         </button>
-        <div className={`${open ? 'block' : 'hidden'} sm:block`}>{nav}</div>
+        <div className={`${open ? 'block animate-fade-in' : 'hidden'} sm:block`}>{nav}</div>
       </nav>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b-2 border-ink px-5 py-2.5">
+        <header className="mx-2.5 flex items-center gap-3.5 glass px-3.5 py-2 sm:mx-4 sm:mt-4">
           <form
             role="search"
             className="relative max-w-[460px] flex-1"
@@ -143,15 +151,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
               name="q"
               type="search"
               placeholder={t('searchPlaceholder')}
-              className={`${inputClass()} py-2 pl-[34px]`}
+              className={`${inputClass()} rounded-full! py-2 pl-9`}
             />
-            <Icon name="search" size={15} className="absolute top-[11px] left-2.5" />
+            <Icon name="search" size={15} className="absolute top-[11px] left-[13px] text-muted" />
           </form>
           <div className="flex-1" />
-          <Link href="/admin/payments" className="relative" aria-label={t('alerts', { n: count })}>
-            <Icon name="bell" size={22} />
+          <Link
+            href="/admin/payments"
+            className="relative p-1 text-body"
+            aria-label={t('alerts', { n: count })}
+          >
+            <Icon name="bell" size={21} />
             {count > 0 && (
-              <span className="absolute -top-1.5 -right-2 border-2 border-ink bg-red px-1 text-[10px] font-extrabold">
+              <span className="absolute -top-0.5 -right-1.5 rounded-full bg-cta px-[5px] py-px text-[10px] font-bold text-white">
                 {count}
               </span>
             )}
@@ -167,7 +179,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           id="main"
           className="mx-auto flex w-full min-w-0 flex-1 flex-col gap-5 px-4 py-5 sm:px-8 sm:py-7"
         >
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
       </div>
     </div>

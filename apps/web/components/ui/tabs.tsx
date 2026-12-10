@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 
 const tabClass = (active: boolean) =>
-  `px-4 py-2.5 text-sm font-bold whitespace-nowrap ${active ? 'bg-ink text-white' : 'hover:bg-hover'}`
+  `rounded-full px-[18px] py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${active ? 'bg-cta text-white' : 'text-body hover:bg-white/80'}`
 
 /** Route tabs (each tab is a page): prototype `tabs` look, real links. */
 export function LinkTabs({
@@ -26,7 +26,10 @@ export function LinkTabs({
         .filter(({ p }) => pathname === p || pathname.startsWith(`${p}/`))
         .sort((a, b) => b.p.length - a.p.length)[0]?.href
   return (
-    <nav aria-label={label} className="flex overflow-x-auto border-b-2 border-ink">
+    <nav
+      aria-label={label}
+      className="inline-flex max-w-full gap-1 self-start overflow-x-auto rounded-full border border-white/80 bg-white/65 p-1 backdrop-blur-xl"
+    >
       {tabs.map((t) => (
         <Link
           key={t.href}
@@ -63,7 +66,7 @@ export function Tabs({
       <div
         role="tablist"
         aria-label={label}
-        className="flex overflow-x-auto border-b-2 border-ink"
+        className="inline-flex max-w-full gap-1 self-start overflow-x-auto rounded-full border border-white/80 bg-white/65 p-1 backdrop-blur-xl"
         onKeyDown={(e) => {
           if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
           const i = tabs.findIndex((t) => t.id === active.id)
@@ -92,6 +95,7 @@ export function Tabs({
         role="tabpanel"
         id={`${base}-${active.id}-panel`}
         aria-labelledby={`${base}-${active.id}`}
+        key={active.id}
         className="min-w-0 animate-fade-in"
       >
         {active.content()}

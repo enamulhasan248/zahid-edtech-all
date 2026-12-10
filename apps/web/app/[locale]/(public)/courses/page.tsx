@@ -13,7 +13,7 @@ export default async function CoursesPage() {
   const t = await getTranslations('catalog')
   return (
     <Section>
-      <h1 className="text-[32px] sm:text-[44px]">{t('title')}</h1>
+      <h1 className="text-[32px] sm:text-[40px]">{t('title')}</h1>
       <Suspense fallback={<PageSkeleton />}>
         <Catalog />
       </Suspense>

@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
-import { Archivo, Noto_Sans_Bengali } from 'next/font/google'
+import { Inter, Noto_Sans_Bengali } from 'next/font/google'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Providers } from '@/components/providers'
+import { Ambient } from '@/components/kit/motion'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const bengali = Noto_Sans_Bengali({
   subsets: ['bengali'],
-  weight: ['400', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-bengali',
 })
 
@@ -32,11 +33,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const t = await getTranslations('common')
 
   return (
-    <html lang={locale} className={`${archivo.variable} ${bengali.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${bengali.variable}`}>
       <body>
+        <Ambient />
         <a
           href="#main"
-          className="sr-only bg-ink px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+          className="sr-only rounded-lg bg-cta px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
         >
           {t('skipToContent')}
         </a>

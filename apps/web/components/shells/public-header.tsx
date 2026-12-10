@@ -25,17 +25,16 @@ export function AvatarMenu() {
       label={t('accountMenu')}
       trigger={
         <>
-          <Avatar name={user.fullName} url={user.avatarUrl} size={34} />
-          <Icon name="down" size={14} />
+          <Avatar name={user.fullName} url={user.avatarUrl} size={36} />
         </>
       }
     >
-      <div className="border-b-2 border-ink px-3.5 py-3">
-        <div className="text-sm font-bold">{user.fullName}</div>
+      <div className="mb-1 border-b border-line px-3 pt-2.5 pb-3">
+        <div className="text-sm font-semibold">{user.fullName}</div>
         <div className="text-xs text-muted">{t(`role.${user.role}`)}</div>
       </div>
       {switcherViews(user).map((v) => (
-        <Link key={v} href={VIEW_HREF[v]} className={`${menuItemClass} bg-yellow font-bold`}>
+        <Link key={v} href={VIEW_HREF[v]} className={`${menuItemClass} bg-hover font-semibold`}>
           {t(`view.${v}`)}
         </Link>
       ))}
@@ -83,9 +82,9 @@ export function SearchBox({ className }: { className?: string }) {
         name="q"
         type="search"
         placeholder={t('searchPlaceholder')}
-        className={`${inputClass()} py-[7px] pl-[34px]`}
+        className={`${inputClass()} rounded-full! border-white/90! bg-white/70! py-[9px] pl-[38px] shadow-[inset_0_1px_2px_rgb(15_23_42/0.04)]`}
       />
-      <Icon name="search" size={15} className="absolute top-[11px] left-2.5" />
+      <Icon name="search" size={16} className="absolute top-[11px] left-3.5 text-muted" />
     </form>
   )
 }
@@ -95,58 +94,71 @@ export function PublicHeader() {
   const { status } = useSession()
   const pathname = usePathname()
   const links = [
+    ...(status === 'authenticated' ? [{ href: '/account', label: t('myLearning') }] : []),
     { href: '/courses', label: t('courses') },
     { href: '/teachers', label: t('teachers') },
   ]
   return (
-    <header className="sticky top-0 z-30 flex print:hidden items-center gap-2.5 border-b-2 border-ink bg-bg px-4 py-2.5 sm:gap-[22px] sm:px-8 sm:py-3">
-      <Logo />
-      <nav aria-label={t('main')} className="hidden items-center gap-5 lg:flex">
-        {links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
-            className="text-sm font-bold decoration-[3px] underline-offset-[6px] hover:underline aria-[current=page]:underline"
-          >
-            {l.label}
-          </Link>
-        ))}
-      </nav>
-      <SearchBox className="hidden flex-[0_1_240px] lg:block" />
-      <div className="flex-1" />
-      <LanguageSwitcher />
-      {status === 'authenticated' ? (
-        <AvatarMenu />
-      ) : status === 'anonymous' ? (
-        <div className="flex gap-2">
-          <ButtonLink size="sm" href={{ pathname: '/login', query: { returnTo: pathname } }}>
-            {t('login')}
-          </ButtonLink>
-          <ButtonLink
-            size="sm"
-            variant="primary"
-            href="/register"
-            className="hidden sm:inline-flex"
-          >
-            {t('signup')}
-          </ButtonLink>
-        </div>
-      ) : (
-        <div className="h-[34px] w-[70px]" aria-hidden />
-      )}
-      <div className="lg:hidden">
-        <Menu label={t('menu')} trigger={<Icon name="menu" size={24} />} width="w-[230px]">
-          {[
-            ...links,
-            { href: '/search', label: t('search') },
-            { href: '/about', label: t('about') },
-          ].map((l) => (
-            <Link key={l.href} href={l.href} className={`${menuItemClass} font-bold`}>
+    <header className="sticky top-2.5 z-30 mx-2.5 mt-2.5 print:hidden sm:top-3.5 sm:mx-6 sm:mt-3.5">
+      <div className="mx-auto flex max-w-[1180px] items-center gap-2.5 glass px-3.5 py-2.5 sm:gap-[26px] sm:px-[18px]">
+        <Logo />
+        <nav aria-label={t('main')} className="hidden items-center gap-6 lg:flex">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
+              className="group relative px-0.5 py-1.5 text-sm font-medium whitespace-nowrap text-body hover:text-cta aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+            >
               {l.label}
+              <span
+                aria-hidden
+                className="absolute -bottom-1.5 left-1/2 -ml-2 h-[3px] w-4 scale-x-0 rounded-[3px] bg-cta opacity-0 transition-[transform,opacity] duration-300 ease-out-soft group-aria-[current=page]:scale-x-100 group-aria-[current=page]:opacity-100"
+              />
             </Link>
           ))}
-        </Menu>
+        </nav>
+        <SearchBox className="hidden flex-[0_1_300px] lg:block" />
+        <div className="flex-1" />
+        <div className="hidden sm:block">
+          <LanguageSwitcher />
+        </div>
+        {status === 'authenticated' ? (
+          <AvatarMenu />
+        ) : status === 'anonymous' ? (
+          <div className="flex items-center gap-2.5">
+            <ButtonLink
+              size="sm"
+              variant="ghost"
+              href={{ pathname: '/login', query: { returnTo: pathname } }}
+              className="hidden font-medium text-ink! sm:inline-flex"
+            >
+              {t('login')}
+            </ButtonLink>
+            <ButtonLink size="sm" variant="primary" href="/register">
+              {t('signup')}
+            </ButtonLink>
+          </div>
+        ) : (
+          <div className="h-9 w-[70px]" aria-hidden />
+        )}
+        <div className="lg:hidden">
+          <Menu label={t('menu')} trigger={<Icon name="menu" size={22} />} width="w-[230px]">
+            {[
+              ...links,
+              { href: '/search', label: t('search') },
+              { href: '/about', label: t('about') },
+              ...(status === 'anonymous' ? [{ href: '/login', label: t('login') }] : []),
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className={`${menuItemClass} font-semibold`}>
+                {l.label}
+              </Link>
+            ))}
+            <div className="px-3 py-2 sm:hidden">
+              <LanguageSwitcher />
+            </div>
+          </Menu>
+        </div>
       </div>
     </header>
   )
@@ -154,65 +166,24 @@ export function PublicHeader() {
 
 export function Footer() {
   const t = useTranslations('footer')
-  const c = useTranslations('common')
-  const groups = [
-    {
-      title: t('company'),
-      links: [
-        ['/about', t('about')],
-        ['/contact', t('contact')],
-      ],
-    },
-    {
-      title: t('legal'),
-      links: [
-        ['/terms', t('terms')],
-        ['/privacy', t('privacy')],
-        ['/refund-policy', t('refund')],
-      ],
-    },
+  const links = [
+    ['/about', t('about')],
+    ['/contact', t('contact')],
+    ['/privacy', t('privacy')],
+    ['/terms', t('terms')],
+    ['/refund-policy', t('refund')],
   ] as const
   return (
-    <footer className="mt-auto bg-ink print:hidden px-4 py-8 text-white sm:px-8 sm:py-12">
-      <div className="mx-auto flex max-w-[1180px] flex-col gap-7">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-2.5">
-            <div className="text-2xl font-extrabold">{c('brand')}</div>
-            <p className="text-[13px] opacity-80">{c('tagline')}</p>
-          </div>
-          {groups.map((g) => (
-            <div key={g.title} className="flex flex-col gap-2">
-              <div className="text-[11px] font-bold tracking-widest text-yellow uppercase">
-                {g.title}
-              </div>
-              {g.links.map(([href, label]) => (
-                <Link key={href} href={href} className="text-sm hover:underline">
-                  {label}
-                </Link>
-              ))}
-            </div>
+    <footer className="mt-auto px-4 pt-6 pb-7 print:hidden sm:px-8 sm:pt-7 sm:pb-8">
+      <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+        <span className="text-[13px] text-body">{t('copyright')}</span>
+        <nav aria-label={t('legal')} className="flex flex-wrap gap-x-[22px] gap-y-2">
+          {links.map(([href, label]) => (
+            <Link key={href} href={href} className="text-[13px] text-body hover:text-cta">
+              {label}
+            </Link>
           ))}
-          <div className="flex flex-col gap-2">
-            <div className="text-[11px] font-bold tracking-widest text-yellow uppercase">
-              {t('follow')}
-            </div>
-            {(['Facebook', 'YouTube', 'Instagram'] as const).map((s) => (
-              <a
-                key={s}
-                href={`https://www.${s.toLowerCase()}.com/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm hover:underline"
-              >
-                {s}
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="border-t border-[#555]" />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs opacity-70">{t('copyright')}</span>
-        </div>
+        </nav>
       </div>
     </footer>
   )

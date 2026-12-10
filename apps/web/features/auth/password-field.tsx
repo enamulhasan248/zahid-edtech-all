@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { TextField } from '@/components/ui/form'
 
-const BAR = ['bg-red', 'bg-orange', 'bg-yellow', 'bg-mint']
+const BAR = ['bg-[#fda4af]', 'bg-[#fdba74]', 'bg-[#7dd3fc]', 'bg-cta']
 
 /** Prototype strength meter. Advisory only: the API decides (≥ 10 chars, not a common password). */
 export function strength(pw: string) {
@@ -32,34 +32,52 @@ export function PasswordField({
 }) {
   const t = useTranslations('auth')
   const [value, setValue] = useState('')
+  const [show, setShow] = useState(false)
   const score = strength(value)
   return (
-    <div className="flex flex-col gap-1.5">
-      <TextField
-        name={name}
-        type="password"
-        label={label}
-        required
-        minLength={10}
-        maxLength={128}
-        autoComplete={autoComplete}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        error={error}
-        hint={
-          meter
-            ? `${t('passwordRule')} · ${t(`strength.${score as 0 | 1 | 2 | 3 | 4}`)}`
-            : undefined
-        }
-      />
+    <div className="flex flex-col gap-2">
+      <div className="relative">
+        <TextField
+          name={name}
+          type={show ? 'text' : 'password'}
+          label={label}
+          required
+          minLength={10}
+          maxLength={128}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          error={error}
+          className="pr-16"
+        />
+        <button
+          type="button"
+          aria-pressed={show}
+          aria-label={t('showPassword')}
+          onClick={() => setShow((x) => !x)}
+          className="absolute right-2 bottom-[7px] rounded-md px-1.5 py-1 text-xs font-semibold text-muted hover:text-cta"
+        >
+          {show ? t('hide') : t('show')}
+        </button>
+      </div>
       {meter && (
-        <div className="flex gap-1" aria-hidden>
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className={`h-1.5 flex-1 transition-colors ${i < score ? BAR[score - 1] : 'bg-[#d9d6d5]'}`}
-            />
-          ))}
+        // Slides open once typing starts (prototype SignC).
+        <div
+          className={`grid transition-[grid-template-rows] duration-300 ease-out-soft ${value ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        >
+          <div className="flex min-h-0 flex-col gap-1.5 overflow-hidden">
+            <div className="flex gap-1 pt-0.5" aria-hidden>
+              {[0, 1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className={`h-[5px] flex-1 rounded-full transition-colors duration-300 ${i < score ? BAR[score - 1] : 'bg-[#e2e8f0]'}`}
+                />
+              ))}
+            </div>
+            <p className="text-xs text-muted" aria-live="polite">
+              {t(`strength.${score as 0 | 1 | 2 | 3 | 4}`)} · {t('passwordRule')}
+            </p>
+          </div>
         </div>
       )}
     </div>

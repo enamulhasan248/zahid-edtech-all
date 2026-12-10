@@ -3,13 +3,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { useState } from 'react'
-import { listCourses, listTeachers } from '@/lib/api/endpoints/catalog'
+import { listCourses } from '@/lib/api/endpoints/catalog'
 import type { CourseQuery } from '@/lib/api/types'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/display'
-import { SelectField } from '@/components/ui/form'
+import { Icon } from '@/components/ui/icon'
+import { Menu, menuItemClass } from '@/components/ui/menu'
 import { Pager } from '@/components/ui/table'
 import { QueryView } from '@/components/ui/query-view'
 import { CardGrid, CourseCard } from '@/components/kit/course-bits'
@@ -17,14 +17,13 @@ import { ownedProps, useOwned } from './use-owned'
 
 const PAGE_SIZE = 12
 
-/** W1-02: filters, sort and page live in the URL (shareable, back button works). */
+/** W1-02: filter chips, sort menu and page live in the URL (shareable, back button works). */
 export function Catalog() {
   const t = useTranslations('catalog')
   const c = useTranslations('common')
   const sp = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
-  const [drawer, setDrawer] = useState(false)
   const owned = useOwned()
 
   const query: CourseQuery = {
@@ -47,85 +46,86 @@ export function Catalog() {
     queryFn: () => listCourses(query),
     placeholderData: keepPreviousData,
   })
-  const teachers = useQuery({
-    queryKey: ['catalog', 'teachers'],
-    queryFn: () => listTeachers({ pageSize: 100 }),
-  })
   const filtered = !!(query.language || query.price || query.teacherId)
-
-  const filters = (
-    <>
-      <SelectField
-        label={t('language')}
-        value={query.language ?? ''}
-        onChange={(e) => set('language', e.target.value)}
-        options={[
-          ['', c('all')],
-          ['en', c('languageName.en')],
-          ['bn', c('languageName.bn')],
-        ]}
-      />
-      <SelectField
-        label={t('price')}
-        value={query.price ?? ''}
-        onChange={(e) => set('price', e.target.value)}
-        options={[
-          ['', c('all')],
-          ['free', t('free')],
-          ['paid', t('paid')],
-        ]}
-      />
-      <SelectField
-        label={t('teacher')}
-        value={query.teacherId ?? ''}
-        onChange={(e) => set('teacher', e.target.value)}
-        options={[
-          ['', c('all')],
-          ...(teachers.data?.items ?? []).map((x) => [x.id, x.fullName] as const),
-        ]}
-      />
-    </>
-  )
+  // Prototype CatC: one chip at a time — All / English / বাংলা / Free / Paid.
+  const chips: [string, React.ReactNode, Record<string, string>][] = [
+    ['all', c('all'), {}],
+    ['en', c('languageName.en'), { language: 'en' }],
+    ['bn', c('languageName.bn'), { language: 'bn' }],
+    ['free', t('free'), { price: 'free' }],
+    ['paid', t('paid'), { price: 'paid' }],
+  ]
+  const chip = query.language ?? query.price ?? (query.teacherId ? '' : 'all')
+  const pick = (f: Record<string, string>) => {
+    const next = new URLSearchParams(sp)
+    for (const k of ['language', 'price', 'teacher', 'page']) next.delete(k)
+    for (const [k, v] of Object.entries(f)) next.set(k, v)
+    router.replace({ pathname, query: Object.fromEntries(next) }, { scroll: false })
+  }
+  const sorts = [
+    ['newest', t('newest')],
+    ['price_asc', t('priceLow')],
+  ] as const
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end gap-3">
-        <Button
-          size="sm"
-          icon="menu"
-          className="sm:hidden"
-          aria-expanded={drawer}
-          onClick={() => setDrawer((d) => !d)}
-        >
-          {c('filters')}
-        </Button>
-        <div
-          className={`${drawer ? 'flex' : 'hidden'} w-full flex-col gap-3 sm:flex sm:w-auto sm:flex-row sm:items-end [&>*]:sm:w-44`}
-        >
-          {filters}
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 rounded-full border border-white/80 bg-white/65 p-1.5 shadow-glass backdrop-blur-xl max-sm:rounded-[18px]">
+        <div role="group" aria-label={t('filterLabel')} className="flex flex-wrap gap-1">
+          {chips.map(([id, label, f]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={chip === id}
+              onClick={() => pick(f)}
+              lang={id === 'bn' ? 'bn' : undefined}
+              className={`rounded-full border px-4 py-[7px] text-[13px] font-semibold transition-colors duration-200 hover:shadow-[0_4px_12px_rgb(15_23_42/0.08)] ${chip === id ? 'border-transparent bg-cta text-white' : 'border-ink/8 bg-white/60 text-body'}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        <div className="flex-1" />
-        <SelectField
-          wrap="w-44"
-          label={t('sort')}
-          value={query.sort}
-          onChange={(e) => set('sort', e.target.value === 'newest' ? '' : e.target.value)}
-          options={[
-            ['newest', t('newest')],
-            ['price_asc', t('priceLow')],
-          ]}
-        />
+        <Menu
+          label={t('sortBy')}
+          align="right"
+          width="w-[210px]"
+          trigger={
+            <span className="flex items-center gap-1.5 px-2 text-[13px] font-medium text-body">
+              {query.sort === 'price_asc' ? t('priceLow') : t('sortBy')}
+              <Icon name="down" size={14} />
+            </span>
+          }
+        >
+          {sorts.map(([v, label]) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={query.sort === v}
+              onClick={() => set('sort', v === 'newest' ? '' : v)}
+              className={`${menuItemClass} flex items-center justify-between ${query.sort === v ? 'bg-hover' : ''}`}
+            >
+              {label}
+              {query.sort === v && <Icon name="check" size={14} />}
+            </button>
+          ))}
+        </Menu>
       </div>
       <QueryView query={courses}>
         {(page) => (
           <>
-            <p className="text-[13px] font-bold text-muted" aria-live="polite">
+            <p className="text-[13px] font-semibold text-body" aria-live="polite">
               {t('count', { n: page.total })}
             </p>
             {page.items.length ? (
               <CardGrid>
-                {page.items.map((x) => (
-                  <CourseCard key={x.id} course={x} {...ownedProps(owned.get(x.id), x.slug)} />
+                {page.items.map((x, i) => (
+                  <div
+                    // Re-keyed per filter/sort/page so the cards replay their entrance.
+                    key={`${chip}-${query.sort}-${query.page}-${x.id}`}
+                    className="flex animate-fade-in"
+                    style={{ animationDelay: `${i * 60}ms` }}
+                  >
+                    <CourseCard course={x} {...ownedProps(owned.get(x.id), x.slug)} />
+                  </div>
                 ))}
               </CardGrid>
             ) : (

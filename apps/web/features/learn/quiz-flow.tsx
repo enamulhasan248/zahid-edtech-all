@@ -247,7 +247,7 @@ function AttemptForm({
                 aria-label={t('goTo', { n: k + 1 })}
                 aria-current={k === i ? 'step' : undefined}
                 onClick={() => setI(k)}
-                className={`block size-3.5 border-2 border-ink ${k === i ? 'bg-ink' : (answers[x.id]?.length ?? 0) > 0 ? 'bg-red' : 'bg-white'}`}
+                className={`block size-3.5 rounded-lg border-[1.5px] border-[#cbd5e1] transition-colors ${k === i ? 'bg-cta' : (answers[x.id]?.length ?? 0) > 0 ? 'bg-glow' : 'bg-white'}`}
               />
             </li>
           ))}
@@ -262,7 +262,7 @@ function AttemptForm({
             {t('questionOf', { n: i + 1, total: attempt.questions.length })} ·{' '}
             {multi ? t('chooseAll') : t('chooseOne')}
           </Label>
-          <div className="mt-2 text-[22px] font-extrabold sm:text-[28px]">
+          <div className="mt-2 text-[22px] font-bold sm:text-[28px]">
             <RichText doc={q.prompt} />
           </div>
         </div>
@@ -276,7 +276,7 @@ function AttemptForm({
               name={q.id}
               checked={picked.includes(o.id)}
               onChange={(e) => choose(o.id, e.target.checked)}
-              className="size-[18px] accent-red"
+              className="size-[18px] accent-cta"
             />
             {o.label}
           </label>
@@ -332,7 +332,7 @@ function QuizResult({
     <div className="flex flex-col gap-5">
       <h1 className="text-[28px] sm:text-[38px]">{t('resultTitle')}</h1>
       <Card>
-        <div className="text-[56px] font-extrabold">{pct}%</div>
+        <div className="text-[56px] font-bold">{pct}%</div>
         <ProgressBar percent={pct} color={pass && !passed ? 'bg-red' : 'bg-mint'} />
         {pass > 0 && (
           <div>

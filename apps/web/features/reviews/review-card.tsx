@@ -6,9 +6,15 @@ import { Avatar } from '@/components/ui/display'
 export function Stars({ value, label }: { value: number; label: string }) {
   const n = Math.round(value)
   return (
-    <span role="img" aria-label={label} className="font-extrabold tracking-[2px]">
-      {'★'.repeat(n)}
-      {'☆'.repeat(5 - n)}
+    <span role="img" aria-label={label} className="inline-flex gap-px">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <svg key={i} width={13} height={13} viewBox="0 0 24 24" aria-hidden>
+          <path
+            d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"
+            fill={i < n ? '#f59e0b' : '#e2e8f0'}
+          />
+        </svg>
+      ))}
     </span>
   )
 }
@@ -16,13 +22,13 @@ export function Stars({ value, label }: { value: number; label: string }) {
 export function ReviewCard({ review, showCourse }: { review: Review; showCourse?: boolean }) {
   const t = useTranslations('reviews')
   return (
-    <figure className="flex flex-col gap-2.5 rule bg-white p-5">
+    <figure className="flex flex-col gap-2.5 glass p-[22px] lift">
       <Stars value={review.rating} label={t('stars', { n: review.rating })} />
-      {review.body && <blockquote className="text-sm">{review.body}</blockquote>}
+      {review.body && <blockquote className="text-sm text-body">{review.body}</blockquote>}
       <figcaption className="flex items-center gap-2.5">
         <Avatar name={review.author.fullName} size={34} />
         <span className="text-[13px]">
-          <b>{review.author.fullName}</b>
+          <b className="font-semibold">{review.author.fullName}</b>
           {showCourse && (
             <>
               {' · '}

@@ -6,8 +6,10 @@ import type { ProgressNode } from '@/lib/api/endpoints/learning'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/ui/icon'
 import { OutlineTree } from '@/components/kit/outline-tree'
+import { PageTransition } from '@/components/kit/motion'
+import { ProgressBar } from '@/components/ui/display'
 
-/** Prototype `E.sh.learn`: dark top bar, collapsible outline sidebar (drawer on phone), scrolling content. */
+/** Prototype `E.sh.learn`: glass top bar, collapsible glass outline sidebar (drawer on phone), scrolling content. */
 export function LearnShell({
   title,
   slug,
@@ -37,38 +39,40 @@ export function LearnShell({
   const t = useTranslations('learn')
   const [open, setOpen] = useState(true)
   const [drawer, setDrawer] = useState(false)
+  const outline = (
+    <nav aria-label={t('outline')} className="max-h-[calc(100dvh-150px)] overflow-y-auto p-2.5">
+      <OutlineTree nodes={tree} mode={mode} slug={slug} currentId={currentId} onLocked={onLocked} />
+    </nav>
+  )
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
+    <div className="flex min-h-dvh flex-col">
       {banner}
-      <header className="flex items-center gap-4 bg-ink px-5 py-2.5 text-white">
-        <Link
-          href={backHref}
-          className="flex items-center gap-1.5 text-[13px] font-bold whitespace-nowrap hover:underline"
-        >
-          <Icon name="back" size={16} />
-          <span className="hidden sm:inline">{backLabel}</span>
-        </Link>
-        <div className="min-w-0 flex-1 truncate text-sm font-bold">{title}</div>
-        {percent != null && (
-          <div
-            className="hidden w-[200px] items-center gap-2 sm:flex"
-            aria-label={t('progress', { n: Math.round(percent) })}
+      <div className="p-2.5 sm:p-4">
+        <header className="flex items-center gap-4 glass px-4 py-2.5">
+          <Link
+            href={backHref}
+            className="flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap text-body hover:text-cta"
           >
-            <div className="h-2 flex-1 bg-[#555]">
-              <div className="h-full bg-mint" style={{ width: `${Math.round(percent)}%` }} />
+            <Icon name="back" size={16} />
+            <span className="hidden sm:inline">{backLabel}</span>
+          </Link>
+          <div className="h-5 w-px bg-ink/10" aria-hidden />
+          <div className="min-w-0 flex-1 truncate text-sm font-semibold">{title}</div>
+          {percent != null && (
+            <div className="hidden w-[220px] sm:block">
+              <ProgressBar percent={percent} />
             </div>
-            <span className="text-xs font-bold">{Math.round(percent)}%</span>
-          </div>
-        )}
-      </header>
+          )}
+        </header>
+      </div>
       <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
         <aside
-          className={`shrink-0 border-ink bg-white transition-[width] sm:border-r-2 ${open ? 'sm:w-[300px]' : 'sm:w-12'}`}
+          className={`mx-2.5 mb-2.5 flex shrink-0 flex-col self-start overflow-hidden glass transition-[width] duration-300 ease-out-soft max-sm:w-[calc(100%-20px)] sm:sticky sm:top-4 sm:mx-0 sm:mb-4 sm:ml-4 ${open ? 'sm:w-[310px]' : 'sm:w-14'}`}
         >
           <button
             type="button"
             aria-expanded={open}
-            className="hidden w-full items-center gap-2.5 border-b-2 border-ink px-3.5 py-3 font-bold sm:flex"
+            className="hidden w-full items-center gap-2.5 border-b border-line px-4 py-3.5 text-sm font-semibold whitespace-nowrap sm:flex"
             onClick={() => setOpen((o) => !o)}
           >
             <Icon name="menu" />
@@ -77,27 +81,27 @@ export function LearnShell({
           <button
             type="button"
             aria-expanded={drawer}
-            className="flex w-full items-center gap-2.5 border-b-2 border-ink px-3.5 py-3 font-bold sm:hidden"
+            className="flex w-full items-center gap-2.5 border-b border-line px-4 py-3.5 text-sm font-semibold sm:hidden"
             onClick={() => setDrawer((o) => !o)}
           >
             <Icon name="menu" />
             {drawer ? t('hideOutline') : t('showOutline')}
           </button>
-          <nav
-            aria-label={t('outline')}
-            className={`${drawer ? 'block' : 'hidden'} max-h-[calc(100dvh-110px)] overflow-y-auto p-3 sm:sticky sm:top-0 ${open ? 'sm:block' : 'sm:hidden'}`}
+          {/* Phone: drawer; desktop: collapses with the width. Both ease open and shut. */}
+          <div
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out-soft sm:hidden ${drawer ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
           >
-            <OutlineTree
-              nodes={tree}
-              mode={mode}
-              slug={slug}
-              currentId={currentId}
-              onLocked={onLocked}
-            />
-          </nav>
+            <div className="min-h-0 overflow-hidden">{drawer && outline}</div>
+          </div>
+          <div
+            className={`hidden transition-opacity duration-300 sm:block ${open ? 'opacity-100' : 'pointer-events-none h-0 opacity-0'}`}
+            inert={!open}
+          >
+            {outline}
+          </div>
         </aside>
         <main id="main" className="min-w-0 flex-1">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
       </div>
     </div>

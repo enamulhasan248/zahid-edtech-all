@@ -4,7 +4,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react'
 
 // Prototype `inp`/`field`/`sel`/`chk`/`sw`/`seg`. Native controls; labels always visible.
 export const inputClass = (error?: boolean) =>
-  `w-full border-2 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted disabled:opacity-60 ${error ? 'border-red' : 'border-ink'}`
+  `w-full rounded-[10px] border bg-white/85 px-3.5 py-[11px] text-sm text-ink placeholder:text-muted disabled:opacity-60 ${error ? 'border-[#fda4af]' : 'border-[#cbd5e1]'}`
 
 interface FieldBits {
   label?: ReactNode
@@ -25,13 +25,13 @@ function FieldWrap({
   return (
     <div className={`flex min-w-0 flex-col gap-1.5 ${wrap ?? ''}`}>
       {label && (
-        <label htmlFor={id} className="text-[13px] font-bold">
+        <label htmlFor={id} className="text-[13px] font-semibold">
           {label}
         </label>
       )}
       {children}
       {error && (
-        <p id={`${id}-err`} className="text-xs font-semibold text-error">
+        <p id={`${id}-err`} className="animate-fade-in text-xs font-semibold text-error">
           {error}
         </p>
       )}
@@ -133,8 +133,8 @@ export function Checkbox({
   ...rest
 }: { label: ReactNode } & ComponentProps<'input'>) {
   return (
-    <label className="flex cursor-pointer items-start gap-2.5 text-sm">
-      <input type={type} className="mt-[3px] size-4 shrink-0 accent-red" {...rest} />
+    <label className="flex cursor-pointer items-start gap-2.5 text-sm text-body">
+      <input type={type} className="mt-[3px] size-4 shrink-0 accent-cta" {...rest} />
       <span>{label}</span>
     </label>
   )
@@ -164,10 +164,10 @@ export function Switch({
         aria-labelledby={id}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative h-6 w-11 shrink-0 rule transition-colors ${checked ? 'bg-mint' : 'bg-white'}`}
+        className={`relative h-6 w-[42px] shrink-0 rounded-full transition-colors duration-300 ${checked ? 'bg-cta' : 'bg-[#cbd5e1]'}`}
       >
         <span
-          className={`absolute top-0.5 size-4 bg-ink transition-[left] ${checked ? 'left-[22px]' : 'left-0.5'}`}
+          className={`absolute top-[3px] size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] transition-[left] duration-300 ease-out-soft ${checked ? 'left-[21px]' : 'left-[3px]'}`}
         />
       </button>
       <div>
@@ -194,12 +194,12 @@ export function Segmented<T extends string>({
 }) {
   const name = useId()
   return (
-    <fieldset className="inline-flex flex-wrap rule bg-white">
+    <fieldset className="inline-flex flex-wrap gap-1 rounded-full border border-white/80 bg-white/65 p-1 backdrop-blur-xl">
       <legend className="sr-only">{label}</legend>
-      {options.map(([v, l], i) => (
+      {options.map(([v, l]) => (
         <label
           key={v}
-          className={`cursor-pointer px-3.5 py-[7px] text-[13px] font-bold has-focus-visible:outline-2 has-focus-visible:outline-ink ${i ? 'border-l border-hairline' : ''} ${value === v ? 'bg-ink text-white' : 'hover:bg-hover'}`}
+          className={`cursor-pointer rounded-full px-4 py-[7px] text-[13px] font-semibold transition-colors duration-200 has-focus-visible:outline-3 has-focus-visible:outline-[#7dd3fc] ${value === v ? 'bg-cta text-white' : 'text-body hover:bg-white'}`}
         >
           <input
             type="radio"

@@ -89,7 +89,7 @@ function Result({ order: o, outcome }: { order: Order; outcome: Outcome }) {
     <div className="flex flex-col items-start gap-5" aria-live="polite">
       {outcome === 'confirming' ? (
         <div
-          className="size-12 animate-spin border-[6px] border-surface border-t-red"
+          className="size-12 animate-spin rounded-full border-[5px] border-surface border-t-cta"
           aria-hidden
         />
       ) : (
@@ -98,7 +98,7 @@ function Result({ order: o, outcome }: { order: Order; outcome: Outcome }) {
         </div>
       )}
       <h1 className="text-3xl sm:text-[42px]">{t(`${outcome}.title`)}</h1>
-      <p className="max-w-[560px] text-[17px]">
+      <p className="max-w-[560px] text-[17px] text-body">
         {t(`${outcome}.body`, {
           course: o.courseTitle,
           amount: f.money(o.totalAmount),

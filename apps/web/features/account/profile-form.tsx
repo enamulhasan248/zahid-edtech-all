@@ -178,7 +178,7 @@ export function ProfileForm({ teacher }: { teacher?: boolean }) {
           </Button>
         </div>
       </form>
-      <div className="h-0.5 bg-ink" />
+      <div className="h-px bg-line" />
       <ChangePassword />
     </div>
   )

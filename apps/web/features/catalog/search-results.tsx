@@ -27,8 +27,10 @@ export function SearchResults() {
   })
   const grid = (items: NonNullable<typeof all.data>['items']) => (
     <CardGrid>
-      {items.map((x) => (
-        <CourseCard key={x.id} course={x} {...ownedProps(owned.get(x.id), x.slug)} />
+      {items.map((x, i) => (
+        <div key={x.id} className="flex animate-fade-in" style={{ animationDelay: `${i * 60}ms` }}>
+          <CourseCard course={x} {...ownedProps(owned.get(x.id), x.slug)} />
+        </div>
       ))}
     </CardGrid>
   )
@@ -42,19 +44,19 @@ export function SearchResults() {
         <QueryView query={results}>
           {(p) => (
             <>
-              <p className="text-[13px] font-bold text-muted" aria-live="polite">
+              <p className="text-[13px] font-semibold text-muted" aria-live="polite">
                 {t('count', { n: p.total, q })}
               </p>
               {p.total ? (
                 grid(p.items)
               ) : (
                 <>
-                  <div className="flex flex-col gap-2 rule bg-yellow p-5">
-                    <h2 className="text-lg">{t('zeroTitle')}</h2>
-                    <p>{t('zeroBody')}</p>
+                  <div className="flex animate-fade-in flex-col gap-2 glass bg-[linear-gradient(100deg,rgb(255_255_255/.75),rgb(254_240_199/.6))]! p-[22px]">
+                    <h2 className="text-[21px]">{t('zeroTitle')}</h2>
+                    <p className="text-body">{t('zeroBody')}</p>
                     <TextLink href="/contact">{t('tellUs')}</TextLink>
                   </div>
-                  <h2 className="text-base">{t('fullCatalog')}</h2>
+                  <h2 className="text-[21px]">{t('fullCatalog')}</h2>
                   <QueryView query={all}>{(all) => grid(all.items)}</QueryView>
                 </>
               )}

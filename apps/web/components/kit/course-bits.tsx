@@ -2,56 +2,77 @@ import { useTranslations } from 'next-intl'
 import type { CourseSummary } from '@/lib/api/types'
 import { useFormat } from '@/lib/format/use-format'
 import { Link } from '@/i18n/navigation'
-import { Avatar, PALETTE, ProgressBar, StatusBadge, Tag } from '@/components/ui/display'
+import { Avatar, ProgressBar, StatusBadge, Tag } from '@/components/ui/display'
+import { Icon, type IconName } from '@/components/ui/icon'
 
 // Course kit (prototype `thumb`, `courseCard`, price). No hooks besides i18n/format: usable on server and client.
-const hash = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0), 0)
+
+/** Prototype `mark`: the gradient “S” stroke. */
+export function LogoMark({ size = 28 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">
+      <defs>
+        <linearGradient id="sk-logo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7dd3fc" />
+          <stop offset="1" stopColor="#2563eb" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M23 8.5c-1.6-1.7-4-2.7-6.8-2.7-4.2 0-7.2 2.3-7.2 5.6 0 3.4 2.8 4.6 6.6 5.4 3.4.7 4.9 1.4 4.9 3.1 0 1.8-1.9 3-4.6 3-2.6 0-4.7-1-6.2-2.8"
+        fill="none"
+        stroke="url(#sk-logo)"
+        strokeWidth="4.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 
 export function Logo() {
   const t = useTranslations('common')
   return (
-    <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={t('home')}>
-      <span className="flex size-[30px] items-center justify-center rule bg-red font-extrabold">
-        {t('brandMark')}
-      </span>
-      <span className="text-xl font-extrabold tracking-tight">{t('brand')}</span>
+    <Link href="/" className="flex shrink-0 items-center gap-1.5" aria-label={t('home')}>
+      <LogoMark />
+      <span className="text-[21px] font-bold tracking-[-.03em]">{t('brand')}</span>
     </Link>
   )
 }
 
-/** Prototype `thumb`: the course image, or a coloured block with the first letter and stripes. */
+/** Prototype `thumb`: the course image, or a sky gradient with a dotted grid and the first letter. */
 export function Thumb({
   course,
-  height = 130,
+  height = 124,
   showLanguage = true,
+  className,
 }: {
   course: Pick<CourseSummary, 'id' | 'title' | 'language' | 'thumbnailUrl'>
-  height?: number
+  height?: number | string
   showLanguage?: boolean
+  className?: string
 }) {
   const t = useTranslations('common')
   return (
     <div
-      className={`relative shrink-0 overflow-hidden border-b-2 border-ink ${PALETTE[hash(course.id) % PALETTE.length]}`}
+      className={`relative shrink-0 overflow-hidden rounded-[14px] border border-white/80 bg-[linear-gradient(160deg,#e0f2fe_0%,#bae6fd_100%)] ${className ?? ''}`}
       style={{ height }}
     >
       {course.thumbnailUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- API image redirect (D-043)
-        <img src={course.thumbnailUrl} alt="" className="size-full object-cover grayscale" />
+        <img src={course.thumbnailUrl} alt="" className="size-full object-cover" />
       ) : (
         <>
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,rgb(32_30_29/.09)_0_2px,transparent_2px_14px)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/.7)_1px,transparent_1px)] bg-[length:14px_14px] opacity-60" />
           <div
             aria-hidden
-            className="absolute left-3.5 leading-none font-extrabold text-ink"
-            style={{ fontSize: height * 0.85, bottom: -height * 0.12 }}
+            className="absolute inset-0 flex items-center justify-center font-bold text-cta/85"
+            style={{ fontSize: typeof height === 'number' ? height * 0.5 : 64 }}
           >
             {[...course.title][0]}
           </div>
         </>
       )}
       {showLanguage && (
-        <span className="absolute top-3 right-3 bg-ink px-2 py-0.5 text-[11px] font-bold text-white uppercase">
+        <span className="absolute top-2.5 right-2.5 rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] font-semibold text-ink backdrop-blur-md">
           {t(`languageShort.${course.language}`)}
         </span>
       )}
@@ -93,16 +114,16 @@ export function CourseCard({
   const t = useTranslations('common')
   const target = href ?? `/courses/${course.slug}`
   return (
-    <article className="relative flex min-w-0 flex-col rule bg-white hover:bg-hover">
-      <Thumb course={course} />
-      <div className="flex flex-1 flex-col gap-2.5 p-4">
+    <article className="relative flex w-full min-w-0 flex-col glass p-3 lift hover:bg-white/80">
+      <Thumb course={course} showLanguage={false} />
+      <div className="flex flex-1 flex-col gap-2 px-1.5 pt-3.5 pb-1.5">
         <div className="flex flex-wrap gap-1.5">
           <Tag>{t(`languageName.${course.language}`)}</Tag>
           {studio && <StatusBadge status={studio.status} />}
           {owned?.ended && <StatusBadge status="REVOKED" />}
         </div>
-        <h3 className="text-base leading-tight">
-          <Link href={target} className="after:absolute after:inset-0">
+        <h3 className="text-base leading-snug font-semibold tracking-normal">
+          <Link href={target} className="after:absolute after:inset-0 after:rounded-[18px]">
             {course.title}
           </Link>
         </h3>
@@ -111,12 +132,12 @@ export function CourseCard({
         {owned ? (
           <div className="flex flex-col gap-2">
             <ProgressBar percent={owned.percent} label={`${owned.done}/${owned.total}`} />
-            <div className="text-[13px] font-bold">
+            <div className="text-[13px] font-semibold text-cta">
               {owned.ended
                 ? t('accessEnded')
                 : owned.percent >= 100
                   ? t('completed')
-                  : t('continue')}
+                  : `${t('continue')} →`}
             </div>
           </div>
         ) : studio ? (
@@ -125,9 +146,57 @@ export function CourseCard({
             <span>{studio.edited}</span>
           </div>
         ) : (
-          <Price amount={course.price} className="text-lg font-extrabold" />
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <Price amount={course.price} className="text-[17px] font-bold" />
+            {/* The whole card is the link; this is its visible call to action. */}
+            <span
+              aria-hidden
+              className="rounded-full bg-cta px-[18px] py-2 text-[13px] font-semibold text-white"
+            >
+              {t('enroll')}
+            </span>
+          </div>
         )}
       </div>
+    </article>
+  )
+}
+
+/** Prototype `popCard` (home “Popular courses”): title, price, facts with icons, full-width Enroll. */
+export function PopularCard({ course }: { course: CourseSummary }) {
+  const t = useTranslations('common')
+  const facts: [IconName, string][] = [
+    ['file', t('lessonsCount', { n: course.counts.lessons })],
+    ['globe', t('taughtIn', { language: t(`languageName.${course.language}`) })],
+    ['user', course.teachers.map((x) => x.fullName).join(', ')],
+  ]
+  return (
+    <article className="relative flex h-full w-full min-w-0 flex-col gap-2.5 glass p-5 lift hover:bg-white/80">
+      <h3 className="text-lg leading-snug">
+        <Link
+          href={`/courses/${course.slug}`}
+          className="after:absolute after:inset-0 after:rounded-[18px]"
+        >
+          {course.title}
+        </Link>
+      </h3>
+      <Price amount={course.price} className="text-[15px] font-semibold" />
+      <ul className="flex flex-col gap-1.5 text-[13px] text-body">
+        {facts.map(([icon, text]) => (
+          <li key={icon} className="flex items-center gap-2">
+            <Icon name={icon} size={14} className="text-muted" />
+            <span className="truncate">{text}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex-1" />
+      <span
+        aria-hidden
+        className="flex items-center justify-center gap-2 rounded-[10px] bg-cta px-5 py-3 text-sm font-semibold text-white"
+      >
+        {t('enroll')}
+        <Icon name="arrow" size={16} />
+      </span>
     </article>
   )
 }
@@ -136,7 +205,7 @@ export function CourseCard({
 export function CardGrid({ children, cols = 3 }: { children: React.ReactNode; cols?: 3 | 4 }) {
   return (
     <div
-      className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+      className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
     >
       {children}
     </div>

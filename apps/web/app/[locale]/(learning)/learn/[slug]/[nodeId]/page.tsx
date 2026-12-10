@@ -128,7 +128,7 @@ function Player() {
             <LessonContent key={d.node.id} data={d} trackProgress={counted} />
           </>
         )}
-        <div className="sticky bottom-0 flex flex-wrap justify-between gap-2 border-t-2 border-ink bg-bg py-3">
+        <div className="sticky bottom-0 flex flex-wrap justify-between gap-2 border-t border-line bg-bg py-3">
           {d.prevId ? (
             <ButtonLink icon="back" href={`/learn/${slug}/${d.prevId}`}>
               {t('previous')}

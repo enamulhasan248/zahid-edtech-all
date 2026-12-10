@@ -1,12 +1,13 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
 import { ButtonLink } from '@/components/ui/button'
 import { PageSkeleton, StatusBadge } from '@/components/ui/display'
 import { LinkTabs } from '@/components/ui/tabs'
 import { QueryView } from '@/components/ui/query-view'
 import { PageBody } from '@/components/kit/sections'
+import { Breadcrumb } from '@/components/kit/breadcrumb'
+import { PageTransition } from '@/components/kit/motion'
 import { useWorkspace } from '@/features/studio/use-workspace'
 
 /** W2-05: course header + tabs. Course-admin tabs simply don't exist for a plain teacher (D-011). */
@@ -25,16 +26,12 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
     >
       {(c) => (
         <>
-          <div className="border-b-2 border-ink px-4 pt-4 sm:px-7 sm:pt-5">
+          <div className="px-4 pt-4 sm:px-7 sm:pt-[22px]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1.5">
-                <nav className="flex gap-1.5 text-xs text-muted">
-                  <Link href="/studio/courses" className="hover:underline">
-                    {t('myCourses')}
-                  </Link>
-                  <span aria-hidden>/</span>
-                  <span className="font-bold text-ink">{c.title}</span>
-                </nav>
+                <Breadcrumb
+                  items={[{ href: '/studio/courses', label: t('myCourses') }, { label: c.title }]}
+                />
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h1 className="text-[22px] sm:text-[28px]">{c.title}</h1>
                   <StatusBadge status={c.status} />
@@ -78,7 +75,9 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
               />
             </div>
           </div>
-          <PageBody>{children}</PageBody>
+          <PageTransition>
+            <PageBody>{children}</PageBody>
+          </PageTransition>
         </>
       )}
     </QueryView>

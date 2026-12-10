@@ -6,8 +6,9 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { RequireArea } from '@/components/auth/require-area'
 import { PageSkeleton } from '@/components/ui/display'
 import { VerifyBanner } from '@/components/shells/verify-banner'
+import { PageTransition } from '@/components/kit/motion'
 
-/** Prototype `E.sh.acct`: public header + My learning / Orders / Profile (side list on desktop, tabs below). */
+/** Prototype `E.sh.acct`: public header + My learning / Orders / Profile as a pill nav above the page. */
 export function AccountShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations('nav')
   const pathname = usePathname()
@@ -28,28 +29,30 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
         </div>
       }
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col lg:flex-row lg:gap-8 lg:px-8 lg:py-7">
+      <div className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col gap-5 px-4 py-5 sm:px-8 sm:py-7">
         <nav
           aria-label={t('accountMenu')}
-          className="flex shrink-0 overflow-x-auto border-b-2 border-ink lg:w-[200px] lg:flex-col lg:self-start lg:rule lg:bg-white print:hidden"
+          className="inline-flex max-w-full gap-1 self-start overflow-x-auto rounded-full border border-white/80 bg-white/65 p-1 backdrop-blur-xl print:hidden"
         >
           {tabs.map((x) => (
             <Link
               key={x.href}
               href={x.href}
               aria-current={x.href === active ? 'page' : undefined}
-              className={`px-5 py-3 font-bold whitespace-nowrap lg:border-b lg:border-hairline lg:px-4 lg:py-[13px] lg:last:border-b-0 ${x.href === active ? 'bg-ink text-white' : 'hover:bg-hover'}`}
+              className={`rounded-full px-[18px] py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200 ${x.href === active ? 'bg-cta text-white' : 'text-body hover:bg-white/80'}`}
             >
               {x.label}
             </Link>
           ))}
         </nav>
-        <div className="flex min-w-0 flex-1 flex-col gap-5 p-4 lg:p-0">
-          <div className="print:hidden">
-            <VerifyBanner />
-          </div>
-          <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
+        <div className="print:hidden">
+          <VerifyBanner />
         </div>
+        <PageTransition>
+          <div className="flex min-w-0 flex-1 flex-col gap-5">
+            <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
+          </div>
+        </PageTransition>
       </div>
     </RequireArea>
   )

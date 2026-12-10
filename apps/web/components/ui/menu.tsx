@@ -52,7 +52,7 @@ export function Menu({
       {open && (
         <div
           id={id}
-          className={`absolute top-11 z-50 animate-fade-in rule bg-white shadow-dialog ${width} ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`absolute top-12 z-50 animate-pop rounded-[18px] border border-white/80 bg-white/95 p-1.5 shadow-lift backdrop-blur-xl ${width} ${align === 'right' ? 'right-0' : 'left-0'}`}
           onClick={(e) => (e.target as HTMLElement).closest('a,button') && setOpen(false)}
         >
           {children}
@@ -63,4 +63,4 @@ export function Menu({
 }
 
 export const menuItemClass =
-  'block w-full border-b border-hairline px-3.5 py-2.5 text-left text-sm last:border-b-0 hover:bg-hover'
+  'block w-full rounded-[9px] px-3 py-2.5 text-left text-sm font-medium hover:bg-hover'

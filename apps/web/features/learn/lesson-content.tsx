@@ -119,7 +119,7 @@ export function LessonContent({
                 qc.invalidateQueries({ queryKey: ['learning'] }),
               )
             }
-            className="aspect-video w-full bg-ink"
+            className="aspect-video w-full rounded-xl bg-cta"
           />
         ) : r.contentKind === 'PDF' ? (
           <div className="flex flex-col gap-2">

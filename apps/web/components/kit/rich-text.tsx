@@ -74,17 +74,17 @@ function RenderNode({ node: n }: { node: Node }): ReactNode {
     case 'listItem':
       return <li>{kids}</li>
     case 'blockquote':
-      return <blockquote className="border-l-4 border-ink pl-4 italic">{kids}</blockquote>
+      return <blockquote className="border-l-[3px] border-glow pl-4 italic">{kids}</blockquote>
     case 'codeBlock':
       return (
-        <pre className="overflow-x-auto bg-ink p-4 text-sm text-white">
+        <pre className="overflow-x-auto rounded-xl bg-[#0b1530] p-4 text-sm text-[#e2e8f0]">
           <code>{kids}</code>
         </pre>
       )
     case 'hardBreak':
       return <br />
     case 'horizontalRule':
-      return <hr className="border-t-2 border-ink" />
+      return <hr className="border-t border-line" />
     case 'table':
       return (
         <div className="overflow-x-auto">
@@ -96,7 +96,7 @@ function RenderNode({ node: n }: { node: Node }): ReactNode {
     case 'tableRow':
       return <tr>{kids}</tr>
     case 'tableHeader':
-      return <th className="border border-ink bg-surface p-2 text-left">{kids}</th>
+      return <th className="border border-hairline bg-surface p-2 text-left">{kids}</th>
     case 'tableCell':
       return <td className="border border-hairline p-2">{kids}</td>
     default:

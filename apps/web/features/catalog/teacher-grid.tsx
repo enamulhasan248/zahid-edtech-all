@@ -3,42 +3,46 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import type { TeacherProfile } from '@/lib/api/types'
-import { Link } from '@/i18n/navigation'
-import { Avatar, EmptyState, Tag } from '@/components/ui/display'
-import { TextField } from '@/components/ui/form'
+import { EmptyState } from '@/components/ui/display'
+import { Icon } from '@/components/ui/icon'
+import { inputClass } from '@/components/ui/form'
+import { TeacherCard } from './teacher-card'
 
-/** W1-06: teacher cards with a name filter (launch has a handful of teachers, filtered in the browser). */
-export function TeacherGrid({ teachers }: { teachers: TeacherProfile[] }) {
+/** W1-06: title row with a name filter pill, then portrait cards (launch has a handful of teachers, filtered here). */
+export function TeacherGrid({
+  teachers,
+  title,
+}: {
+  teachers: TeacherProfile[]
+  title: React.ReactNode
+}) {
   const t = useTranslations('teachers')
   const [q, setQ] = useState('')
   const shown = teachers.filter((x) => x.fullName.toLowerCase().includes(q.trim().toLowerCase()))
   return (
     <div className="flex flex-col gap-6">
-      <TextField
-        wrap="max-w-[360px]"
-        label={t('searchLabel')}
-        type="search"
-        placeholder={t('searchPlaceholder')}
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-      />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        {title}
+        <div className="relative w-full sm:w-[260px]">
+          <label htmlFor="teacher-q" className="sr-only">
+            {t('searchLabel')}
+          </label>
+          <input
+            id="teacher-q"
+            type="search"
+            placeholder={t('searchPlaceholder')}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            className={`${inputClass()} rounded-full! border-white/90! bg-white/70! py-[9px] pl-[38px]`}
+          />
+          <Icon name="search" size={16} className="absolute top-[11px] left-3.5 text-muted" />
+        </div>
+      </div>
       {shown.length ? (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((x) => (
-            <li
-              key={x.id}
-              className="relative flex flex-col gap-2.5 rule bg-white p-5 hover:bg-hover"
-            >
-              <Avatar name={x.fullName} url={x.avatarUrl} size={80} />
-              <h2 className="text-base">
-                <Link href={`/teachers/${x.id}`} className="after:absolute after:inset-0">
-                  {x.fullName}
-                </Link>
-              </h2>
-              {x.headline && <p className="text-[13px] text-muted">{x.headline}</p>}
-              <div>
-                <Tag>{t('courseCount', { n: x.publishedCourseCount })}</Tag>
-              </div>
+        <ul className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          {shown.map((x, i) => (
+            <li key={x.id} className="animate-fade-in" style={{ animationDelay: `${i * 90}ms` }}>
+              <TeacherCard teacher={x} large />
             </li>
           ))}
         </ul>

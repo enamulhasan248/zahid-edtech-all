@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 import { Icon, type IconName } from './icon'
 
-// Prototype `btn`: flush-left label, 2px ink border, radius 0; hover darkens (.eb).
+// Prototype `btn` (glass system): navy CTA, frosted secondary, centred label; lifts on hover.
 type Variant = 'primary' | 'dark' | 'outline' | 'danger' | 'ghost'
 interface Look {
   variant?: Variant
@@ -13,18 +13,19 @@ interface Look {
   trailing?: IconName
 }
 
+const LIFT = 'hover:-translate-y-px active:translate-y-0 disabled:hover:translate-y-0'
 const VARIANTS: Record<Variant, string> = {
-  primary: 'border-ink bg-red text-ink',
-  dark: 'border-ink bg-ink text-white',
-  outline: 'border-ink bg-transparent text-ink',
-  danger: 'border-error bg-error text-white',
-  ghost: 'border-transparent bg-transparent text-ink underline underline-offset-4',
+  primary: `border-transparent bg-cta text-white hover:bg-cta-hover hover:shadow-[0_8px_20px_rgb(30_27_75/0.22)] ${LIFT}`,
+  dark: `border-transparent bg-cta text-white hover:bg-cta-hover hover:shadow-[0_8px_20px_rgb(30_27_75/0.22)] ${LIFT}`,
+  outline: `border-ink/10 bg-white/70 text-cta backdrop-blur-md hover:bg-white hover:shadow-[0_6px_18px_rgb(15_23_42/0.08)] ${LIFT}`,
+  danger: `border-transparent bg-error text-white hover:brightness-110 ${LIFT}`,
+  ghost: 'border-transparent bg-transparent px-0.5! text-cta hover:text-cta-hover',
 }
 
 export function buttonClass({ variant = 'outline', size = 'md', full }: Look = {}) {
   return [
-    'inline-flex items-center justify-start gap-2.5 border-2 text-left font-bold hover:brightness-[.92] disabled:hover:brightness-100',
-    size === 'sm' ? 'px-3 py-1.5 text-[13px]' : 'px-[18px] py-[11px] text-sm',
+    'inline-flex items-center justify-center gap-2 border text-center font-semibold duration-150 disabled:hover:shadow-none',
+    size === 'sm' ? 'rounded-[9px] px-3.5 py-2 text-[13px]' : 'rounded-[10px] px-5 py-3 text-sm',
     VARIANTS[variant],
     full ? 'w-full' : '',
   ].join(' ')
@@ -89,9 +90,6 @@ export function ButtonLink({
 /** Inline text link (prototype `lk`). */
 export function TextLink({ className, ...rest }: ComponentProps<typeof Link>) {
   return (
-    <Link
-      className={`font-semibold text-link underline-offset-[3px] hover:text-error ${className ?? ''}`}
-      {...rest}
-    />
+    <Link className={`font-semibold text-link hover:text-cta-hover ${className ?? ''}`} {...rest} />
   )
 }

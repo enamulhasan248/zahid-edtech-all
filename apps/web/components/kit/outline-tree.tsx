@@ -40,7 +40,7 @@ export function OutlineTree({
   onLocked?: () => void
 }) {
   return (
-    <div className="flex flex-col rule bg-white">
+    <div className="flex flex-col gap-0.5 glass p-1.5">
       {nodes.map((n) => (
         <Row key={n.id} n={n} mode={mode} slug={slug} currentId={currentId} onLocked={onLocked} />
       ))}
@@ -70,13 +70,13 @@ function Row({
   onLocked?: () => void
 }) {
   const t = useTranslations('outline')
-  const pad = { paddingLeft: 14 + (n.depth - 1) * 20 }
+  const pad = { paddingLeft: 12 + (n.depth - 1) * 20 }
   if (isContainer(n.nodeType)) {
     const c = counts(n)
     const head = (
       <span className="flex min-w-0 flex-1 items-center gap-2.5">
         <Icon name={nodeIcon(n.nodeType, null)} size={16} />
-        <span className="min-w-0 flex-1 text-sm font-bold">
+        <span className="min-w-0 flex-1 text-sm font-semibold">
           {n.title}
           {n.nodeType === 'CHAPTER' && (
             <span className="ml-2 text-xs font-normal text-muted">{t('counts', c)}</span>
@@ -85,10 +85,14 @@ function Row({
       </span>
     )
     return n.nodeType === 'CHAPTER' ? (
-      <details open className="group border-b border-hairline last:border-b-0">
-        <summary className="flex cursor-pointer list-none items-center gap-2.5 bg-surface px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
+      <details open className="group">
+        <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-[10px] bg-surface/55 px-3 py-2.5 text-cta [&::-webkit-details-marker]:hidden">
           {head}
-          <Icon name="down" size={16} className="group-open:rotate-180" />
+          <Icon
+            name="down"
+            size={16}
+            className="transition-transform duration-300 ease-out-soft group-open:rotate-180"
+          />
         </summary>
         {n.children.map((k) => (
           <Row key={k.id} n={k} mode={mode} slug={slug} currentId={currentId} onLocked={onLocked} />
@@ -96,10 +100,7 @@ function Row({
       </details>
     ) : (
       <div>
-        <div
-          className="flex items-center gap-2.5 border-b border-hairline px-3.5 py-2.5"
-          style={pad}
-        >
+        <div className="flex items-center gap-2.5 px-3 py-2.5 text-cta" style={pad}>
           {head}
         </div>
         {n.children.map((k) => (
@@ -119,7 +120,7 @@ function Row({
         : null
   const body = (
     <>
-      <Icon name={nodeIcon(n.nodeType, n.contentKind)} size={16} />
+      <Icon name={nodeIcon(n.nodeType, n.contentKind)} size={16} className="text-muted" />
       <span className="min-w-0 flex-1 text-sm font-medium">{n.title}</span>
       {n.durationSeconds != null && mode === 'learn' && (
         <span className="text-xs text-muted">{formatDuration(n.durationSeconds)}</span>
@@ -135,19 +136,19 @@ function Row({
         ))}
       {mode === 'learn' &&
         (n.status === 'COMPLETED' ? (
-          <span className="flex size-[18px] items-center justify-center border-2 border-ink bg-mint">
+          <span className="flex size-[18px] items-center justify-center rounded-full bg-cta text-white">
             <Icon name="check" size={11} label={t('done')} />
           </span>
         ) : (
           <span
-            className="size-[18px] border-2 border-ink bg-white"
+            className="size-[18px] rounded-full border-[1.5px] border-[#cbd5e1] bg-white"
             aria-label={t('notDone')}
             role="img"
           />
         ))}
     </>
   )
-  const cls = `flex items-center gap-2.5 border-b border-hairline px-3.5 py-2.5 ${current ? 'bg-yellow' : 'bg-white'}`
+  const cls = `flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-ink transition-colors duration-150 ${current ? 'bg-glow/60' : ''}`
   return href ? (
     <Link
       href={href}

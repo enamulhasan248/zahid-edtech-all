@@ -400,7 +400,7 @@ function QuestionCard({
               checked={o.isCorrect}
               onChange={(e) => setCorrect(i, e.target.checked)}
               aria-label={t('markCorrect', { n: i + 1 })}
-              className="size-[18px] accent-red"
+              className="size-[18px] accent-cta"
             />
             <input
               value={o.label}
@@ -411,7 +411,7 @@ function QuestionCard({
               }
               aria-label={t('optionN', { n: i + 1 })}
               maxLength={1000}
-              className="min-w-0 flex-1 border-2 border-ink bg-white px-2.5 py-1.5 text-sm"
+              className="min-w-0 flex-1 rounded-lg border border-[#cbd5e1] bg-white/85 px-2.5 py-1.5 text-sm"
             />
             {type !== 'TRUE_FALSE' && options.length > 2 && (
               <Button

@@ -60,7 +60,10 @@
     "serverErrorBody": "Please try again in a moment. If it keeps happening, contact support.",
     "offline": "You are offline. Some things will not work until the connection is back.",
     "sessionExpired": "Your session expired. Please log in again.",
-    "logInAgain": "Log in again"
+    "logInAgain": "Log in again",
+    "enroll": "Enroll",
+    "lessonsCount": "{n, plural, one {# lesson} other {# lessons}}",
+    "taughtIn": "Taught in {language}"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -286,7 +289,7 @@
     "step2Body": "One secure payment through SSLCommerz.",
     "step3": "Learn at your pace",
     "step3Body": "Lifetime access, progress saved automatically.",
-    "teachersTitle": "Meet the teachers",
+    "teachersTitle": "Meet the Teachers",
     "allTeachers": "All teachers",
     "reviewsTitle": "What students say",
     "trust1": "Secure payment",
@@ -308,10 +311,14 @@
     "ctaBody": "Create an account in a minute. No phone number needed.",
     "signup": "Sign up",
     "continueBar": "Continue learning: {course}",
-    "resume": "Resume"
+    "resume": "Resume",
+    "popularTitle": "Popular Courses",
+    "viewAllCourses": "View all courses",
+    "ctaBar": "Start learning today with a free preview.",
+    "signupNow": "Sign Up Now"
   },
   "catalog": {
-    "title": "Courses",
+    "title": "All Courses",
     "language": "Language",
     "price": "Price",
     "free": "Free",
@@ -324,7 +331,9 @@
     "zeroTitle": "No courses match these filters",
     "zeroBody": "Try removing a filter to see more.",
     "emptyTitle": "Courses are coming soon",
-    "emptyBody": "We are preparing our first courses. Check back shortly."
+    "emptyBody": "We are preparing our first courses. Check back shortly.",
+    "sortBy": "Sort by",
+    "filterLabel": "Filter courses"
   },
   "search": {
     "title": "Search",
@@ -367,7 +376,10 @@
     "percentDone": "{n}% done",
     "notOnSale": "This course is no longer on sale.",
     "ownCourse": "You teach this course, so you can’t buy it.",
-    "openStudio": "Open in Studio"
+    "openStudio": "Open in Studio",
+    "pricing": "Pricing",
+    "tryPreview": "Try Free Preview",
+    "yourProgress": "Your progress"
   },
   "preview": {
     "banner": "Preview mode — your progress and quiz attempts are not counted.",
@@ -382,12 +394,15 @@
     "backToCourse": "Course page"
   },
   "teachers": {
-    "title": "Teachers",
+    "title": "Meet the Teachers",
     "searchLabel": "Search by name",
     "searchPlaceholder": "Teacher name",
     "courseCount": "{n, plural, one {# course} other {# courses}}",
     "none": "No teacher matches that name.",
-    "coursesTaught": "Courses taught"
+    "coursesTaught": "Courses taught",
+    "sub": "Learn from experienced educators across Bangladesh.",
+    "instructor": "Instructor",
+    "viewProfile": "View Profile"
   },
   "static": {
     "updated": "Draft text — the final wording will be supplied by Shikhi (Brief Q12).",
@@ -427,10 +442,7 @@
           "Using the content",
           "Course material is for your personal learning. Do not share, resell or publish it."
         ],
-        [
-          "Refunds",
-          "You can ask for a refund within 7 days of buying. See the refund policy."
-        ],
+        ["Refunds", "You can ask for a refund within 7 days of buying. See the refund policy."],
         [
           "Changes",
           "We may update these terms. We will show the date of the latest change on this page."
@@ -471,10 +483,7 @@
           "What happens next",
           "Our team checks the order and refunds the amount to the original payment method, or by bKash or bank transfer when that is not possible."
         ],
-        [
-          "Access",
-          "A full refund ends access to the course."
-        ]
+        ["Access", "A full refund ends access to the course."]
       ]
     },
     "contact": {
@@ -572,7 +581,9 @@
       "lockedAction": "Back to Log in",
       "badTitle": "This link does not work",
       "badBody": "Check that you opened the whole link from the email, or request a new one."
-    }
+    },
+    "show": "Show",
+    "hide": "Hide"
   },
   "account": {
     "myLearning": "My learning",
@@ -586,7 +597,17 @@
     "progressLine": "{done} of {total} lessons done",
     "resume": "Resume",
     "endedBody": "Your access to this course ended (the order was refunded or access was removed).",
-    "viewOrders": "View orders →"
+    "viewOrders": "View orders →",
+    "welcome": "Welcome back, {name}",
+    "throughCourse": "You're {n}% through {course}",
+    "pickFirst": "Pick your first course to get started.",
+    "statActive": "Courses active",
+    "statLessons": "Lessons done",
+    "statCompleted": "Completed",
+    "continueLearning": "Continue Learning",
+    "yourCourses": "Your courses",
+    "recommended": "Recommended for You",
+    "resumeLesson": "Resume Lesson"
   },
   "profile": {
     "title": "Profile",

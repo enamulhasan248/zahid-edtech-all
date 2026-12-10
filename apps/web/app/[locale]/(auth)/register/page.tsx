@@ -33,7 +33,7 @@ export default function RegisterPage() {
 
   return (
     <>
-      <h1 className="text-[30px]">{t('registerTitle')}</h1>
+      <h1 className="text-center text-[26px]">{t('registerTitle')}</h1>
       {error != null && !taken && !fields.password && (
         <Banner tone="error">{errorMessage(error)}</Banner>
       )}
@@ -91,7 +91,7 @@ export default function RegisterPage() {
         </div>
         <PasswordField label={t('password')} error={pwError} />
         <div className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-bold">{t('interfaceLanguage')}</span>
+          <span className="text-[13px] font-semibold">{t('interfaceLanguage')}</span>
           <Segmented
             label={t('interfaceLanguage')}
             value={language}
@@ -110,11 +110,11 @@ export default function RegisterPage() {
             privacy: (c) => <TextLink href="/privacy">{c}</TextLink>,
           })}
         />
-        <Button type="submit" variant="primary" full pending={pending}>
+        <Button type="submit" variant="primary" full pending={pending} className="py-[13px]">
           {pending ? t('creating') : t('signupButton')}
         </Button>
       </form>
-      <p className="text-[13px] text-muted">
+      <p className="text-center text-sm text-muted">
         {t('haveAccount')} <TextLink href="/login">{t('loginLink')}</TextLink>
       </p>
     </>

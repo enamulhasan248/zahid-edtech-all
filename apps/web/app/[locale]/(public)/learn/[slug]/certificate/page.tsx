@@ -8,6 +8,7 @@ import { certificate } from '@/lib/api/endpoints/community'
 import { useFormat } from '@/lib/format/use-format'
 import { Button, ButtonLink } from '@/components/ui/button'
 import { QueryView } from '@/components/ui/query-view'
+import { LogoMark } from '@/components/kit/course-bits'
 import { Section } from '@/components/kit/sections'
 
 /** W1-22 completion certificate (Brief Q7, NEW): print or save as PDF from the browser. */
@@ -31,14 +32,18 @@ export default function CertificatePage() {
               </Button>
               <ButtonLink href={`/learn/${slug}`}>{t('back')}</ButtonLink>
             </div>
-            <article className="relative flex flex-col items-start gap-5 overflow-hidden border-[6px] border-ink bg-white p-8 sm:p-14 print:break-inside-avoid">
-              <div aria-hidden className="absolute -top-10 -right-10 size-40 rule bg-yellow" />
-              <div aria-hidden className="absolute -bottom-12 left-1/3 size-28 rule bg-mint" />
+            <article className="relative flex flex-col items-start gap-5 overflow-hidden glass bg-white! p-8 sm:p-14 print:break-inside-avoid">
+              <div
+                aria-hidden
+                className="absolute -top-10 -right-10 size-40 rounded-full bg-glow/70 blur-2xl"
+              />
+              <div
+                aria-hidden
+                className="absolute -bottom-12 left-1/3 size-28 rounded-full bg-[#c7d2fe]/70 blur-2xl"
+              />
               <div className="flex items-center gap-2">
-                <span className="flex size-[30px] items-center justify-center rule bg-red font-extrabold">
-                  {c('brandMark')}
-                </span>
-                <span className="text-xl font-extrabold">{c('brand')}</span>
+                <LogoMark />
+                <span className="text-xl font-bold">{c('brand')}</span>
               </div>
               <p className="text-[11px] font-bold tracking-widest text-muted uppercase">
                 {t('label')}
@@ -50,7 +55,7 @@ export default function CertificatePage() {
               {x.teachers.length > 0 && (
                 <p className="text-sm">{t('taughtBy', { names: x.teachers.join(', ') })}</p>
               )}
-              <div className="relative mt-4 flex w-full flex-wrap justify-between gap-4 border-t-2 border-ink pt-4 text-xs">
+              <div className="relative mt-4 flex w-full flex-wrap justify-between gap-4 border-t border-line pt-4 text-xs">
                 <span>{t('date', { date: f.date(x.completedAt) })}</span>
                 <span className="font-mono">{t('number', { no: x.certificateNo })}</span>
               </div>

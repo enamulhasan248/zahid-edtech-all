@@ -68,7 +68,7 @@ export default function AdminOrderPage() {
                     <dd>− {f.money(o.discountAmount)}</dd>
                   </div>
                 )}
-                <div className="flex justify-between text-base font-extrabold">
+                <div className="flex justify-between text-base font-bold">
                   <dt>{t('total')}</dt>
                   <dd>{f.money(o.totalAmount)}</dd>
                 </div>

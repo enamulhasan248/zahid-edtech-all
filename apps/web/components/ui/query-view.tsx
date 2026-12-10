@@ -27,5 +27,6 @@ export function QueryView<T>({
       notFound()
     return <ErrorState message={message(query.error)} onRetry={() => query.refetch()} />
   }
-  return <>{children(query.data)}</>
+  // `contents` keeps the parent's flex/grid layout; its direct children ease in once data arrives.
+  return <div className="contents *:animate-fade-in">{children(query.data)}</div>
 }

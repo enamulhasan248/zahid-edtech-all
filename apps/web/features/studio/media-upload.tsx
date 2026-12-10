@@ -116,7 +116,7 @@ export function MediaUpload({
           const f = e.dataTransfer.files[0]
           if (f) start(f)
         }}
-        className={`flex flex-wrap items-center gap-3 border-2 border-dashed border-ink p-4 ${over ? 'bg-yellow' : 'bg-white'} ${compact ? '' : 'sm:p-6'}`}
+        className={`flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-dashed border-[#94a3b8] p-4 transition-colors ${over ? 'bg-yellow' : 'bg-white'} ${compact ? '' : 'sm:p-6'}`}
       >
         <input
           ref={input}

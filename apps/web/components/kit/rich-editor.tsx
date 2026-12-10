@@ -83,7 +83,7 @@ function Toolbar({ editor }: { editor: Editor }) {
   const items: [string, boolean, () => void, string?][] = [
     ['H2', s.h2, () => chain().toggleHeading({ level: 2 }).run()],
     ['H3', s.h3, () => chain().toggleHeading({ level: 3 }).run()],
-    ['B', s.bold, () => chain().toggleBold().run(), 'font-extrabold'],
+    ['B', s.bold, () => chain().toggleBold().run(), 'font-bold'],
     ['I', s.italic, () => chain().toggleItalic().run(), 'italic font-normal'],
     [t('bullets'), s.bullet, () => chain().toggleBulletList().run()],
     [t('numbers'), s.ordered, () => chain().toggleOrderedList().run()],
@@ -110,7 +110,7 @@ function Toolbar({ editor }: { editor: Editor }) {
     <div
       role="toolbar"
       aria-label={t('toolbar')}
-      className="flex flex-wrap border-b-2 border-ink bg-surface"
+      className="flex flex-wrap border-b border-line bg-surface"
     >
       {items.map(([label, active, run, cls]) => (
         <button
@@ -118,7 +118,7 @@ function Toolbar({ editor }: { editor: Editor }) {
           type="button"
           aria-pressed={active}
           onClick={run}
-          className={`border-r border-hairline px-3 py-[7px] text-[13px] font-bold ${active ? 'bg-ink text-white' : 'hover:bg-hover'} ${cls ?? ''}`}
+          className={`border-r border-hairline px-3 py-[7px] text-[13px] font-bold ${active ? 'bg-cta text-white' : 'hover:bg-hover'} ${cls ?? ''}`}
         >
           {label}
         </button>

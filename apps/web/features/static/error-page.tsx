@@ -27,15 +27,15 @@ export function ErrorPage({
         id="main"
         className="flex flex-1 flex-col items-start gap-4 px-4 py-14 sm:px-8 sm:py-24"
       >
-        <div className="mx-auto flex w-full max-w-[1180px] flex-col items-start gap-4">
+        <div className="mx-auto flex w-full max-w-[700px] flex-col items-start gap-4">
           <div
-            className="text-[96px] leading-none font-extrabold text-red [-webkit-text-stroke:2px_var(--color-ink)] sm:text-[160px]"
+            className="animate-fade-in bg-[linear-gradient(135deg,#7dd3fc,#1e1b4b)] bg-clip-text text-[90px] leading-none font-bold tracking-[-.04em] text-transparent sm:text-[160px]"
             aria-hidden
           >
             {code}
           </div>
-          <h1 className="text-3xl sm:text-5xl">{title}</h1>
-          <p className="max-w-xl text-lg text-muted">{body}</p>
+          <h1 className="text-2xl sm:text-[30px]">{title}</h1>
+          <p className="max-w-xl text-body">{body}</p>
           <div className="flex flex-wrap gap-2.5">
             {action}
             <ButtonLink href="/" variant="primary">

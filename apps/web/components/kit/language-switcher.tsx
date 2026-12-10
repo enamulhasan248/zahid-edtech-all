@@ -13,10 +13,18 @@ export function LanguageSwitcher() {
   const router = useRouter()
 
   return (
-    <nav aria-label={t('language')} className="inline-flex shrink-0 rule bg-white">
-      {routing.locales.map((locale) => {
+    <nav
+      aria-label={t('language')}
+      className="inline-flex shrink-0 items-center gap-1.5 text-[13px]"
+    >
+      {routing.locales.map((locale, i) => {
         const active = locale === current
-        return (
+        return [
+          i > 0 && (
+            <span key={`sep-${locale}`} aria-hidden className="text-[#cbd5e1]">
+              |
+            </span>
+          ),
           <Link
             key={locale}
             href={pathname}
@@ -31,11 +39,11 @@ export function LanguageSwitcher() {
               const query = Object.fromEntries(new URLSearchParams(window.location.search))
               router.replace({ pathname, query }, { locale })
             }}
-            className={`px-2.5 py-1.5 text-xs font-bold ${active ? 'bg-ink text-white' : 'hover:bg-hover'}`}
+            className={`py-0.5 hover:text-cta ${active ? 'font-bold text-ink' : 'font-medium text-muted'}`}
           >
             {LABELS[locale]}
-          </Link>
-        )
+          </Link>,
+        ]
       })}
     </nav>
   )

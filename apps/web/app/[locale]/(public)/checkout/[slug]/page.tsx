@@ -258,7 +258,7 @@ function Checkout({ course, reload }: { course: CourseDetail; reload: () => void
               )}
             </form>
           )}
-          <dl className="flex flex-col gap-1.5 border-t-2 border-ink pt-3 text-sm">
+          <dl className="flex flex-col gap-1.5 border-t border-line pt-3 text-sm">
             <div className="flex justify-between">
               <dt>{t('price')}</dt>
               <dd>{f.money(course.price)}</dd>
@@ -269,7 +269,7 @@ function Checkout({ course, reload }: { course: CourseDetail; reload: () => void
                 <dd>− {f.money(quote.discountAmount)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-xl font-extrabold">
+            <div className="flex justify-between text-xl font-bold">
               <dt>{t('total')}</dt>
               <dd>{f.money(total)}</dd>
             </div>
@@ -310,7 +310,10 @@ function RedirectScreen() {
       className="flex min-h-[520px] flex-col items-center justify-center gap-4 p-6 text-center"
       role="status"
     >
-      <div className="size-14 animate-spin border-[6px] border-surface border-t-red" aria-hidden />
+      <div
+        className="size-14 animate-spin rounded-full border-[5px] border-surface border-t-cta"
+        aria-hidden
+      />
       <h1 className="text-xl">{t('redirecting')}</h1>
       <p className="text-[13px] text-muted">{t('dontClose')}</p>
     </div>

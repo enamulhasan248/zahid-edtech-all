@@ -36,7 +36,7 @@ export default function OrderPage() {
               <span className="font-bold text-ink">{o.orderNo}</span>
             </nav>
             <div className="hidden print:block">
-              <div className="text-2xl font-extrabold">{c('brand')}</div>
+              <div className="text-2xl font-bold">{c('brand')}</div>
               <p className="text-sm">
                 {t('receiptFor', { name: user?.fullName ?? '', email: user?.email ?? '' })}
               </p>
@@ -82,7 +82,7 @@ export default function OrderPage() {
                       <dd>− {f.money(o.discountAmount)}</dd>
                     </div>
                   )}
-                  <div className="flex justify-between text-base font-extrabold">
+                  <div className="flex justify-between text-base font-bold">
                     <dt>{t('total')}</dt>
                     <dd>{f.money(o.totalAmount)}</dd>
                   </div>

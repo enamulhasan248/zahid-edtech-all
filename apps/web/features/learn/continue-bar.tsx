@@ -21,11 +21,16 @@ export function ContinueBar() {
     ? `/learn/${last.course.slug}/${last.lastNodeId}`
     : `/learn/${last.course.slug}`
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 bg-ink px-4 py-2.5 text-white sm:px-8">
-      <span className="text-[13px]">{t('continueBar', { course: last.course.title })}</span>
-      <ButtonLink size="sm" variant="primary" href={href}>
-        {t('resume')}
-      </ButtonLink>
+    <div className="mx-auto mt-3.5 w-[calc(100%-20px)] max-w-[1080px] sm:w-[calc(100%-48px)]">
+      <div className="flex animate-fade-in flex-wrap items-center justify-between gap-3 glass px-4 py-2.5">
+        <span className="flex items-center gap-2.5 text-[13px] text-body">
+          <span aria-hidden className="size-2 rounded-full bg-sky" />
+          {t('continueBar', { course: last.course.title })}
+        </span>
+        <ButtonLink size="sm" variant="primary" href={href} trailing="arrow">
+          {t('resume')}
+        </ButtonLink>
+      </div>
     </div>
   )
 }
