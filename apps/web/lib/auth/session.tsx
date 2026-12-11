@@ -8,6 +8,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 import { onAccessTokenChange, refreshSession, setAccessToken } from '@/lib/api/client'
@@ -90,8 +91,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
 
+const noSubscribe = () => () => {}
+const LOADING = { user: null, status: 'loading' as const }
+
 export function useSession() {
   const ctx = useContext(SessionContext)
   if (!ctx) throw new Error('useSession must be used inside <SessionProvider>')
-  return ctx
+  // A component hydrating after the session resolved (later Suspense boundary) must still render what the
+  // server rendered, or React throws hydration error #418: report 'loading' until this one has hydrated.
+  const hydrated = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  )
+  return hydrated ? ctx : { ...ctx, ...LOADING }
 }
