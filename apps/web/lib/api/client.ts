@@ -70,6 +70,8 @@ function toApiError(status: number, body: unknown, requestId: string): ApiError 
   })
 }
 
+const REFRESH_RETRY_MS = [500, 1500]
+
 export function createApiClient(transport: Transport) {
   let refreshing: Promise<boolean> | null = null
 
@@ -97,14 +99,25 @@ export function createApiClient(transport: Transport) {
 
   /** Single-flight silent refresh; the custom header is the CSRF guard (Arch §6). */
   function refreshSession(): Promise<boolean> {
-    refreshing ??= send<{ accessToken: string }>('/auth/refresh', {
-      method: 'POST',
-      body: {},
-    })
+    refreshing ??= refreshWithRetry()
       .then((r) => (setAccessToken(r.accessToken), true))
       .catch(() => (setAccessToken(null), false))
       .finally(() => (refreshing = null))
     return refreshing
+  }
+
+  // A dropped connection or a 5xx says nothing about the session: retry before treating it as signed out
+  // (otherwise one network blip on page load sends a signed-in user to the login page).
+  async function refreshWithRetry(): Promise<{ accessToken: string }> {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await send<{ accessToken: string }>('/auth/refresh', { method: 'POST', body: {} })
+      } catch (e) {
+        const transient = e instanceof ApiError && (e.status === 0 || e.status >= 500)
+        if (!transient || attempt === REFRESH_RETRY_MS.length) throw e
+        await new Promise((r) => setTimeout(r, REFRESH_RETRY_MS[attempt]))
+      }
+    }
   }
 
   async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {

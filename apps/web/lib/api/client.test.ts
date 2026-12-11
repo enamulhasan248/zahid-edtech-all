@@ -99,3 +99,30 @@ it('turns transport failures into NETWORK_ERROR', async () => {
     status: 0,
   })
 })
+
+it('retries the session refresh after a network blip instead of signing out', async () => {
+  jest.useFakeTimers()
+  let n = 0
+  const transport: Transport = async (req) => {
+    if (req.path !== '/auth/refresh') return { status: 200, body: {} }
+    if (++n === 1) throw new TypeError('Failed to fetch')
+    return { status: 200, body: { accessToken: 'fresh' } }
+  }
+  const ok = createApiClient(transport).refreshSession()
+  await jest.advanceTimersByTimeAsync(600)
+  await expect(ok).resolves.toBe(true)
+  expect(getAccessToken()).toBe('fresh')
+  jest.useRealTimers()
+})
+
+it('signs out after the refresh keeps failing with server errors', async () => {
+  jest.useFakeTimers()
+  setAccessToken('old')
+  const { transport, calls } = fakeTransport(() => ({ status: 503, body: null }))
+  const ok = createApiClient(transport).refreshSession()
+  await jest.advanceTimersByTimeAsync(2500)
+  await expect(ok).resolves.toBe(false)
+  expect(getAccessToken()).toBeNull()
+  expect(calls).toHaveLength(3) // first try + two retries
+  jest.useRealTimers()
+})
