@@ -21,6 +21,7 @@ import { LessonContent } from '@/features/learn/lesson-content'
 /** W1-05: a free-preview lesson in the player layout, with a buy banner; locked items open a paywall. */
 export default function PreviewPage() {
   const { slug, nodeId } = useParams<{ slug: string; nodeId: string }>()
+  const { status } = useSession()
   const data = useQuery({
     queryKey: ['catalog', 'course', slug, 'preview'],
     queryFn: async () => {
@@ -28,6 +29,14 @@ export default function PreviewPage() {
       return { course, outline }
     },
   })
+  // Render the lesson only after the session check: on a full page load (prerendered fallback shell, resumed
+  // in the browser) committing the data on the first pass left the page on its skeleton for good.
+  if (status === 'loading')
+    return (
+      <PageBody>
+        <PageSkeleton />
+      </PageBody>
+    )
   return (
     <QueryView
       query={data}

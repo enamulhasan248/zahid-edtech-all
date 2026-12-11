@@ -7,5 +7,5 @@ ALTER TABLE node_restore_requests
   ADD CONSTRAINT chk_restore_requests_resolved CHECK ((status = 'REQUESTED') = (resolved_at IS NULL));
 
 ALTER TABLE contact_messages
-  ADD CONSTRAINT chk_contact_messages_email CHECK (REGEXP_LIKE(email, '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
+  ADD CONSTRAINT chk_contact_messages_email CHECK (REGEXP_LIKE(email, '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')),
   ADD CONSTRAINT chk_contact_messages_handled CHECK ((status = 'NEW') = (handled_at IS NULL));

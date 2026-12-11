@@ -21,6 +21,7 @@ import { Button, ButtonLink } from '@/components/ui/button'
 import { Card, Label, StatusBadge, Tag } from '@/components/ui/display'
 import { ConfirmDialog } from '@/components/ui/dialog'
 import { SelectField } from '@/components/ui/form'
+import { Link } from '@/i18n/navigation'
 import { DataTable, Pager } from '@/components/ui/table'
 import { Tabs } from '@/components/ui/tabs'
 import { QueryView } from '@/components/ui/query-view'
@@ -165,7 +166,15 @@ function Students({ courseId }: { courseId: string }) {
           rowKey={(e) => e.id}
           href={(e) => `/admin/users/${e.user.id}`}
           columns={[
-            { key: 'n', header: t('student'), cell: (e) => e.user.fullName },
+            {
+              key: 'n',
+              header: t('student'),
+              cell: (e) => (
+                <Link href={`/admin/users/${e.user.id}`} className="font-semibold hover:text-cta">
+                  {e.user.fullName}
+                </Link>
+              ),
+            },
             { key: 'm', header: t('email'), cell: (e) => e.user.email },
             { key: 's', header: t('status'), cell: (e) => <StatusBadge status={e.status} /> },
             { key: 'src', header: t('source'), cell: (e) => <StatusBadge status={e.source} /> },
@@ -192,7 +201,15 @@ function Orders({ courseId }: { courseId: string }) {
           rowKey={(o) => o.id}
           href={(o) => `/admin/orders/${o.id}`}
           columns={[
-            { key: 'n', header: t('order'), cell: (o) => <b>{o.orderNo}</b> },
+            {
+              key: 'n',
+              header: t('order'),
+              cell: (o) => (
+                <Link href={`/admin/orders/${o.id}`} className="font-semibold hover:text-cta">
+                  {o.orderNo}
+                </Link>
+              ),
+            },
             { key: 'u', header: t('student'), cell: (o) => o.user.fullName },
             { key: 'a', header: t('amount'), numeric: true, cell: (o) => f.money(o.totalAmount) },
             { key: 's', header: t('status'), cell: (o) => <StatusBadge status={o.status} /> },
