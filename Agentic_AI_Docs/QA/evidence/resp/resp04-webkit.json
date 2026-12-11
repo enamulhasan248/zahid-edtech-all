@@ -1,0 +1,17 @@
+{
+ "checkout": {
+  "h1": "Welcome back",
+  "hScroll": false,
+  "payBtn": 0
+ },
+ "player": {
+  "h1": "Welcome back",
+  "hScroll": false,
+  "payBtn": 0
+ },
+ "course": {
+  "h1": "Spoken English Foundations",
+  "hScroll": false,
+  "payBtn": 0
+ }
+}

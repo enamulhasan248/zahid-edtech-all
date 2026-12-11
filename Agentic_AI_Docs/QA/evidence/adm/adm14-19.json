@@ -1,0 +1,64 @@
+{
+ "ordersTabs": {
+  "all": 41,
+  "status=PAID": 22,
+  "status=PENDING": 15,
+  "status=REFUNDED": 2
+ },
+ "orderDetailKeys": [
+  "id",
+  "orderNo",
+  "status",
+  "courseId",
+  "courseSlug",
+  "courseTitle",
+  "listPrice",
+  "discountAmount",
+  "totalAmount",
+  "refundedAmount",
+  "couponCode",
+  "currency",
+  "expiresAt",
+  "paidAt",
+  "createdAt",
+  "enrolled",
+  "payments",
+  "refunds",
+  "user",
+  "attribution",
+  "coupon",
+  "earnings",
+  "ledger",
+  "gatewayEvents"
+ ],
+ "rawHasStorePw": false,
+ "paymentsTabs": {
+  "review": 2,
+  "duplicates": 2,
+  "stuck": 12,
+  "failed": 4
+ },
+ "releaseValidated": 200,
+ "refuseDuplicate": "409 PAYMENT_FINAL",
+ "afterPartial1": "PARTIALLY_REFUNDED",
+ "over": "422 REFUND_EXCEEDS_PAID",
+ "noRef": 201,
+ "doubleClick": [
+  422,
+  409,
+  true
+ ],
+ "complete": "404 NOT_FOUND",
+ "completeAgain": "404 NOT_FOUND",
+ "final": {
+  "order": "PARTIALLY_REFUNDED",
+  "enrollment": "ACTIVE"
+ },
+ "refundMail": [
+  "Shikhi: refund for ORD-2026-000042",
+  "Shikhi: receipt ORD-2026-000042",
+  "Shikhi: verify your email"
+ ],
+ "windowClosed": "422 REFUND_WINDOW_CLOSED",
+ "windowOverride": 201
+}

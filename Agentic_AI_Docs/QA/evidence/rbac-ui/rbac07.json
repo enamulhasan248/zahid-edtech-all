@@ -1,0 +1,45 @@
+{
+ "/en/studio": {
+  "robotsMeta": [
+   "noindex"
+  ],
+  "xRobots": null
+ },
+ "/en/studio/courses": {
+  "robotsMeta": [
+   "noindex"
+  ],
+  "xRobots": null
+ },
+ "/en/admin": {
+  "robotsMeta": [
+   "noindex"
+  ],
+  "xRobots": null
+ },
+ "/en/admin/users": {
+  "robotsMeta": [
+   "noindex"
+  ],
+  "xRobots": null
+ },
+ "/bn/admin": {
+  "robotsMeta": [
+   "noindex"
+  ],
+  "xRobots": null
+ },
+ "/en/courses": {
+  "robotsMeta": [],
+  "xRobots": null
+ },
+ "sitemap": {
+  "status": 404,
+  "studioOrAdmin": false,
+  "urls": 0
+ },
+ "robots": {
+  "status": 404,
+  "body": "<!DOCTYPE html><html id=\"__next_error__\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_19x2avvb-0zv1._.js\"/><script src=\"/_next/static/chunks/0gtk_next_dist_compiled_next-devtools_index_1ycj5gph-60un.js\" async=\"\"></script><script src=\"/_next/static/chunks/0gtk_next_dist_compiled_react-dom_cjs_react-dom-client_devel"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "conc01": {
+  "statuses": [
+   201,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409,
+   409
+  ],
+  "ids": 1,
+  "dbPending": "1"
+ },
+ "conc02": [
+  "INTERNAL_ERROR",
+  "PENDING"
+ ],
+ "conc03": {
+  "payments": "VALIDATED",
+  "enrollments": "1",
+  "ledgerRows": "2",
+  "receipts": 1
+ },
+ "conc04": {
+  "statuses": [
+   "422 REFUND_EXCEEDS_PAID",
+   201
+  ],
+  "sumRequested": "665.00",
+  "paid": "950.00"
+ },
+ "conc06": [
+  200,
+  500,
+  500,
+  500,
+  500,
+  500,
+  500,
+  500,
+  500,
+  500
+ ],
+ "conc07": {
+  "userWritesWithoutRequestId": "0",
+  "dbDirect": "6",
+  "actorTypes": "USER,SYSTEM,DB_DIRECT"
+ },
+ "conc08": "UPDATE ACCEPTED (no error)",
+ "conc08b": "UPDATE ACCEPTED (no error)",
+ "conc09": {
+  "drift": "0",
+  "recon": "[{\"check\":\"captured_vs_ledger\",\"operational\":\"25560.00\",\"ledger\":\"25560.00\",\"ok\":true},{\"check\":\"refunds_vs_ledger\",\"operational\":\"5430.00\",\"ledger\":\"5430.00\",\"ok\":true},{\"check\":\"teacher_balance_vs_ledger\",\"operational\":\"1517.00\",\"ledger\":\"1517.00\",\"ok\":true}]"
+ }
+}

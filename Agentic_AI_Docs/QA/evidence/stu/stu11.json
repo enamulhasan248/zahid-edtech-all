@@ -1,0 +1,14 @@
+{
+ "open": "My courses\n/\nQA Paid Course mx8svc9q9ds7\nQA Paid Course mx8svc9q9ds7\nPUBLISHED\nPreview as student\nOverview\nContent\nDetails\nStudents\nMedia library\nDeleted items\nTeam\nPricing and coupons\nHistory\nSettings\nOutline\n/ Chapter 1\n/ Editor test\nDraft — students cannot see this lesson until you publish it.\n✓ Saved\nSave\nPreview as student\nPublish lesson\nTitle\nMAIN MEDIA\nMain media\nText\nVideo\nPDF\nImage\nFile\nL",
+ "afterType": [
+  "Saved"
+ ],
+ "offline": [
+  "Not saved",
+  "Autosave failed. Check your connection — your changes are kept on this page.",
+  "Online text. Offline text. ",
+  "You seem to be offline. Check your connection and try again."
+ ],
+ "afterReconnect": null,
+ "savedBody": "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"text\":\"Online text. \",\"type\":\"text\"}]}]}"
+}

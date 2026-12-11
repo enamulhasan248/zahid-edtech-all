@@ -1,0 +1,15 @@
+{
+ "checkA": 200,
+ "checkB": 200,
+ "orderA": [
+  201,
+  "PENDING",
+  "900.00"
+ ],
+ "orderB": "COUPON_EXHAUSTED",
+ "drift": "0",
+ "resume": {
+  "status": 201,
+  "sameOrder": true
+ }
+}

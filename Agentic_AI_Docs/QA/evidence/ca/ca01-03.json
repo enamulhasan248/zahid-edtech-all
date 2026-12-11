@@ -1,0 +1,15 @@
+{
+ "search": {
+  "tanvir": true,
+  "studentListed": false
+ },
+ "add": 201,
+ "accessAfterAdd": 200,
+ "addedMail": null,
+ "remove": 200,
+ "accessAfterRemove": 404,
+ "addStudent": "422 TEACHER_ROLE_REQUIRED",
+ "removeCA": "409 CANNOT_REMOVE_COURSE_ADMIN",
+ "teamUi": "My courses\n/\nকিউএ বাংলা কোর্স mx8svc9q9ds7\nকিউএ বাংলা কোর্স mx8svc9q9ds7\nPUBLISHED\nPreview as student\nOverview\nContent\nDetails\nStudents\nMedia library\nDeleted items\nTeam\nPricing and coupons\nHistory\nSettings\nTeachers on this course\nAdd teacher\nTEACHER\tEMAIL\tROLE\t\n\nNJ\nNusrat Jahan\n\tnusrat@shikhi.example\tCOURSE ADMIN\t\n\nTo make someone else the course admin, ask the platform administrator.",
+ "removeButtons": 0
+}

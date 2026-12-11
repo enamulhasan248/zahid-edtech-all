@@ -1,0 +1,71 @@
+{
+ "lists": {
+  "students": {
+   "total": 86,
+   "n": 20
+  },
+  "teachers": {
+   "total": 7,
+   "n": 7
+  },
+  "admins": {
+   "total": 1,
+   "n": 1
+  },
+  "search": {
+   "total": 1,
+   "n": 1
+  },
+  "suspended": {
+   "total": 3,
+   "n": 3
+  },
+  "page2": {
+   "total": 86,
+   "n": 5
+  }
+ },
+ "detailKeys": [
+  "id",
+  "email",
+  "fullName",
+  "role",
+  "status",
+  "preferredLocale",
+  "emailVerifiedAt",
+  "lastLoginAt",
+  "createdAt",
+  "bio",
+  "headline",
+  "avatarUrl",
+  "statusReason",
+  "mustChangePassword",
+  "tempPasswordExpiresAt",
+  "lockedUntil",
+  "courseRoles",
+  "recentSignIns"
+ ],
+ "history": 200,
+ "suspendNoReason": "422 VALIDATION_FAILED {\"reason\":\"REQUIRED\"}",
+ "suspendEmptyReason": "422 VALIDATION_FAILED {\"reason\":\"REQUIRED\"}",
+ "suspend": 200,
+ "refreshAfterSuspend": "401 SESSION_REVOKED",
+ "reactivate": 200,
+ "lastAdmin": "409 LAST_PLATFORM_ADMIN",
+ "lastAdminDeactivate": "409 LAST_PLATFORM_ADMIN",
+ "teacherWithCourses": 200,
+ "resetEmail": 200,
+ "resetTemp": {
+  "status": 200,
+  "hasTemp": true
+ },
+ "resetMail": true,
+ "createExisting": "409 EMAIL_TAKEN",
+ "welcome": {
+  "subject": "Welcome to Shikhi as a teacher",
+  "containsTempPw": false,
+  "links": [
+   "https://shikhi-edtech-frontend-3myc.vercel.app/en/login"
+  ]
+ }
+}

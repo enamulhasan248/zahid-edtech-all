@@ -1,0 +1,32 @@
+{
+ "search": 2,
+ "cards": [
+  "/en/courses/qa-other-renamed-mx8vfxs9ibm3",
+  "/en/courses/qa-bangla-mx8svc9q9ds7",
+  "/en/courses/qa-paid-mx8svc9q9ds7",
+  "/en/courses/qa-free-mx8svc9q9ds7",
+  "/en/courses/ui-test-mx6xu0h3",
+  "/en/courses/digital-marketing-basics",
+  "/en/courses/spoken-english-foundations"
+ ],
+ "apiNewest": [
+  "qa-other-renamed-mx8vfxs9ibm3",
+  "qa-bangla-mx8svc9q9ds7",
+  "qa-paid-mx8svc9q9ds7",
+  "qa-free-mx8svc9q9ds7",
+  "ui-test-mx6xu0h3",
+  "digital-marketing-basics"
+ ],
+ "total": 10,
+ "sections": {
+  "How it works": true,
+  "Meet the teachers": true,
+  "What students say": true,
+  "SSLCommerz": true,
+  "Lifetime access": true,
+  "7-day refund": true,
+  "FAQ": true,
+  "Sign up": true
+ },
+ "carousel": 0
+}

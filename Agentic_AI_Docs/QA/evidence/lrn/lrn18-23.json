@@ -1,0 +1,30 @@
+{
+ "certBefore": 404,
+ "cert": {
+  "status": 200,
+  "body": {
+   "certificateNo": "01a240e7-3ca0-7c32-aabc-426e3775e24f",
+   "studentName": "QA Learner",
+   "courseTitle": "QA Free Course mx8svc9q9ds7",
+   "courseSlug": "qa-free-mx8svc9q9ds7",
+   "language": "en",
+   "teachers": [
+    "Nusrat Jahan",
+    "QA T_NEW"
+   ],
+   "completedAt": "2026-12-04T11:53:46.052Z"
+  }
+ },
+ "homePanel": [
+  "You finished this course",
+  "Download certificate"
+ ],
+ "certPage": "Print or save as PDF\nBack to the course\nS\nShikhi\n\nCERTIFICATE OF COMPLETION\n\nThis certifies that\n\nQA Learner\n\nhas completed the course\n\nQA Free Course mx8svc9q9ds7\n\ntaught by Nusrat Jahan, QA T_NEW\n\nCompleted on 4 Dec 2026\nCertificate no. 01a240e7-3ca0-7c32-aabc-426e3775e24f",
+ "publishLate": 200,
+ "afterLate": {
+  "percent": 50,
+  "cert": 200,
+  "sameDate": true,
+  "enrollmentCompletedAt": "2026-12-04 11:53:46.052"
+ }
+}

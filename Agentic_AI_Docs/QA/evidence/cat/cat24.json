@@ -1,0 +1,8 @@
+{
+ "before": "BDT 1,200 | BDT 1,000 | BDT 850",
+ "patch": 200,
+ "newPrice": 800,
+ "after1": "BDT 1,200 | BDT 1,000 | BDT 850",
+ "after2": "BDT 1,200 | BDT 1,000 | BDT 850",
+ "api": "800.00"
+}

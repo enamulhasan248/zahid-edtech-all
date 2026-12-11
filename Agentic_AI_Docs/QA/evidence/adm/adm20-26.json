@@ -1,0 +1,93 @@
+{
+ "pausePlat": 200,
+ "pausedCheck": "COUPON_INACTIVE",
+ "resumePlat": 200,
+ "share60": 201,
+ "over100": "422 REVENUE_SHARE_NOT_A_TEACHER",
+ "notTeacher": "422 REVENUE_SHARE_NOT_A_TEACHER",
+ "newRate": 201,
+ "shares": [
+  {
+   "id": "01a240fd-30eb-7401-ac59-91ebde05df39",
+   "courseId": "01a24074-228a-704e-874a-58e20626757b",
+   "courseTitle": "QA Other Course mx8svc9q9ds7",
+   "teacherId": "01a2381c-719c-7261-8231-d6cc5e716794",
+   "teacherName": "Nusrat Jahan",
+   "sharePercent": "70.00",
+   "effectiveFrom": "2026-12-04T12:17:44.647Z",
+   "effectiveTo": null,
+   "note": null,
+   "current": true
+  },
+  {
+   "id": "01a240fd-2fbd-77a6-b794-98cd288a7c3c",
+   "courseId": "01a24074-228a-704e-874a-58e20626757b",
+   "courseTitle": "QA Other Course mx8svc9q9ds7",
+   "teacherId": "01a2381c-719c-7261-8231-d6cc5e716794",
+   "teacherName": "Nusrat Jahan",
+   "sharePercent": "60.00",
+   "effectiveFrom": "2026-12-04T12:17:44.370Z",
+   "effectiveTo": "2026-12-04T12:17:44.647Z",
+   "note": null,
+   "current": false
+  },
+  {
+   "id": "01a240fc-4044-7758-8b07-47cfb7eb49b4",
+   "courseId": "01a24074-228a-704e-874a-58e20626757b",
+   "courseTitle": "QA Other Course mx8svc9q9ds7",
+   "teacherId": "01a2381c-719c-7261-8231-d6cc5e716794",
+   "teacherName": "Nusrat Jahan",
+   "sharePercent": "70.00",
+   "effectiveFrom": "2026-12-04T12:16:43.046Z",
+   "effectiveTo": "2026-12-04T12:17:44.370Z",
+   "note": null,
+   "current": false
+  },
+  {
+   "id": "01a240fc-3f06-72cb-9918-5332dba4b33d",
+   "courseId": "01a24074-228a-704e-874a-58e20626757b",
+   "courseTitle": "QA Other Course mx8svc9q9ds7",
+   "teacherId": "01a2381c-719c-7261-8231-d6cc5e716794",
+   "teacherName": "Nusrat Jahan",
+   "sharePercent": "60.00",
+   "effectiveFrom": "2026-12-04T12:16:42.740Z",
+   "effectiveTo": "2026-12-04T12:16:43.046Z",
+   "note": null,
+   "current": false
+  }
+ ],
+ "earning": "756.00/SALE/70.00/1080.00",
+ "balances": "[{\"teacherId\":\"01a2381c-719c-7261-8231-d6cc5e716794\",\"fullName\":\"Nusrat Jahan\",\"earned\":\"1512.00\",\"paidOut\":\"0.00\",\"balance\":\"1512.00\"}]",
+ "payoutOver": "422 PAYOUT_EXCEEDS_BALANCE",
+ "payout": 201,
+ "cancelPayout": 200,
+ "adjustment": 201,
+ "ledger": [
+  {
+   "check": "captured_vs_ledger",
+   "operational": "23660.00",
+   "ledger": "23660.00",
+   "ok": true
+  },
+  {
+   "check": "refunds_vs_ledger",
+   "operational": "4100.00",
+   "ledger": "4100.00",
+   "ok": true
+  },
+  {
+   "check": "teacher_balance_vs_ledger",
+   "operational": "1517.00",
+   "ledger": "1517.00",
+   "ok": true
+  }
+ ],
+ "adCreate": 201,
+ "adPatch": 200,
+ "adList": null,
+ "adDelete": 204,
+ "settingNoReason": "422 VALIDATION_FAILED {\"reason\":\"REQUIRED\"}",
+ "settingNegative": "422 VALIDATION_FAILED {\"value\":\"INVALID\"}",
+ "settingMinOverMax": "422 VALIDATION_FAILED {\"value\":\"INVALID\"}",
+ "settingAudited": "6"
+}

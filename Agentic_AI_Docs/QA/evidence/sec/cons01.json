@@ -1,0 +1,9 @@
+{
+ "courses": "12",
+ "students": "100",
+ "currencies": "BDT",
+ "phoneColumns": "3",
+ "registerPhoneField": 0,
+ "currencySelector": 0,
+ "publishNeedsApproval": "teacher CA published courses directly in STU/CA (no approval step)"
+}

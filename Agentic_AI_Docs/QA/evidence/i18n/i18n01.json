@@ -1,0 +1,120 @@
+{
+ "/": [
+  "QA headline for Tanvir",
+  "Clear lessons, I finally speak with confidence."
+ ],
+ "/courses/spoken-english-foundations": [
+  "Speak clearly and confidently in everyday situations.",
+  "A practical course for learners who understand English but freeze when they have to speak.",
+  "What you will learn",
+  "Pronounce English vowels and consonants clearly",
+  "Hold a short conversation about everyday topics",
+  "Use polite phrases at work and in shops",
+  "Welcome to the course",
+  "How this course works",
+  "Warm-up quiz",
+  "Short and long vowels",
+  "Vowel chart",
+  "Mouth positions"
+ ],
+ "/teachers": [
+  "QA headline for Tanvir"
+ ],
+ "/learn/spoken-english-foundations": [
+  "Welcome to the course",
+  "How this course works",
+  "Warm-up quiz",
+  "Short and long vowels",
+  "Vowel chart",
+  "Mouth positions",
+  "Vowel quiz",
+  "Greetings and small talk",
+  "At the shop"
+ ],
+ "/learn/spoken-english-foundations/01a2381c-8b65-77c3-9886-b7bc1c4cf25a": [
+  "Welcome to the course",
+  "How this course works",
+  "Warm-up quiz",
+  "Short and long vowels",
+  "Vowel chart",
+  "Mouth positions",
+  "Vowel quiz",
+  "Greetings and small talk",
+  "At the shop",
+  "Everyday conversations",
+  "Greetings and small talk",
+  "Greetings and small talk."
+ ],
+ "/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0/content": [
+  "Getting started",
+  "Welcome to the course",
+  "How this course works",
+  "Warm-up quiz",
+  "Sounds and rhythm",
+  "Short and long vowels",
+  "Vowel chart",
+  "Mouth positions",
+  "Vowel quiz",
+  "Everyday conversations",
+  "Greetings and small talk",
+  "At the shop"
+ ],
+ "/admin": [
+  "GOOGLE_ADS · qa-chk30"
+ ],
+ "/admin/users": [
+  "KEY qa.supp.1796387013",
+  "KEY qa.adm.mx8y8lk26gsd",
+  "KEY qa.adm.mx8y8j0e6w2g",
+  "KEY qa.adm.mx8y7a0w5l6i",
+  "KEY qa.adm.mx8y789v92tw",
+  "KEY qa.adm.mx8y74mcptft",
+  "KEY qa.adm.mx8y6ws5o5ng",
+  "KEY qa.adm.mx8y6u7rt3w3",
+  "KEY qa.adm.mx8y6t045gtv",
+  "KEY qa.adm.mx8y6inwq4dt",
+  "KEY qa.lrn2.mx8xg3p9nwfq",
+  "KEY qa.lrn.mx8xf459i1ni",
+  "KEY qa.lrn.mx8xexgx1ezg",
+  "KEY qa.lrn.mx8xejrfx0gp",
+  "KEY qa.lrn.mx8xe134lhvr",
+  "KEY qa.lrn.mx8xdojlneer",
+  "KEY qa.lrn.mx8xcraiwhr6",
+  "KEY qa.lrn.mx8xc8ffy9cm",
+  "KEY qa.lrn.mx8xc494u8hh",
+  "KEY qa.lrn.mx8xbxo6qxjy"
+ ],
+ "/admin/orders": [
+  "KEY qa.adm.mx8y8lk26gsd",
+  "KEY qa.adm.mx8y7a0w5l6i",
+  "KEY qa.adm.mx8y74mcptft",
+  "KEY qa.adm.mx8y6ws5o5ng",
+  "KEY qa.lrn2.mx8xg3p9nwfq",
+  "KEY qa.lrn.mx8xejrfx0gp",
+  "KEY qa.lrn.mx8xe134lhvr",
+  "KEY qa.lrn.mx8xdojlneer",
+  "KEY qa.lrn.mx8xcraiwhr6",
+  "KEY qa.lrn.mx8xc8ffy9cm",
+  "KEY qa.lrn.mx8xbxo6qxjy",
+  "KEY qa.chk.mx8x98sp1qjr",
+  "KEY qa.sbn.mx8svc9q9ds7",
+  "KEY qa.sfresh.mx8shrqcw9j2",
+  "KEY qa.sbn.mx8svc9q9ds7",
+  "KEY qa.chk2.mx8x5d9ft8fs",
+  "KEY qa.chk2.mx8x43jib579",
+  "KEY qa.chk2.mx8x1s8k9ybu",
+  "KEY qa.chk2.mx8wv8ipyc8q"
+ ],
+ "/admin/settings": [
+  "gateway_max_amount",
+  "gateway_min_amount",
+  "lockout_minutes",
+  "max_login_failures",
+  "max_payment_attempts",
+  "order_ttl_minutes",
+  "refund_window_days"
+ ],
+ "/admin/jobs": [
+  "at: 2026-12-03T19:00:00.348Z · ok: true · reconciliation: [{\"check\":\"captured_vs_ledger\",\"operational\":\"14900.00\",\"ledger\":\"14900.00\",\"ok\":true},{\"check\":\"refunds_vs_ledger\",\"operational\":\"1500.00\",\"ledger\":\"1500.00\",\"ok\":true},{\"check\":\"teacher_balance_vs_ledger\",\"operational\":\"0.00\",\"ledger\":\"0.00\",\"ok\":true}] · couponDrift: []"
+ ]
+}

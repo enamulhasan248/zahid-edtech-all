@@ -1,0 +1,33 @@
+{
+ "check PCT20": "OK total=800.00 disc=200.00",
+ "check PLAT10": "OK total=900.00 disc=100.00",
+ "check NOPE-XYZ": "COUPON_NOT_FOUND",
+ "check EXPIRED": "COUPON_EXPIRED",
+ "check FUTURE": "COUPON_NOT_STARTED",
+ "check PAUSED": "COUPON_INACTIVE",
+ "check MIN2000": "COUPON_MIN_ORDER",
+ "check OTHERCOURSE": "COUPON_NOT_FOR_COURSE",
+ "check FIX995": "ORDER_TOTAL_BELOW_GATEWAY_MIN",
+ "check 'pct20'": "OK total=800.00 disc=200.00",
+ "order 'pct20'": "PENDING total=800.00",
+ "check 'Pct20'": "OK total=800.00 disc=200.00",
+ "order 'Pct20'": "PENDING total=800.00",
+ "check ' PCT20'": "OK total=800.00 disc=200.00",
+ "order ' PCT20'": "PENDING total=800.00",
+ "check 'PCT20 '": "OK total=800.00 disc=200.00",
+ "order 'PCT20 '": "PENDING total=800.00",
+ "check 'PCT 20'": "COUPON_NOT_FOUND",
+ "order 'PCT 20'": "COUPON_NOT_FOUND",
+ "check 'PCT-20'": "COUPON_NOT_FOUND",
+ "order 'PCT-20'": "COUPON_NOT_FOUND",
+ "order FIX995": "ORDER_TOTAL_BELOW_GATEWAY_MIN",
+ "price 5": "PRICE_BELOW_GATEWAY_MIN",
+ "price 10": 200,
+ "order total 10": [
+  201,
+  "PENDING",
+  "10.00"
+ ],
+ "price 500001": "VALIDATION_FAILED",
+ "price restore 1200": 200
+}

@@ -1,0 +1,13 @@
+{
+ "noDraft": "422 LESSON_NOT_PUBLISHABLE",
+ "empty": "422 REVISION_EMPTY",
+ "kindMismatch": "422 MEDIA_KIND_MISMATCH",
+ "otherCourse": "422 MEDIA_FROM_OTHER_COURSE",
+ "notReadyDraft": 200,
+ "notReadyPublish": "422 MEDIA_NOT_READY",
+ "previewToggle": 200,
+ "liveWhileDraft": "LIVE v1",
+ "outlinePreview": true,
+ "liveAfterPublish": "DRAFT v2",
+ "revStates": "SUPERSEDED,PUBLISHED"
+}

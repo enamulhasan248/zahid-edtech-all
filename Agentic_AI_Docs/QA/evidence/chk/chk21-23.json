@@ -1,0 +1,38 @@
+{
+ "concurrent": [
+  201,
+  "01a240d4-b517-73ea-b28a-d70e36ad5bca",
+  409,
+  "IDEMPOTENCY_IN_PROGRESS"
+ ],
+ "replay": [
+  201,
+  "01a240d4-b517-73ea-b28a-d70e36ad5bca"
+ ],
+ "ordersForUser": "1",
+ "mass": [
+  422,
+  "VALIDATION_FAILED",
+  {
+   "fields": {
+    "totalAmount": "NOT_ALLOWED",
+    "status": "NOT_ALLOWED",
+    "discountAmount": "NOT_ALLOWED"
+   }
+  }
+ ],
+ "payCodes": [
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "ok",
+  "PAYMENT_ATTEMPTS_EXCEEDED"
+ ],
+ "afterLimit": "PAYMENT_ATTEMPTS_EXCEEDED"
+}

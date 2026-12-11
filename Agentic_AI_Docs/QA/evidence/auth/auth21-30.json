@@ -1,0 +1,7 @@
+{
+ "cookieAfterLogout": 0,
+ "backUrl": "about:blank",
+ "backShowsOrders": false,
+ "otherTabUrl": "http://localhost:3000/en/account/orders",
+ "otherTabShowsOrders": true
+}

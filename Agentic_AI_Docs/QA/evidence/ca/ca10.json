@@ -1,0 +1,39 @@
+{
+ "total": 315,
+ "tables": [
+  "coupons",
+  "content_revisions",
+  "content_nodes",
+  "media_assets",
+  "quizzes",
+  "quiz_questions",
+  "quiz_options",
+  "orders",
+  "enrollments",
+  "coupon_redemptions",
+  "payments",
+  "content_revision_attachments",
+  "courses",
+  "course_teachers"
+ ],
+ "forbiddenCount": 48,
+ "forbiddenSample": [
+  {
+   "table": "orders",
+   "action": "ORDER_CREATED",
+   "actor": "QA Video"
+  },
+  {
+   "table": "enrollments",
+   "action": "ORDER_CREATED",
+   "actor": "QA Video"
+  },
+  {
+   "table": "coupon_redemptions",
+   "action": "ORDER_CREATED",
+   "actor": "QA Video"
+  }
+ ],
+ "actorsPresent": true,
+ "ui": "My courses\n/\nQA Paid Course mx8svc9q9ds7\nQA Paid Course mx8svc9q9ds7\nPUBLISHED\nPreview as student\nOverview\nContent\nDetails\nStudents\nMedia library\nDeleted items\nTeam\nPricing and coupons\nHistory\nSettings\nPerson\nAll\nNusrat Jahan\nWhat\nAll\nCourse\nOutline\nLesson content\nTeam\nCoupons\nQuiz settings\nQuiz questions\nFiles\nEnrollments\nOrders\nReviews\nFrom\nCoupon created\nNusrat Jahan · 4 Dec 2026, 18:13\nLesson draft saved\nNusrat Jahan · 4 Dec 2026, 18:11\nItem added\nNusrat Jahan · 4 Dec 2026, 18:11\nFiles · changed\nDatabase console (root@localhost) · 4 Dec 2026, 18:11\ncreated_at\n2026-12-04 12:09:04.612000\n→\n2026-12-03 11:11:17.000000\nFiles · changed\nSystem · 4 Dec 2026, 18:10\nstatus\nPROCESSING\n→\nFAILED\nerror_message\nQA TRANSCODE FAILED\nFiles · changed\nDatabase console (root@localhost) · 4 Dec 2026, 18:10\n"
+}

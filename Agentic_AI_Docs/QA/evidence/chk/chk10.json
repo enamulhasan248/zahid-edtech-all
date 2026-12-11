@@ -1,0 +1,8 @@
+{
+ "status": 409,
+ "body": {
+  "code": "PRICE_MISMATCH",
+  "message": "the course price changed, reload the page",
+  "requestId": "f39c0f37-9823-407e-9ba9-3eab82c256a0"
+ }
+}

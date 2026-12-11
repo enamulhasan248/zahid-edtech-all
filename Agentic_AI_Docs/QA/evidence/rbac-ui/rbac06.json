@@ -1,0 +1,20 @@
+{
+ "student": {
+  "/en/account": "(none)",
+  "/en/courses/spoken-english-foundations": "(none)",
+  "/en/learn/spoken-english-foundations": "(none)",
+  "/en/courses/python-for-beginners/preview/01a2381c-9800-757f-827a-89515f7a8061": "(none)"
+ },
+ "teacher": {
+  "/en/account": "(none)",
+  "/en/courses/spoken-english-foundations": "Preview mode — your progress and quiz attempts are not counted. | Back to Studio",
+  "/en/learn/spoken-english-foundations": "Preview mode — your progress and quiz attempts are not counted. | Back to Studio",
+  "/en/courses/python-for-beginners/preview/01a2381c-9800-757f-827a-89515f7a8061": "(none)"
+ },
+ "admin": {
+  "/en/account": "(none)",
+  "/en/courses/spoken-english-foundations": "Preview mode — your progress and quiz attempts are not counted. | Back to Admin console",
+  "/en/learn/spoken-english-foundations": "Preview mode — your progress and quiz attempts are not counted. | Back to Admin console",
+  "/en/courses/python-for-beginners/preview/01a2381c-9800-757f-827a-89515f7a8061": "(none)"
+ }
+}

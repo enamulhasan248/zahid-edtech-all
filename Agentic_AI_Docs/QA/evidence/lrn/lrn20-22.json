@@ -1,0 +1,19 @@
+{
+ "complete": 200,
+ "refund": [
+  201,
+  "COMPLETED"
+ ],
+ "apiNode": "NOT_ENROLLED",
+ "myLearning": "My learning\nOrders\nProfile\nMy learning\nREVOKED\nQA Other Course mx8svc9q9ds7\nNJ\nNusrat Jahan\n\nYour access to this course ended (the order was refunded or access was removed).\n\nView orders →",
+ "player": "Your access to this course has ended.\nView orders",
+ "grant": [
+  201,
+  "ACTIVE/MANUAL_GRANT"
+ ],
+ "grantNode": 200,
+ "revoke": [
+  200,
+  "NOT_ENROLLED"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "before404": false,
+ "remove": 200,
+ "apiImmediately": 404,
+ "uiAfterNextAction404": false,
+ "url": "http://localhost:3000/en/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0/details",
+ "reAdd": 201
+}

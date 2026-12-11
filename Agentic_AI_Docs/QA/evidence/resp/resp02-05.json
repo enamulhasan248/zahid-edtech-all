@@ -1,0 +1,27 @@
+{
+ "599 /en/courses": false,
+ "599 /en/admin/orders": false,
+ "599 /en/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0": false,
+ "600 /en/courses": false,
+ "600 /en/admin/orders": false,
+ "600 /en/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0": false,
+ "999 /en/courses": false,
+ "999 /en/admin/orders": false,
+ "999 /en/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0": false,
+ "1000 /en/courses": false,
+ "1000 /en/admin/orders": false,
+ "1000 /en/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0": false,
+ "adminTablePhone": {
+  "tableW": 0,
+  "wrapperOverflowX": "auto",
+  "pageHScroll": false
+ },
+ "studioNavPhone": {
+  "w": 390,
+  "h": 43.5
+ },
+ "zoom200 /en": false,
+ "zoom200 /en/courses/spoken-english-foundations": false,
+ "zoom200 /en/account": false,
+ "zoom200 /en/checkout/qa-other-renamed-mx8vfxs9ibm3": false
+}

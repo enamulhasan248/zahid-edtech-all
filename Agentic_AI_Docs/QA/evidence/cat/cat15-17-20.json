@@ -1,0 +1,34 @@
+{
+ "rename": 200,
+ "oldSlug": {
+  "url": "http://localhost:3000/en/courses/qa-other-renamed-mx8v8754qm6r",
+  "is404": false
+ },
+ "unpub-visitor": {
+  "is404": true,
+  "notOnSale": false,
+  "cont": false,
+  "buy": false
+ },
+ "unpub-nonEnrolled": {
+  "is404": true,
+  "notOnSale": false,
+  "cont": false,
+  "buy": false
+ },
+ "unpub-enrolled": {
+  "is404": false,
+  "notOnSale": false,
+  "cont": true,
+  "buy": false
+ },
+ "unpub-ca": {
+  "is404": false,
+  "notOnSale": false,
+  "cont": false,
+  "buy": false
+ },
+ "draftVisitor404": true,
+ "previewUnpub404": false,
+ "previewUnpubApi": 403
+}

@@ -1,0 +1,6 @@
+{
+ "resumePrompt": null,
+ "hostDown": "Chapter 1\n\nVIDEO lesson\n\nVIDEO caption\n\nPrevious\nMark as complete\nNext",
+ "processingApi": "MEDIA_NOT_READY",
+ "processingUi": "Chapter 1\n\nVIDEO lesson\nPROCESSING\n\nThis video is still processing. Try again in a few minutes.\n\nCheck again\n\nVIDEO caption\n\nPrevious\nMark as complete\nNext"
+}

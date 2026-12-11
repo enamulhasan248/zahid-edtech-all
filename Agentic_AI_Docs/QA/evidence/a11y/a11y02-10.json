@@ -1,0 +1,30 @@
+{
+ "firstTab": "Skip to content",
+ "focusRings": [
+  "A:solid 2px rgb(32, 30, 29)|none",
+  "A:solid 2px rgb(32, 30, 29)|none",
+  "A:solid 2px rgb(32, 30, 29)|none",
+  "INPUT:solid 2px rgb(32, 30, 29)|none",
+  "A:solid 2px rgb(32, 30, 29)|none",
+  "A:solid 3px rgb(32, 30, 29)|none",
+  "BUTTON:solid 3px rgb(32, 30, 29)|none",
+  "SELECT:solid 2px rgb(32, 30, 29)|none",
+  "SELECT:solid 2px rgb(32, 30, 29)|none",
+  "SELECT:solid 2px rgb(32, 30, 29)|none",
+  "SELECT:solid 2px rgb(32, 30, 29)|none",
+  "A:solid 2px rgb(32, 30, 29)|none"
+ ],
+ "menuOpen": "true",
+ "menuAfterEsc": "false",
+ "focusBack": "Account menu",
+ "formError": {
+  "invalid": "true",
+  "describedby": "_R_5n5esndl5rd9etb_-err _R_5n5esndl5rd9etb_-hint",
+  "text": "This password is too common. Choose another one."
+ },
+ "thumbAlts": [
+  ""
+ ],
+ "reducedMotionAnimations": 0,
+ "skipLink": 1
+}

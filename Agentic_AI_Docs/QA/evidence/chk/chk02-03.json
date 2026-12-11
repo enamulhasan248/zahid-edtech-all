@@ -1,0 +1,16 @@
+{
+ "manual": "Confirming your payment…\n\nThis usually takes a few seconds. Please keep this page open.",
+ "enrolledAfterManual": "",
+ "Fail": {
+  "redirect": "http://localhost:3000/en/checkout/result?order=01a240d3-4986-75e9-bd76-c66c268f7ec6",
+  "text": "Payment failed\n\nThe bank did not approve this payment. No money was taken.\n\nTry again\nBack to course",
+  "retry": 1,
+  "orderStatus": "PENDING"
+ },
+ "Cancel": {
+  "redirect": "http://localhost:3000/en/checkout/result?order=01a240d3-4986-75e9-bd76-c66c268f7ec6",
+  "text": "Payment cancelled\n\nYou cancelled the payment. Your order is saved for a short time.\n\nResume payment\nBack to course",
+  "retry": 0,
+  "orderStatus": "PENDING"
+ }
+}

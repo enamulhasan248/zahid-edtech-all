@@ -1,0 +1,128 @@
+{
+ "W1-01 home en": {
+  "hScroll": false
+ },
+ "W1-01 home bn": {
+  "hScroll": false
+ },
+ "W1-02 catalog en": {
+  "hScroll": false
+ },
+ "W1-02 catalog bn": {
+  "hScroll": false
+ },
+ "W1-04 course en": {
+  "hScroll": false
+ },
+ "W1-04 course bn": {
+  "hScroll": false
+ },
+ "W1-08 register en": {
+  "hScroll": false
+ },
+ "W1-08 register bn": {
+  "hScroll": false
+ },
+ "W1-11 login en": {
+  "hScroll": false
+ },
+ "W1-11 login bn": {
+  "hScroll": false
+ },
+ "W1-18 checkout en": {
+  "hScroll": false
+ },
+ "W1-18 checkout bn": {
+  "hScroll": false
+ },
+ "W1-20 result en": {
+  "hScroll": false
+ },
+ "W1-20 result bn": {
+  "hScroll": false
+ },
+ "W1-21 my learning en": {
+  "hScroll": false
+ },
+ "W1-21 my learning bn": {
+  "hScroll": false
+ },
+ "W1-23 player en": {
+  "hScroll": false
+ },
+ "W1-23 player bn": {
+  "hScroll": false
+ },
+ "W1-25 quiz en": {
+  "hScroll": false
+ },
+ "W1-25 quiz bn": {
+  "hScroll": false
+ },
+ "W2-07 content en": {
+  "hScroll": false
+ },
+ "W2-07 content bn": {
+  "hScroll": false
+ },
+ "W2-08 lesson editor en": {
+  "hScroll": false
+ },
+ "W2-08 lesson editor bn": {
+  "hScroll": false
+ },
+ "W2-11 quiz builder en": {
+  "hScroll": false
+ },
+ "W2-11 quiz builder bn": {
+  "hScroll": false
+ },
+ "W3-01 admin dash en": {
+  "hScroll": false
+ },
+ "W3-01 admin dash bn": {
+  "hScroll": false
+ },
+ "W3-03 users en": {
+  "hScroll": false
+ },
+ "W3-03 users bn": {
+  "hScroll": false
+ },
+ "W3-04 create teacher en": {
+  "hScroll": false
+ },
+ "W3-04 create teacher bn": {
+  "hScroll": false
+ },
+ "W3-10 orders en": {
+  "hScroll": false
+ },
+ "W3-10 orders bn": {
+  "hScroll": false
+ },
+ "W3-11 order detail en": {
+  "hScroll": false
+ },
+ "W3-11 order detail bn": {
+  "hScroll": false
+ },
+ "W3-12 payments en": {
+  "hScroll": false
+ },
+ "W3-12 payments bn": {
+  "hScroll": false
+ },
+ "W3-18 refunds en": {
+  "hScroll": false
+ },
+ "W3-18 refunds bn": {
+  "hScroll": false
+ },
+ "W3-19 analytics en": {
+  "hScroll": false
+ },
+ "W3-19 analytics bn": {
+  "hScroll": false
+ }
+}

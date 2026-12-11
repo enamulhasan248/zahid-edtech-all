@@ -1,0 +1,9 @@
+{
+ "wrong": "INVALID_CREDENTIALS",
+ "ok": 200,
+ "otherRefresh": [
+  401,
+  "SESSION_REVOKED"
+ ],
+ "current": 200
+}

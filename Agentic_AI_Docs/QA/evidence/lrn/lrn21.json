@@ -1,0 +1,12 @@
+{
+ "publishNew": 200,
+ "republish": 200,
+ "result": {
+  "treeBefore": 2,
+  "treeAfter": 3,
+  "newVisible": true,
+  "newNodeApi": 200,
+  "lesson1Title": "Lesson 1 — CHANGED after unpublish"
+ },
+ "ui": "Chapter 1\n\nLesson 1 — CHANGED after unpublish\n\nCHANGED body after unpublish.\n\nMark as complete\nNext"
+}

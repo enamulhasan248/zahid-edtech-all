@@ -1,0 +1,39 @@
+{
+ "docx": "create ok, s3 204, complete 200",
+ "zip": "create ok, s3 204, complete 200",
+ "xlsx": "create ok, s3 204, complete 200",
+ "csv": "create ok, s3 204, complete 200",
+ "exe": "422 VALIDATION_FAILED {\"mimeType\":\"FILE_TYPE\"}",
+ "exeAsPdf": "create ok, s3 204, complete 200",
+ "txt": "create ok, s3 204, complete 200",
+ "tooLarge": "422 VALIDATION_FAILED {\"sizeBytes\":\"FILE_TOO_LARGE\"}",
+ "library": {
+  "count": 11,
+  "sample": [
+   "id",
+   "courseId",
+   "kind",
+   "provider",
+   "originalFilename",
+   "mimeType",
+   "sizeBytes",
+   "status",
+   "durationSeconds",
+   "pageCount",
+   "errorMessage",
+   "createdAt",
+   "usedBy"
+  ]
+ },
+ "deleteUsed": "409 MEDIA_IN_USE",
+ "deleteUnused": 204,
+ "avatar": {
+  "png": 200,
+  "pdf": "422 VALIDATION_FAILED {\"mimeType\":\"FILE_TYPE\"}"
+ },
+ "profile": {
+  "headline": "QA headline for Tanvir",
+  "avatarUrl": "http://localhost:4000/api/v1/media/01a240f5-51d2-7117-af0d-25ea28d4e6d0/public"
+ },
+ "cat25PublicRedirect": 302
+}

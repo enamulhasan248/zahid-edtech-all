@@ -1,0 +1,16 @@
+{
+ "publishNoLessons": "422 COURSE_HAS_NO_PUBLISHED_LESSONS",
+ "publish": 200,
+ "before": {
+  "catalog": true,
+  "search": true
+ },
+ "unpublish": 200,
+ "after": {
+  "catalog": false,
+  "search": false
+ },
+ "deleteWithEnrollments": "409 COURSE_HAS_ACTIVE_ENROLLMENTS",
+ "deleteEmpty": 204,
+ "deletedGone": 404
+}

@@ -1,0 +1,49 @@
+{
+ "links": {
+  "student /en/learn/qa-other-renamed-mx8vfxs9ibm3": 6,
+  "student /en/verify": 91,
+  "student /en/account/orders/x": 3,
+  "student /en/reset": 4,
+  "teacher /en/learn/qa-free-mx8svc9q9ds7": 1,
+  "student /en/learn/qa-paid-mx8svc9q9ds7": 7,
+  "student /en/learn/qa-free-mx8svc9q9ds7": 3,
+  "admin /en/admin/payments": 2,
+  "student /bn/learn/qa-bangla-mx8svc9q9ds7": 1,
+  "student /bn/verify": 10,
+  "teacher /en/login": 2,
+  "student /bn/account/orders/x": 4,
+  "student /bn/learn/journey-660b7c": 1,
+  "student /bn/login": 3,
+  "student /bn/learn/course-bf0d82": 1,
+  "student /en/learn/ui-test-mx6xu0h3": 1,
+  "teacher /bn/login": 1,
+  "student /bn/learn/spoken-english-foundations": 2,
+  "student /en/learn/spoken-english-foundations": 2,
+  "student /en/learn/digital-marketing-basics": 1,
+  "student /en/learn/python-for-beginners": 2,
+  "student /bn/learn/course-357db9": 1,
+  "student /bn/learn/course": 1,
+  "student /bn/learn/journey-3f17b4": 1,
+  "student /bn/learn/journey-5963a4": 1,
+  "student /bn/learn/course-8d21e7": 1
+ },
+ "higherLinksToLowerRoles": [],
+ "bnSamples": [
+  {
+   "subject": "Shikhi: রসিদ ORD-2026-000032",
+   "textStart": "প্রিয় আয়েশা রহমান কিউএ,\n\nআপনার পেমেন্ট সফল হয়েছে। ধন্যবাদ!\nঅর্ডার: ORD-2026-000032\nকোর্স: কিউএ বাংলা কোর্স mx8svc9q9ds7\nপরিমাণ: ৳ 800.00\nসময়: ৪/১২/২০২৬, ৫:৪",
+   "htmlHasBn": true,
+   "lang": "bn"
+  },
+  {
+   "subject": "Shikhi: আপনার ইমেইল যাচাই করুন",
+   "textStart": "প্রিয় QA Buyer,\n\nকোর্স কেনার আগে আপনার ইমেইল ঠিকানা যাচাই করুন। লিংকটি ২৪ ঘণ্টা কাজ করবে।\n\nইমেইল যাচাই করুন: https://shikhi-edtech-frontend-3myc.vercel.app/bn/",
+   "htmlHasBn": true,
+   "lang": "bn"
+  }
+ ],
+ "hosts": {
+  "shikhi-edtech-frontend-3myc.vercel.app": 60,
+  "localhost:3000": 93
+ }
+}

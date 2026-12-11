@@ -1,0 +1,12 @@
+{
+ "en": {
+  "teacherWord": false,
+  "selects": 0,
+  "text": "Welcome back\nEmail\nPassword\nShow password\nForgot password?\nLog in\n\nNew here? Sign up"
+ },
+ "bn": {
+  "teacherWord": false,
+  "selects": 0,
+  "text": "আবার স্বাগতম\nইমেইল\nপাসওয়ার্ড\nপাসওয়ার্ড দেখান\nপাসওয়ার্ড ভুলে গেছেন?\nলগ ইন\n\nনতুন? সাইন আপ"
+ }
+}

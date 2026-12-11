@@ -1,0 +1,38 @@
+{
+ "valid": {
+  "lessonInChapter": 201,
+  "quizInSection": 201,
+  "lessonInSub": 201
+ },
+ "invalid": {
+  "lessonAtRoot": "422 INVALID_TREE",
+  "sectionAtRoot": "422 INVALID_TREE",
+  "underLesson": "422 INVALID_TREE",
+  "sectionInSub": "422 INVALID_TREE",
+  "chapterInSection": "422 INVALID_TREE"
+ },
+ "moveChapterIntoSection": "422 INVALID_TREE",
+ "reorder": 200,
+ "conflict": "409 SORT_KEY_CONFLICT",
+ "unpublishChapter": 200,
+ "visibility": {
+  "before": true,
+  "after": false
+ },
+ "delete": {
+  "status": 200,
+  "body": {
+   "deleteBatchId": "01a240f5-3d7e-7130-bd6f-e6aead12e52b",
+   "count": 4
+  }
+ },
+ "restore": {
+  "req1": 201,
+  "req2": "409 DUPLICATE",
+  "nonRoot": "409 NOT_BATCH_ROOT",
+  "listHasRequest": true,
+  "adminSees": true
+ },
+ "courseId": "01a240f5-37e9-7348-a515-416e9c8841a2",
+ "sectionId": "01a240f5-3883-716a-a375-c1efe8d70b67"
+}

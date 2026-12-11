@@ -1,0 +1,28 @@
+{
+ "dashboard": "Hello, Rafiq\n\nHere is what needs you today.\n\nCreate course\nMY COURSES\n4\nTOTAL STUDENTS\n6\nPUBLISHED\n3\nMy courses\nS\nEN\nPUBLISHED\nSpoken English Foundations\n3 students\nEdited 4 Dec 2026\nU\nEN\nPUBLISHED\nCOURSE ADMIN\nUI Test mx6xu0h3\n1 student\nEdited 3 Dec 2026\nW\nEN\nDRAFT\nCOURSE ADMIN\nWeb Design with HTML & CSS\n0 students\nEdited 3 Dec 2026\nP\nEN\nPUBLISHED\nCOURSE ADMIN\nPython for Beginners\n2 students\nEdited 3 Dec 2026\nNeeds attention\n“Web Design with HTML & CSS” is not published yet\nDRAFT\nRecent activity\nSystem · Enrollments · added · UI Test mx6xu0h3\n3 Dec 2026, 09:22\nSystem · Orders · changed · UI T",
+ "apiCourses": [
+  "Spoken English Foundations:PUBLISHED:TEACHER:3",
+  "UI Test mx6xu0h3:PUBLISHED:COURSE_ADMIN:1",
+  "Web Design with HTML & CSS:DRAFT:COURSE_ADMIN:0",
+  "Python for Beginners:PUBLISHED:COURSE_ADMIN:2"
+ ],
+ "myCourses": "My courses\nCreate course\nSearch\nStatus\nAll\nDraft\nPublished\nUnpublished\nMy role\nAll\nCourse admin\nTeacher\nCOURSE\tLANGUAGE\tSTATUS\tMY ROLE\tSTUDENTS\tLAST EDITED\nSpoken English Foundations\tEnglish\tPUBLISHED\tTeacher\t3\t4 Dec 2026\nUI Test mx6xu0h3\tEnglish\tPUBLISHED\tCourse admin\t1\t3 Dec 2026\nWeb Design with HTML & CSS\tEnglish\tDRAFT\tCourse admin\t0\t3 Dec 2026\nPython for Beginners\tEnglish\tPUBLISHED\tCourse admin\t2\t3 Dec 2026",
+ "students": "My courses\n/\nSpoken English Foundations\nSpoken English Foundations\nPUBLISHED\nPreview as student\nOverview\nContent\nDetails\nStudents\nMedia library\nDeleted items\nENROLLED\n3\nAVERAGE PROGRESS\n14.3%\nFINISHED\n0\nSearch students\nSTUDENT\tENROLLED\tPROGRESS\tLAST ACTIVITY\tFINISHED\n\nMA\nMahfuz Alam\n\t3 Dec 2026\t\n0% · 0/7\n\t—\t—\n\nFA\nFarhana Akter\n\t3 Dec 2026\t\n0% · 0/7\n\t—\t—\n\nAR\nAyesha Rahman\n\t3 Dec 2026\t\n43% · 3/7\n\t4 Dec 2026\t—",
+ "studentsEmails": false,
+ "earnings": "Earnings\n\nPayouts are made manually by the platform.\n\nEARNED\nBDT 0\nPAID OUT\nBDT 0\nBALANCE\nBDT 0\nPer course\n\nNo revenue share has been set for you yet.\n\nPayout history\n\nNo payouts yet.\n\nRecent entries\n\nNo sales yet.",
+ "otherEarnings": "404 NOT_FOUND",
+ "guide-en": "Upload and encoding guide\nTYPE\tFORMATS\tMAX SIZE\nVideo\tMP4, WebM, MOV\t2 GB\nPDF\tPDF\t50 MB\nImage\tJPG, PNG, WebP\t10 MB\nFile\tPDF, ZIP, TXT, CSV, DOCX, XLSX, PPTX\t100 MB\nRecommended video\n\nH.264 MP4, 1080p, 30 fps, under 45 minutes per lesson. Processing takes about as long as the video.\n\nPDF and image ti",
+ "guide-bn": "আপলোড ও এনকোডিং গাইড\nধরন\tফরম্যাট\tসর্বোচ্চ আকার\nভিডিও\tMP4, WebM, MOV\t2 GB\nপিডিএফ\tPDF\t50 MB\nছবি\tJPG, PNG, WebP\t10 MB\nফাইল\tPDF, ZIP, TXT, CSV, DOCX, XLSX, PPTX\t100 MB\nপ্রস্তাবিত ভিডিও\n\nH.264 MP4, 1080p, 30 fps, প্রতি পাঠ ৪৫ মিনিটের কম। প্রস্তুত হতে ভিডিওর দৈর্ঘ্যের মতো সময় লাগে।\n\nপিডিএফ ও ছবির টিপস\n\nপ",
+ "badgeOnEnglish": "TEACHER",
+ "badgeOnPython": "COURSE ADMIN",
+ "switcherOptions": [
+  "Course: all courses",
+  "Spoken English Foundations",
+  "UI Test mx6xu0h3",
+  "Web Design with HTML & CSS",
+  "Python for Beginners"
+ ],
+ "enrollFree": 201,
+ "myLearning": true,
+ "teacherProgressRows": "0"
+}

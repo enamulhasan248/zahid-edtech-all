@@ -1,0 +1,5 @@
+{
+ "empty": "My learning\nOrders\nProfile\nOrders\nStatus\nAll statuses\nPending\nPaid\nExpired\nCancelled\nPartially refunded\nRefunded\nNo orders yet\n\nWhen you buy a course it will show here.\n\nBrowse courses",
+ "withPending": "My learning / Orders / Profile / Orders / Status / All statuses / Pending / Paid / Expired / Cancelled / Partially refunded / Refunded / Orders / ORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t / ORD-2026-000028\t4 Dec 2026\tQA Paid Course mx8svc9q9ds7\tBDT 1,000\tPENDING\t—\tResume payment",
+ "filterRefunded": "My learning / Orders / Profile / Orders / Status / All statuses / Pending / Paid / Expired / Cancelled / Partially refunded / Refunded / Nothing here yet / When there is something to show, it will appear here."
+}

@@ -1,0 +1,14 @@
+{
+ "390-visitor": {
+  "buyInViewportAfterScroll": true
+ },
+ "390-enrolled": {
+  "buyInViewportAfterScroll": false
+ },
+ "768-visitor": {
+  "buyInViewportAfterScroll": true
+ },
+ "768-enrolled": {
+  "buyInViewportAfterScroll": false
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "W1-01 home en": {
+  "hScroll": false,
+  "smallTargets": 21,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:Menu",
+   "a:QA Other Course mx8s",
+   "a:QA Tree mx8xxebz91ag"
+  ]
+ },
+ "W1-01 home bn": {
+  "hScroll": false,
+  "smallTargets": 21,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:মেনু",
+   "a:QA Other Course mx8s",
+   "a:QA Tree mx8xxebz91ag"
+  ]
+ },
+ "W1-02 catalog en": {
+  "hScroll": false,
+  "smallTargets": 27,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:Menu",
+   "button:Filters",
+   "select:Newest\nPrice: low to"
+  ]
+ },
+ "W1-02 catalog bn": {
+  "hScroll": false,
+  "smallTargets": 27,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:মেনু",
+   "button:ফিল্টার",
+   "select:নতুন আগে\nমূল্য: কম থ"
+  ]
+ },
+ "W1-04 course en": {
+  "hScroll": false,
+  "smallTargets": 26,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:Menu",
+   "a:Courses",
+   "a:★★★★★\n4.5 average · "
+  ]
+ },
+ "W1-04 course bn": {
+  "hScroll": false,
+  "smallTargets": 27,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:মেনু",
+   "a:কোর্স",
+   "a:★★★★★\nগড় 4.5 · 2টি "
+  ]
+ },
+ "W1-08 register en": {
+  "hScroll": false,
+  "smallTargets": 7,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "input:",
+   "a:Terms",
+   "a:Privacy policy"
+  ]
+ },
+ "W1-08 register bn": {
+  "hScroll": false,
+  "smallTargets": 7,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "input:",
+   "a:শর্তাবলি",
+   "a:গোপনীয়তা নীতি"
+  ]
+ },
+ "W1-11 login en": {
+  "hScroll": false,
+  "smallTargets": 6,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "input:",
+   "a:Forgot password?",
+   "a:Sign up"
+  ]
+ },
+ "W1-11 login bn": {
+  "hScroll": false,
+  "smallTargets": 6,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "input:",
+   "a:পাসওয়ার্ড ভুলে গেছে",
+   "a:সাইন আপ"
+  ]
+ },
+ "W1-18 checkout en": {
+  "hScroll": false,
+  "smallTargets": 20,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:Menu",
+   "a:Courses"
+  ]
+ },
+ "W1-18 checkout bn": {
+  "hScroll": false,
+  "smallTargets": 20,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:মেনু",
+   "a:কোর্স"
+  ]
+ },
+ "W1-20 result en": {
+  "hScroll": false,
+  "smallTargets": 15,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:Menu",
+   "a:About"
+  ]
+ },
+ "W1-20 result bn": {
+  "hScroll": false,
+  "smallTargets": 15,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:মেনু",
+   "a:আমাদের সম্পর্কে"
+  ]
+ },
+ "W1-21 my learning en": {
+  "hScroll": false,
+  "smallTargets": 19,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:Menu",
+   "a:Spoken English Found"
+  ]
+ },
+ "W1-21 my learning bn": {
+  "hScroll": false,
+  "smallTargets": 19,
+  "smallSample": [
+   "a:S\nShikhi",
+   "a:EN",
+   "a:বাংলা",
+   "button:AR",
+   "button:মেনু",
+   "a:Spoken English Found"
+  ]
+ },
+ "W1-23 player en": {
+  "hScroll": false,
+  "smallTargets": 1,
+  "smallSample": [
+   "a:"
+  ]
+ },
+ "W1-23 player bn": {
+  "hScroll": false,
+  "smallTargets": 1,
+  "smallSample": [
+   "a:"
+  ]
+ },
+ "W1-25 quiz en": {
+  "hScroll": false,
+  "smallTargets": 2,
+  "smallSample": [
+   "a:Back to Studio",
+   "a:"
+  ]
+ },
+ "W1-25 quiz bn": {
+  "hScroll": false,
+  "smallTargets": 2,
+  "smallSample": [
+   "a:স্টুডিওতে ফিরুন",
+   "a:"
+  ]
+ },
+ "W2-07 content en": {
+  "hScroll": false,
+  "smallTargets": 105,
+  "smallSample": [
+   "a:Dashboard",
+   "a:My courses",
+   "a:Earnings",
+   "a:Upload guide",
+   "a:Account",
+   "a:Student view"
+  ]
+ },
+ "W2-07 content bn": {
+  "hScroll": false,
+  "smallTargets": 105,
+  "smallSample": [
+   "a:ড্যাশবোর্ড",
+   "a:আমার কোর্স",
+   "a:আয়",
+   "a:আপলোড গাইড",
+   "a:অ্যাকাউন্ট",
+   "a:শিক্ষার্থী ভিউ"
+  ]
+ },
+ "W2-08 lesson editor en": {
+  "hScroll": false,
+  "smallTargets": 38,
+  "smallSample": [
+   "a:Dashboard",
+   "a:My courses",
+   "a:Earnings",
+   "a:Upload guide",
+   "a:Account",
+   "a:Student view"
+  ]
+ },
+ "W2-08 lesson editor bn": {
+  "hScroll": false,
+  "smallTargets": 38,
+  "smallSample": [
+   "a:ড্যাশবোর্ড",
+   "a:আমার কোর্স",
+   "a:আয়",
+   "a:আপলোড গাইড",
+   "a:অ্যাকাউন্ট",
+   "a:শিক্ষার্থী ভিউ"
+  ]
+ },
+ "W2-11 quiz builder en": {
+  "hScroll": false,
+  "smallTargets": 37,
+  "smallSample": [
+   "a:Dashboard",
+   "a:My courses",
+   "a:Earnings",
+   "a:Upload guide",
+   "a:Account",
+   "a:Student view"
+  ]
+ },
+ "W2-11 quiz builder bn": {
+  "hScroll": false,
+  "smallTargets": 37,
+  "smallSample": [
+   "a:ড্যাশবোর্ড",
+   "a:আমার কোর্স",
+   "a:আয়",
+   "a:আপলোড গাইড",
+   "a:অ্যাকাউন্ট",
+   "a:শিক্ষার্থী ভিউ"
+  ]
+ },
+ "W3-01 admin dash en": {
+  "hScroll": false,
+  "smallTargets": 9,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:Payments under revie",
+   "a:Stuck payments\n12"
+  ]
+ },
+ "W3-01 admin dash bn": {
+  "hScroll": false,
+  "smallTargets": 9,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:পর্যালোচনাধীন পেমেন্",
+   "a:আটকে থাকা পেমেন্ট\n12"
+  ]
+ },
+ "W3-03 users en": {
+  "hScroll": false,
+  "smallTargets": 27,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "select:All\nActive\nSuspended",
+   "a:QA Sec"
+  ]
+ },
+ "W3-03 users bn": {
+  "hScroll": false,
+  "smallTargets": 27,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "select:সব\nসক্রিয়\nসাময়িক ব",
+   "a:QA Sec"
+  ]
+ },
+ "W3-04 create teacher en": {
+  "hScroll": false,
+  "smallTargets": 5,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "button:"
+  ]
+ },
+ "W3-04 create teacher bn": {
+  "hScroll": false,
+  "smallTargets": 5,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "button:"
+  ]
+ },
+ "W3-10 orders en": {
+  "hScroll": false,
+  "smallTargets": 26,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:ORD-2026-000050",
+   "a:ORD-2026-000049"
+  ]
+ },
+ "W3-10 orders bn": {
+  "hScroll": false,
+  "smallTargets": 26,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:ORD-2026-000050",
+   "a:ORD-2026-000049"
+  ]
+ },
+ "W3-11 order detail en": {
+  "hScroll": false,
+  "smallTargets": 7,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:Ayesha Rahman · ayes",
+   "button:"
+  ]
+ },
+ "W3-11 order detail bn": {
+  "hScroll": false,
+  "smallTargets": 7,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "a:Ayesha Rahman · ayes",
+   "button:"
+  ]
+ },
+ "W3-12 payments en": {
+  "hScroll": false,
+  "smallTargets": 14,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "button:Needs review",
+   "button:Duplicates"
+  ]
+ },
+ "W3-12 payments bn": {
+  "hScroll": false,
+  "smallTargets": 14,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "button:পর্যালোচনা দরকার",
+   "button:ডুপ্লিকেট"
+  ]
+ },
+ "W3-18 refunds en": {
+  "hScroll": false,
+  "smallTargets": 14,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "select:All\nRequested\nProces",
+   "a:ORD-2026-000050"
+  ]
+ },
+ "W3-18 refunds bn": {
+  "hScroll": false,
+  "smallTargets": 14,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC",
+   "select:সব\nঅনুরোধ করা হয়েছে",
+   "a:ORD-2026-000050"
+  ]
+ },
+ "W3-19 analytics en": {
+  "hScroll": false,
+  "smallTargets": 4,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC"
+  ]
+ },
+ "W3-19 analytics bn": {
+  "hScroll": false,
+  "smallTargets": 4,
+  "smallSample": [
+   "a:14",
+   "a:EN",
+   "a:বাংলা",
+   "a:IC"
+  ]
+ }
+}

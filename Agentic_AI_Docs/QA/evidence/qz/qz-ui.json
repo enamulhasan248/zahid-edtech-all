@@ -1,0 +1,46 @@
+{
+ "intro": "Chapter 1\n\nQZ mx8xt1mzssxk\nQUESTIONS\n3\nATTEMPTS USED\n0 of 3\nBEST SCORE\n—\nPASS MARK\n60%\nStart\nSkip for now\nPrevious\nNext",
+ "skipHref": "/en/learn/qa-paid-mx8svc9q9ds7/01a2407d-da42-75ec-b788-6dbbd7b779af",
+ "q1": {
+  "text": "Chapter 1\n\nAutosaved ✓\nQUESTION 1 OF 3 · CHOOSE ONE\n\nSINGLE_CHOICE prompt\n\nWrong\nRight\nPrevious\nSave and exit\nNext\nPrevious\nNext",
+  "radios": 2,
+  "dots": 3
+ },
+ "q2": {
+  "checkboxes": 3,
+  "text": "Chapter 1\n\nAutosaved ✓\nQUESTION 2 OF 3 · CHOOSE ALL THAT APPLY\n\nMULTIPLE_CHOICE prompt\n\nC\nA\nB\nPrevious\nSave and exit\nNext\nPrevious\nNext"
+ },
+ "afterReload": "Chapter 1\n\nQZ mx8xt1mzssxk\nQUESTIONS\n3\nATTEMPTS USED\n1 of 3\nBEST SCORE\n—\nPASS MARK\n60%\nYou have an unfinished attempt.\nResume attempt\nSkip for now\nPrevious\nNext",
+ "restoredRight": true,
+ "leaveDialog": null,
+ "leftTo": "http://localhost:3000/en/studio/courses/01a24073-c9ca-71f9-9867-5a470e229dab",
+ "offline": "Connection lost. Your answers are kept on this page and will be saved when you are back online.",
+ "submitUnanswered": "Chapter 1\n\nYour result\n0%\n0%\nNOT PASSED (PASS MARK 60%)\nReview\nQUESTION 1\nSINGLE_CHOICE prompt\nYOUR ANSWER: WRONG\nCORRECT: RIGHT\n\nBecause SINGLE_CHOICE\n\nQUESTION 2\nMULTIPLE_CHOICE prompt\nYOUR ANSWER: —\nCORRECT: A, B\n\nBecause MULTIPLE_CHOICE\n\nQUESTION 3\nTRUE_FALSE prompt\nYOUR ANSWER: —\nCORRECT: TRUE\n\nBecause TRUE_FALSE\n\nRetry\nContinue to next lesson\nPrevious\nNext",
+ "result": "Chapter 1\n\nYour result\n0%\n0%\nNOT PASSED (PASS MARK 60%)\nReview\nQUESTION 1\nSINGLE_CHOICE prompt\nYOUR ANSWER: WRONG\nCORRECT: RIGHT\n\nBecause SINGLE_CHOICE\n\nQUESTION 2\nMULTIPLE_CHOICE prompt\nYOUR ANSWER: —\nCORRECT: A, B\n\nBecause MULTIPLE_CHOICE\n\nQUESTION 3\nTRUE_FALSE prompt\nYOUR ANSWER: —\nCORRECT: TRUE\n\nBecause TRUE_FALSE\n\nRetry\nContinue to next lesson\nPrevious\nNext",
+ "buttons": [
+  "Course outline",
+  "Retry",
+  ""
+ ],
+ "links": [
+  "Skip to content",
+  "Back to Studio",
+  "Course page",
+  "Lesson 1 — text",
+  "PDF lesson",
+  "IMAGE lesson",
+  "VIDEO lesson",
+  "Text lesson with FILE attachment",
+  "QZ mx8xobl1948y",
+  "QZ mx8xoqcxirnv",
+  "QZ mx8xt1mzssxk",
+  "Q_LIM",
+  "Q_OPEN",
+  "QZ mx8xj5kci3x0",
+  "QZ mx8xj70d6hu4",
+  "QZ mx8xj95rfcsw",
+  "Continue to next lesson",
+  "Previous",
+  "Next"
+ ]
+}

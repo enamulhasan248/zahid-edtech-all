@@ -1,0 +1,27 @@
+{
+ "codes": [
+  "INVALID_CREDENTIALS",
+  "INVALID_CREDENTIALS",
+  "INVALID_CREDENTIALS",
+  "INVALID_CREDENTIALS",
+  "ACCOUNT_LOCKED"
+ ],
+ "during": {
+  "code": "ACCOUNT_LOCKED",
+  "message": "ACCOUNT_LOCKED",
+  "details": {
+   "lockedUntil": "2026-12-04T10:45:20.398Z"
+  },
+  "requestId": "43ff1c70-1cbb-4f9b-a3eb-f9d573da1779"
+ },
+ "unknown": {
+  "code": "INVALID_CREDENTIALS",
+  "message": "INVALID_CREDENTIALS",
+  "requestId": "df87e9e6-3897-4279-a76c-87b0bfb11fa2"
+ },
+ "wrongPw": {
+  "code": "INVALID_CREDENTIALS",
+  "message": "INVALID_CREDENTIALS",
+  "requestId": "cdc8c0b5-4c24-49e1-8cd5-05b43a14872d"
+ }
+}

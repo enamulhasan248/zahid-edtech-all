@@ -1,0 +1,7 @@
+{
+ "/checkout/qa": "http://localhost:3000/en/checkout/qa",
+ "https://evil.example": "http://localhost:3000/en/account",
+ "//evil.example": "http://localhost:3000/en/account",
+ "/\\evil.example": "http://localhost:3000/en/account",
+ "/%5Cevil.example": "http://localhost:3000/en/%5Cevil.example"
+}

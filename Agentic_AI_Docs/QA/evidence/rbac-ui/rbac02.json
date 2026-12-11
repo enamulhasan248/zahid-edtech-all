@@ -1,0 +1,31 @@
+{
+ "student": [
+  "Ayesha Rahman",
+  "Student",
+  "My learning",
+  "Orders",
+  "Profile",
+  "Log out"
+ ],
+ "teacher": [
+  "Rafiq Hasan",
+  "Teacher",
+  "Studio",
+  "Student view",
+  "My learning",
+  "Orders",
+  "Profile",
+  "Log out"
+ ],
+ "admin": [
+  "Imran Chowdhury",
+  "Platform admin",
+  "Admin console",
+  "Studio",
+  "Student view",
+  "My learning",
+  "Orders",
+  "Profile",
+  "Log out"
+ ]
+}

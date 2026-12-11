@@ -1,0 +1,27 @@
+{
+ "apiUnverified": "EMAIL_NOT_VERIFIED",
+ "apiAlready": "ALREADY_ENROLLED",
+ "apiOwn": "OWN_COURSE",
+ "apiOtherTeacherCourse": [
+  201,
+  "PENDING"
+ ],
+ "apiDraft": "COURSE_NOT_PURCHASABLE",
+ "apiUnpub": "COURSE_NOT_PURCHASABLE",
+ "ui-unverified": {
+  "text": "Courses\n/\nQA Paid Course mx8svc9q9ds7\n/\nCheckout\nCheckout\nPlease verify your email before buying.\nResend link\nQ\nEN\nQA Paid Course mx8svc9q9ds7\nNJ\nNusrat Jahan\nENGLISH\nCoupon code\nApply\nPrice\nBDT 1,000\nTotal\nBDT 1,000\nI agree to the Terms and the 7-day refund policy\nPay with SSLCommerz\n\nYou pay on th",
+  "payButton": 1
+ },
+ "ui-already": {
+  "text": "Courses\n/\nSpoken English Foundations\n/\nCheckout\nCheckout\nYou already own this course.\nGo to course\nS\nEN\nSpoken English Foundations\nNJ\nNusrat Jahan, Rafiq Hasan\nENGLISH\nCoupon code\nApply\nPrice\nBDT 1,500\nTotal\nBDT 1,500\nI agree to the Terms and the 7-day refund policy\nPay with SSLCommerz\n\nYou pay on t",
+  "payButton": 1
+ },
+ "ui-own": {
+  "text": "Courses\n/\nPython for Beginners\n/\nCheckout\nCheckout\nYou are a teacher of this course, so you cannot buy it.\nP\nEN\nPython for Beginners\nRH\nRafiq Hasan\nENGLISH\nCoupon code\nApply\nPrice\nBDT 2,500\nTotal\nBDT 2,500\nI agree to the Terms and the 7-day refund policy\nPay with SSLCommerz\n\nYou pay on the secure SS",
+  "payButton": 1
+ },
+ "ui-draft": {
+  "text": "404\nWe could not find that page.\n\nThe link may be old, or the page may have moved.\n\nGo to home\nBrowse courses",
+  "payButton": 0
+ }
+}

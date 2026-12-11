@@ -1,0 +1,13 @@
+[
+ "{\"utmSource\":\"facebook\"} → FACEBOOK (want FACEBOOK) [204]",
+ "{\"utmSource\":\"fb\"} → FACEBOOK (want FACEBOOK) [204]",
+ "{\"utmSource\":\"instagram\"} → INSTAGRAM (want INSTAGRAM) [204]",
+ "{\"utmSource\":\"youtube\"} → YOUTUBE (want YOUTUBE) [204]",
+ "{\"utmSource\":\"tiktok\"} → TIKTOK (want TIKTOK) [204]",
+ "{\"utmSource\":\"google\",\"utmMedium\":\"cpc\"} → GOOGLE_ADS (want GOOGLE_ADS) [204]",
+ "{\"gclid\":\"x\"} → GOOGLE_ADS (want GOOGLE_ADS) [204]",
+ "{\"utmSource\":\"email\"} → EMAIL (want EMAIL) [204]",
+ "{\"referrer\":\"https://someblog.example/post\"} → REFERRAL (want REFERRAL) [204]",
+ "{} → DIRECT (want DIRECT) [204]",
+ "{\"referrer\":\"https://www.google.com/\"} → ORGANIC_SEARCH (want ORGANIC_SEARCH) [204]"
+]

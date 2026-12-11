@@ -1,0 +1,25 @@
+{
+ "deactivate": 200,
+ "suspended-api": "ACCOUNT_SUSPENDED",
+ "suspended-en": {
+  "url": "/en/login",
+  "text": "Welcome back\nEmail\nPassword\nShow password\nForgot password?\nLog in\n\nNew here? Sign up",
+  "logout": 0
+ },
+ "suspended-bn": {
+  "url": "/bn/suspended",
+  "text": "অ্যাকাউন্ট সাময়িক বন্ধ\n\nআপনার অ্যাকাউন্ট সাময়িকভাবে বন্ধ। আমাদের টিমের সাথে যোগাযোগ করুন: support@shikhi.example\n\nলগ আউট",
+  "logout": 1
+ },
+ "deactivated-api": "ACCOUNT_SUSPENDED",
+ "deactivated-en": {
+  "url": "/en/suspended",
+  "text": "Account suspended\n\nYour account is suspended. Please contact our team at support@shikhi.example\n\nLog out",
+  "logout": 1
+ },
+ "deactivated-bn": {
+  "url": "/bn/suspended",
+  "text": "অ্যাকাউন্ট সাময়িক বন্ধ\n\nআপনার অ্যাকাউন্ট সাময়িকভাবে বন্ধ। আমাদের টিমের সাথে যোগাযোগ করুন: support@shikhi.example\n\nলগ আউট",
+  "logout": 1
+ }
+}

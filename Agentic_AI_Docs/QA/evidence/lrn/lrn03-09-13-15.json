@@ -1,0 +1,56 @@
+{
+ "TEXT": {
+  "text": "Chapter 1\n\nLesson 1 — text\n\nLesson one body text.\n\nMark as complete\nNext",
+  "video": 0,
+  "img": 0,
+  "pdfLink": 0,
+  "iframe": 0,
+  "downloads": 0
+ },
+ "PDF": {
+  "text": "Chapter 1\n\nPDF lesson\nOpen the PDF in a new tab\n\nPDF caption\n\nPrevious\nMark as complete\nNext",
+  "video": 0,
+  "img": 0,
+  "pdfLink": 1,
+  "iframe": 1,
+  "downloads": 0
+ },
+ "IMAGE": {
+  "text": "Chapter 1\n\nIMAGE lesson\nZoom +\nZoom −\n\nIMAGE caption\n\nPrevious\nMark as complete\nNext",
+  "video": 0,
+  "img": 1,
+  "pdfLink": 0,
+  "iframe": 0,
+  "downloads": 0
+ },
+ "VIDEO": {
+  "text": "Chapter 1\n\nVIDEO lesson\n\nVIDEO caption\n\nPrevious\nMark as complete\nNext",
+  "video": 1,
+  "img": 0,
+  "pdfLink": 0,
+  "iframe": 0,
+  "downloads": 0
+ },
+ "FILE": {
+  "text": "Chapter 1\n\nText lesson with FILE attachment\n\nSee the attached file.\n\nOther files\nQA notes\nDownload\nPrevious\nMark as complete\nNext",
+  "video": 0,
+  "img": 0,
+  "pdfLink": 0,
+  "iframe": 0,
+  "downloads": 0
+ },
+ "urlPolicy": {
+  "status": 200,
+  "cacheControl": "no-store",
+  "expiresInS": 299,
+  "fresh": false,
+  "wrongNode": 404,
+  "logsAdded": 3,
+  "draftAssetChecked": "n/a"
+ },
+ "highestWins": {
+  "hi": 40,
+  "afterLower": 10
+ },
+ "quizProgress": "PROGRESS_NODE_NOT_LESSON"
+}

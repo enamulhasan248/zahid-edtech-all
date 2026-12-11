@@ -1,0 +1,33 @@
+{
+ "heartbeats33s": 5,
+ "afterComplete": {
+  "percent": 20,
+  "status": "COMPLETED",
+  "ui": [
+   "Completed"
+  ]
+ },
+ "prevNext": {
+  "outline": [
+   "01a24073-cc4d-72ca-a77b-6f4fa17c2db0",
+   "01a24074-80aa-749e-a13e-5f22c09d4166",
+   "01a24074-9ff9-718a-ac11-5b8db34b6b95",
+   "01a24074-a809-7112-8594-de5823eea1a3",
+   "01a24086-f775-747b-8ae9-6852739de666",
+   "01a2407d-da42-75ec-b788-6dbbd7b779af",
+   "01a2407e-2dea-7182-866c-5b67a84f18e2"
+  ],
+  "followed": [
+   "01a24073-cc4d-72ca-a77b-6f4fa17c2db0",
+   "01a24074-80aa-749e-a13e-5f22c09d4166",
+   "01a24074-9ff9-718a-ac11-5b8db34b6b95",
+   "01a24074-a809-7112-8594-de5823eea1a3",
+   "01a24086-f775-747b-8ae9-6852739de666",
+   "01a2407d-da42-75ec-b788-6dbbd7b779af",
+   "01a2407e-2dea-7182-866c-5b67a84f18e2"
+  ],
+  "firstPrev": null
+ },
+ "currentHighlighted": 1,
+ "phoneOutlineButton": 1
+}

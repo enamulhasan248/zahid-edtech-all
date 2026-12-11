@@ -1,0 +1,11 @@
+{
+ "batch51": 422,
+ "dupFirst": 202,
+ "future": 202,
+ "bot": 202,
+ "rows": "2/0/0",
+ "dupStored": "1",
+ "perMinute": {
+  "first429At": 57
+ }
+}

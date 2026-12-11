@@ -1,0 +1,78 @@
+{
+ "out": {
+  "Spoken English": {
+   "s": 200,
+   "total": 1,
+   "slugs": [
+    "spoken-english-foundations"
+   ]
+  },
+  "nusrat": {
+   "s": 200,
+   "total": 0,
+   "slugs": []
+  },
+  "বাংলা": {
+   "s": 200,
+   "total": 2,
+   "slugs": [
+    "qa-bangla-mx8svc9q9ds7",
+    "course"
+   ]
+  },
+  "sPoKeN": {
+   "s": 200,
+   "total": 1,
+   "slugs": [
+    "spoken-english-foundations"
+   ]
+  },
+  "  python  ": {
+   "s": 200,
+   "total": 1,
+   "slugs": [
+    "python-for-beginners"
+   ]
+  },
+  "%": {
+   "s": 200,
+   "total": 10,
+   "slugs": [
+    "qa-other-renamed-mx8vfxs9ibm3",
+    "qa-bangla-mx8svc9q9ds7",
+    "qa-paid-mx8svc9q9ds7",
+    "qa-free-mx8svc9q9ds7"
+   ]
+  },
+  "_": {
+   "s": 200,
+   "total": 10,
+   "slugs": [
+    "qa-other-renamed-mx8vfxs9ibm3",
+    "qa-bangla-mx8svc9q9ds7",
+    "qa-paid-mx8svc9q9ds7",
+    "qa-free-mx8svc9q9ds7"
+   ]
+  },
+  "'": {
+   "s": 200,
+   "total": 0,
+   "slugs": []
+  },
+  "xxxxxxxxxxxxxxxxxxxx": {
+   "s": 422
+  },
+  "freeze when they hav": {
+   "s": 200,
+   "total": 0,
+   "slugs": []
+  }
+ },
+ "logged": 9,
+ "last": "freeze when they have to speak\t0\ten\n'\t0\ten\n_\t10\ten",
+ "zeroPage": {
+  "friendly": true,
+  "tellUs": "/en/contact",
+  "fullCatalog": true
+ }
+}

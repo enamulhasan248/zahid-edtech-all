@@ -1,0 +1,72 @@
+{
+ "en-required": [
+  [
+   "fullName",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "email",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "password",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "_R_a75esndl5rd9etb_",
+   false,
+   ""
+  ],
+  [
+   "_R_a75esndl5rd9etb_",
+   false,
+   ""
+  ],
+  [
+   "consent",
+   true,
+   "Please check this box if you want to proceed."
+  ]
+ ],
+ "en-badEmailNative": "Please enter a part following '@'. 'bad@' is incomplete.",
+ "en-short": "Full name / Email / Password / At least 10 characters, not a common password · Too weak / Interface language / Interface language / English / বাংলা / I agree to the Terms and the Privacy policy / Sign up",
+ "en-common": "Full name / Email / Password / This password is too common. Choose another one. / At least 10 characters, not a common password · Fair / Interface language / Interface language / English / বাংলা / I agree to the Terms and the Privacy policy / Sign up",
+ "bn-required": [
+  [
+   "fullName",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "email",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "password",
+   true,
+   "Please fill out this field."
+  ],
+  [
+   "_R_a75esndl5rd9etb_",
+   false,
+   ""
+  ],
+  [
+   "_R_a75esndl5rd9etb_",
+   false,
+   ""
+  ],
+  [
+   "consent",
+   true,
+   "Please check this box if you want to proceed."
+  ]
+ ],
+ "bn-badEmailNative": "Please enter a part following '@'. 'bad@' is incomplete.",
+ "bn-short": "পূর্ণ নাম / ইমেইল / পাসওয়ার্ড / কমপক্ষে ১০ অক্ষর, সাধারণ পাসওয়ার্ড নয় · খুব দুর্বল / ইন্টারফেসের ভাষা / ইন্টারফেসের ভাষা / English / বাংলা / আমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত / সাইন আপ",
+ "bn-common": "পূর্ণ নাম / ইমেইল / পাসওয়ার্ড / এই পাসওয়ার্ডটি খুব সাধারণ। অন্য একটি বেছে নিন। / কমপক্ষে ১০ অক্ষর, সাধারণ পাসওয়ার্ড নয় · মোটামুটি / ইন্টারফেসের ভাষা / ইন্টারফেসের ভাষা / English / বাংলা / আমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত / সাইন আপ"
+}

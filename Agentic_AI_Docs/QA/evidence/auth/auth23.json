@@ -1,0 +1,5 @@
+{
+ "onOpen": "Reset password\nNew password\n\nAt least 10 characters, not a common password · Too weak\n\nConfirm password\nSave",
+ "afterSubmit": "This link has expired or was already used.\nRequest a new link",
+ "mismatch": "Reset password\nNew password\n\nAt least 10 characters, not a common password · Good\n\nConfirm password\n\nThe two passwords do not match.\n\nSave"
+}

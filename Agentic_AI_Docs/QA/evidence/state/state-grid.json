@@ -1,0 +1,54 @@
+{
+ "W1-16 orders": {
+  "loading": {
+   "skeleton": true
+  },
+  "empty": "My learning / Orders / Profile / Orders / Status / All statuses / Pending / Paid / Expired / Cancelled / Partially refunded / Refunded / No orders yet / When you buy a course it will show here. / Browse courses",
+  "errorRetry": {
+   "error": "My learning / Orders / Profile / Orders / Status / All statuses / Pending / Paid / Expired / Cancelled / Partially refunded / Refunded / Orders / ORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t / ORD-2026-000010\t3 Dec 202",
+   "requestIdShown": false,
+   "retryButton": false,
+   "afterRetry": "My learning / Orders / Profile / Orders / Status / All statuses / Pending / Paid / Expired / Cancelled / Partially refunded / Refunded / Orders / ORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t / ORD-2026-000010\t3 Dec 202"
+  },
+  "offline": "Press space to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nRunning Windows Network Diagnostics\nERR_INTERNET_DISCONNECTED"
+ },
+ "W1-21 my learning": {
+  "loading": {
+   "skeleton": true
+  },
+  "empty": "My learning / Orders / Profile / My learning / You have no courses yet / Browse the catalog to find your first course. / Browse courses",
+  "errorRetry": {
+   "error": "My learning / Orders / Profile / My learning / CONTINUE WHERE YOU STOPPED / Spoken English Foundations / 3 of 7 lessons done / Resume / S / EN / ENGLISH / Spoken English Foundations / NJ / Nusrat Jahan, Rafiq Hasan / 43%",
+   "requestIdShown": false,
+   "retryButton": false,
+   "afterRetry": "My learning / Orders / Profile / My learning / CONTINUE WHERE YOU STOPPED / Spoken English Foundations / 3 of 7 lessons done / Resume / S / EN / ENGLISH / Spoken English Foundations / NJ / Nusrat Jahan, Rafiq Hasan / 43%"
+  },
+  "offline": "Press space to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nRunning Windows Network Diagnostics\nERR_INTERNET_DISCONNECTED"
+ },
+ "W2-03 studio courses": {
+  "loading": {
+   "skeleton": true
+  },
+  "empty": "My courses / Create course / Search / Status / All / Draft / Published / Unpublished / My role / All / Course admin / Teacher / Create your first course / Create your first course",
+  "errorRetry": {
+   "error": "My courses / Create course / Search / Status / All / Draft / Published / Unpublished / My role / All / Course admin / Teacher / COURSE\tLANGUAGE\tSTATUS\tMY ROLE\tSTUDENTS\tLAST EDITED / QA Free Course mx8svc9q9ds7\tEnglish\tPU",
+   "requestIdShown": false,
+   "retryButton": false,
+   "afterRetry": "My courses / Create course / Search / Status / All / Draft / Published / Unpublished / My role / All / Course admin / Teacher / COURSE\tLANGUAGE\tSTATUS\tMY ROLE\tSTUDENTS\tLAST EDITED / QA Free Course mx8svc9q9ds7\tEnglish\tPU"
+  },
+  "offline": "Press space to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nRunning Windows Network Diagnostics\nERR_INTERNET_DISCONNECTED"
+ },
+ "W3-03 admin users": {
+  "loading": {
+   "skeleton": true
+  },
+  "empty": "Users / Create teacher / Role / Students / Teachers / Admins / Email or name / Status / All / Active / Suspended / Deactivated / Nothing here yet / When there is something to show, it will appear here.",
+  "errorRetry": {
+   "error": "Users / Create teacher / Role / Students / Teachers / Admins / Email or name / Status / All / Active / Suspended / Deactivated / NAME\tEMAIL\tROLE\tSTATUS\tVERIFIED\tLAST LOGIN\tJOINED / QA Journey\tqa.j.mx8z7thz3udv@email.com\t",
+   "requestIdShown": false,
+   "retryButton": false,
+   "afterRetry": "Users / Create teacher / Role / Students / Teachers / Admins / Email or name / Status / All / Active / Suspended / Deactivated / NAME\tEMAIL\tROLE\tSTATUS\tVERIFIED\tLAST LOGIN\tJOINED / QA Journey\tqa.j.mx8z7thz3udv@email.com\t"
+  },
+  "offline": "Press space to play\n\nTry:\n\nChecking the network cables, modem, and router\nReconnecting to Wi-Fi\nRunning Windows Network Diagnostics\nERR_INTERNET_DISCONNECTED"
+ }
+}

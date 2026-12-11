@@ -1,0 +1,15 @@
+{
+ "noReason": "422 VALIDATION_FAILED {\"reason\":\"REQUIRED\"}",
+ "already": "409 ALREADY_ENROLLED",
+ "ownTeacher": 201,
+ "suspended": "403 USER_NOT_ACTIVE",
+ "deactivated": "403 USER_NOT_ACTIVE",
+ "regrant": 201,
+ "ud16": {
+  "before": 100,
+  "after": 100,
+  "lessonStatusAfter": "COMPLETED",
+  "lastNodeId": "01a24073-f913-7126-a969-6fee68ceefc2",
+  "enrollmentRows": "1"
+ }
+}

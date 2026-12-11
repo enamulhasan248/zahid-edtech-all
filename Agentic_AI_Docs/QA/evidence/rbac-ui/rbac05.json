@@ -1,0 +1,52 @@
+{
+ "teacher": {
+  "tabs": [
+   "S\nStudio",
+   "Dashboard",
+   "My courses",
+   "Earnings",
+   "Upload guide",
+   "Account",
+   "Student view",
+   "EN",
+   "বাংলা",
+   "Overview",
+   "Content",
+   "Details",
+   "Students",
+   "Media library",
+   "Deleted items"
+  ],
+  "teamHrefInDom": false,
+  "pricingHrefInDom": false,
+  "historyInDom": false,
+  "settingsInDom": false
+ },
+ "ca": {
+  "tabs": [
+   "S\nStudio",
+   "Dashboard",
+   "My courses",
+   "Earnings",
+   "Upload guide",
+   "Account",
+   "Student view",
+   "EN",
+   "বাংলা",
+   "Overview",
+   "Content",
+   "Details",
+   "Students",
+   "Media library",
+   "Deleted items",
+   "Team",
+   "Pricing and coupons",
+   "History",
+   "Settings"
+  ],
+  "teamHrefInDom": true,
+  "pricingHrefInDom": true,
+  "historyInDom": true,
+  "settingsInDom": true
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "known": 204,
+ "unknown": 204,
+ "unknownMail": 0,
+ "weak": [
+  422,
+  "{\"code\":\"VALIDATION_FAILED\",\"message\":\"VALIDATION_FAILED\",\"details\":{\"fields\":{\"password\":\"TOO_COMMON\"}},\"requestId\":\"46437c21-9182-43be-9dc8-f7ecbe9ab9ab\"}"
+ ],
+ "ok": 204,
+ "used": "TOKEN_ALREADY_USED",
+ "sessionAfterReset": [
+  401,
+  "SESSION_REVOKED"
+ ],
+ "uiUsed": "Reset password\nNew password\n\nAt least 10 characters, not a common password · Too weak\n\nConfirm password\nSave",
+ "uiNeutral": "If this email has an account, we sent a link to it.\nBack to Log in",
+ "uid": "01a2409c-175a-7405-9c29-478658db37d1"
+}

@@ -1,0 +1,37 @@
+{
+ "catalog": {
+  "p95seq": 44,
+  "maxPar": 131,
+  "parStatuses": [
+   200
+  ]
+ },
+ "course": {
+  "p95seq": 35,
+  "maxPar": 111,
+  "parStatuses": [
+   200
+  ]
+ },
+ "outline": {
+  "p95seq": 34,
+  "maxPar": 67,
+  "parStatuses": [
+   200
+  ]
+ },
+ "node": {
+  "p95seq": 51,
+  "maxPar": 100,
+  "parStatuses": [
+   200
+  ]
+ },
+ "progressPut": {
+  "p95seq": 73,
+  "maxPar": 413,
+  "parStatuses": [
+   200
+  ]
+ }
+}

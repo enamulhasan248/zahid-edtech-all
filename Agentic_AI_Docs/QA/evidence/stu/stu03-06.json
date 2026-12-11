@@ -1,0 +1,20 @@
+{
+ "latin": {
+  "status": 201,
+  "slug": "qa-latin-title-mx8xx865z9ku",
+  "courseStatus": "DRAFT",
+  "myRole": "COURSE_ADMIN"
+ },
+ "banglaNoSlug": 201,
+ "banglaSlug": "422 VALIDATION_FAILED {\"slug\":\"INVALID\"}",
+ "dupSlug": "409 SLUG_TAKEN",
+ "langBefore": 200,
+ "langAfter": 200,
+ "stale": "409 STALE_WRITE",
+ "uiBangla": {
+  "slugSuggested": "",
+  "afterSave": "My courses\n/\nবাংলা শিরোনাম\nবাংলা শিরোনাম\nDRAFT\nPreview as student\nPublish course\nOverview\nContent\nDetails\nStudents\nMedia library\nDeleted items\nTeam\nPricing and coupons\nHistory\nSettings\nAdd your first chapter\n\nChapters hold sections, lessons and quizzes.\n\nAdd chapter\n\nDrag the handle to reorder inside a chapter or section. Use “Move to…” to put an item somewhere else.\n\nCounts\nChapters\n0\nLessons\n0\nQ",
+  "url": "http://localhost:3000/en/studio/courses/01a240f5-2986-7765-afd5-569b04c3fc3d/content"
+ },
+ "courseId": "01a240f5-18b8-7383-b9a5-910ce187a81b"
+}

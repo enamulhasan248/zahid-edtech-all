@@ -1,0 +1,843 @@
+{
+ "doubleStart": {
+  "first": "01a240eb-1738-73db-8ffd-d9224662b077",
+  "second": "01a240eb-1738-73db-8ffd-d9224662b077",
+  "same": true
+ },
+ "foreignOption": "INVALID_ANSWER",
+ "foreignQuestion": "QUESTION_NOT_IN_QUIZ",
+ "missingOne": {
+  "id": "01a240eb-1738-73db-8ffd-d9224662b077",
+  "quizId": "01a240eb-1476-76ef-92de-aef7e16ff9a4",
+  "nodeId": "01a240eb-1422-710a-a4d5-5c1d5581b56b",
+  "attemptNo": 1,
+  "status": "SUBMITTED",
+  "startedAt": "2026-12-04T11:57:58.457Z",
+  "submittedAt": "2026-12-04T11:57:58.789Z",
+  "deadline": null,
+  "result": {
+   "scorePoints": "2.00",
+   "maxPoints": "3.00",
+   "scorePercent": "66.67",
+   "passed": true
+  },
+  "questions": [
+   {
+    "id": "01a240eb-1537-7762-8f5b-38703f79d93c",
+    "questionType": "SINGLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "SINGLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-15a1-70de-917e-72db44f03609",
+      "label": "Wrong",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-15a1-70de-917e-6f066ca43b2d",
+      "label": "Right",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-15a1-70de-917e-6f066ca43b2d"
+    ],
+    "isCorrect": true,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because SINGLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-15fa-740b-bb7e-23d37ef84d82",
+    "questionType": "MULTIPLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "MULTIPLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+      "label": "A",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f91a642ab82b",
+      "label": "C",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f59bf7897617",
+      "label": "B",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-1620-711f-b0cd-bddcd87ddd40"
+    ],
+    "isCorrect": false,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because MULTIPLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-1670-73be-bc61-a204a1578499",
+    "questionType": "TRUE_FALSE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "TRUE_FALSE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1684-711c-a8b0-1f4a39af9487",
+      "label": "True",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-1684-711c-a8b0-21a7876abd64",
+      "label": "False",
+      "isCorrect": false
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-1684-711c-a8b0-1f4a39af9487"
+    ],
+    "isCorrect": true,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because TRUE_FALSE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "replay": "ATTEMPT_FINAL",
+ "review": {
+  "hasCorrect": true,
+  "hasExplanation": true
+ },
+ "extraWrong": {
+  "id": "01a240eb-18e6-74af-8ad1-16a7552ba6c0",
+  "quizId": "01a240eb-1476-76ef-92de-aef7e16ff9a4",
+  "nodeId": "01a240eb-1422-710a-a4d5-5c1d5581b56b",
+  "attemptNo": 2,
+  "status": "SUBMITTED",
+  "startedAt": "2026-12-04T11:57:58.886Z",
+  "submittedAt": "2026-12-04T11:57:59.006Z",
+  "deadline": null,
+  "result": {
+   "scorePoints": "0.00",
+   "maxPoints": "3.00",
+   "scorePercent": "0.00",
+   "passed": false
+  },
+  "questions": [
+   {
+    "id": "01a240eb-1537-7762-8f5b-38703f79d93c",
+    "questionType": "SINGLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "SINGLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-15a1-70de-917e-6f066ca43b2d",
+      "label": "Right",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-15a1-70de-917e-72db44f03609",
+      "label": "Wrong",
+      "isCorrect": false
+     }
+    ],
+    "selectedOptionIds": [],
+    "isCorrect": false,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because SINGLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-15fa-740b-bb7e-23d37ef84d82",
+    "questionType": "MULTIPLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "MULTIPLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+      "label": "A",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f91a642ab82b",
+      "label": "C",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f59bf7897617",
+      "label": "B",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+     "01a240eb-1621-72e5-a5a9-f91a642ab82b",
+     "01a240eb-1621-72e5-a5a9-f59bf7897617"
+    ],
+    "isCorrect": false,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because MULTIPLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-1670-73be-bc61-a204a1578499",
+    "questionType": "TRUE_FALSE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "TRUE_FALSE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1684-711c-a8b0-1f4a39af9487",
+      "label": "True",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-1684-711c-a8b0-21a7876abd64",
+      "label": "False",
+      "isCorrect": false
+     }
+    ],
+    "selectedOptionIds": [],
+    "isCorrect": false,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because TRUE_FALSE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "exact": {
+  "id": "01a240eb-1998-753d-b2ec-a6a73e8616be",
+  "quizId": "01a240eb-1476-76ef-92de-aef7e16ff9a4",
+  "nodeId": "01a240eb-1422-710a-a4d5-5c1d5581b56b",
+  "attemptNo": 3,
+  "status": "SUBMITTED",
+  "startedAt": "2026-12-04T11:57:59.064Z",
+  "submittedAt": "2026-12-04T11:57:59.254Z",
+  "deadline": null,
+  "result": {
+   "scorePoints": "3.00",
+   "maxPoints": "3.00",
+   "scorePercent": "100.00",
+   "passed": true
+  },
+  "questions": [
+   {
+    "id": "01a240eb-1537-7762-8f5b-38703f79d93c",
+    "questionType": "SINGLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "SINGLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-15a1-70de-917e-72db44f03609",
+      "label": "Wrong",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-15a1-70de-917e-6f066ca43b2d",
+      "label": "Right",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-15a1-70de-917e-6f066ca43b2d"
+    ],
+    "isCorrect": true,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because SINGLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-15fa-740b-bb7e-23d37ef84d82",
+    "questionType": "MULTIPLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "MULTIPLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f91a642ab82b",
+      "label": "C",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+      "label": "A",
+      "isCorrect": true
+     },
+     {
+      "id": "01a240eb-1621-72e5-a5a9-f59bf7897617",
+      "label": "B",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+     "01a240eb-1621-72e5-a5a9-f59bf7897617"
+    ],
+    "isCorrect": true,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because MULTIPLE_CHOICE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "01a240eb-1670-73be-bc61-a204a1578499",
+    "questionType": "TRUE_FALSE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "TRUE_FALSE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1684-711c-a8b0-21a7876abd64",
+      "label": "False",
+      "isCorrect": false
+     },
+     {
+      "id": "01a240eb-1684-711c-a8b0-1f4a39af9487",
+      "label": "True",
+      "isCorrect": true
+     }
+    ],
+    "selectedOptionIds": [
+     "01a240eb-1684-711c-a8b0-1f4a39af9487"
+    ],
+    "isCorrect": true,
+    "explanation": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "Because TRUE_FALSE",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "snapshot": {
+  "scoreBefore": {
+   "id": "01a240eb-1998-753d-b2ec-a6a73e8616be",
+   "quizId": "01a240eb-1476-76ef-92de-aef7e16ff9a4",
+   "nodeId": "01a240eb-1422-710a-a4d5-5c1d5581b56b",
+   "attemptNo": 3,
+   "status": "SUBMITTED",
+   "startedAt": "2026-12-04T11:57:59.064Z",
+   "submittedAt": "2026-12-04T11:57:59.254Z",
+   "deadline": null,
+   "result": {
+    "scorePoints": "3.00",
+    "maxPoints": "3.00",
+    "scorePercent": "100.00",
+    "passed": true
+   },
+   "questions": [
+    {
+     "id": "01a240eb-1537-7762-8f5b-38703f79d93c",
+     "questionType": "SINGLE_CHOICE",
+     "prompt": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "SINGLE_CHOICE prompt",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     "mediaAssetId": null,
+     "points": 1,
+     "options": [
+      {
+       "id": "01a240eb-15a1-70de-917e-72db44f03609",
+       "label": "Wrong",
+       "isCorrect": false
+      },
+      {
+       "id": "01a240eb-15a1-70de-917e-6f066ca43b2d",
+       "label": "Right",
+       "isCorrect": true
+      }
+     ],
+     "selectedOptionIds": [
+      "01a240eb-15a1-70de-917e-6f066ca43b2d"
+     ],
+     "isCorrect": true,
+     "explanation": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "Because SINGLE_CHOICE",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "01a240eb-15fa-740b-bb7e-23d37ef84d82",
+     "questionType": "MULTIPLE_CHOICE",
+     "prompt": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "MULTIPLE_CHOICE prompt",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     "mediaAssetId": null,
+     "points": 1,
+     "options": [
+      {
+       "id": "01a240eb-1621-72e5-a5a9-f91a642ab82b",
+       "label": "C",
+       "isCorrect": false
+      },
+      {
+       "id": "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+       "label": "A",
+       "isCorrect": true
+      },
+      {
+       "id": "01a240eb-1621-72e5-a5a9-f59bf7897617",
+       "label": "B",
+       "isCorrect": true
+      }
+     ],
+     "selectedOptionIds": [
+      "01a240eb-1620-711f-b0cd-bddcd87ddd40",
+      "01a240eb-1621-72e5-a5a9-f59bf7897617"
+     ],
+     "isCorrect": true,
+     "explanation": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "Because MULTIPLE_CHOICE",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "01a240eb-1670-73be-bc61-a204a1578499",
+     "questionType": "TRUE_FALSE",
+     "prompt": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "TRUE_FALSE prompt",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     },
+     "mediaAssetId": null,
+     "points": 1,
+     "options": [
+      {
+       "id": "01a240eb-1684-711c-a8b0-21a7876abd64",
+       "label": "False",
+       "isCorrect": false
+      },
+      {
+       "id": "01a240eb-1684-711c-a8b0-1f4a39af9487",
+       "label": "True",
+       "isCorrect": true
+      }
+     ],
+     "selectedOptionIds": [
+      "01a240eb-1684-711c-a8b0-1f4a39af9487"
+     ],
+     "isCorrect": true,
+     "explanation": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "text": "Because TRUE_FALSE",
+          "type": "text"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "scoreAfter": {
+   "scorePoints": "3.00",
+   "maxPoints": "3.00",
+   "scorePercent": "100.00",
+   "passed": true
+  },
+  "promptStill": true
+ },
+ "noPassMark": {
+  "id": "01a240eb-1d8d-7598-b2f2-fc56cec6d937",
+  "quizId": "01a240eb-1b69-7243-81f9-e67f40af037f",
+  "nodeId": "01a240eb-1b5b-75ff-9d88-f23c78cf4158",
+  "attemptNo": 1,
+  "status": "SUBMITTED",
+  "startedAt": "2026-12-04T11:58:00.077Z",
+  "submittedAt": "2026-12-04T11:58:00.187Z",
+  "deadline": null,
+  "result": {
+   "scorePoints": "0.00",
+   "maxPoints": "3.00",
+   "scorePercent": "0.00",
+   "passed": true
+  },
+  "questions": [
+   {
+    "id": "01a240eb-1c1d-718a-b6c9-a576b15150a8",
+    "questionType": "SINGLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "SINGLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1c2d-76de-aa2e-181a39a310d7",
+      "label": "Right"
+     },
+     {
+      "id": "01a240eb-1c2d-76de-aa2e-1c77fac9d9c5",
+      "label": "Wrong"
+     }
+    ],
+    "selectedOptionIds": [],
+    "isCorrect": false
+   },
+   {
+    "id": "01a240eb-1c75-71cb-8325-ad9cb20e6e77",
+    "questionType": "MULTIPLE_CHOICE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "MULTIPLE_CHOICE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1c82-713b-a97b-fd1404b24070",
+      "label": "C"
+     },
+     {
+      "id": "01a240eb-1c82-713b-a97b-fae09bfea293",
+      "label": "B"
+     },
+     {
+      "id": "01a240eb-1c82-713b-a97b-f463a4cd5379",
+      "label": "A"
+     }
+    ],
+    "selectedOptionIds": [],
+    "isCorrect": false
+   },
+   {
+    "id": "01a240eb-1cc3-77d3-9bd4-584327a2d9f5",
+    "questionType": "TRUE_FALSE",
+    "prompt": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "text": "TRUE_FALSE prompt",
+         "type": "text"
+        }
+       ]
+      }
+     ]
+    },
+    "mediaAssetId": null,
+    "points": 1,
+    "options": [
+     {
+      "id": "01a240eb-1ce4-74ef-8f52-0c8b0a72df1e",
+      "label": "True"
+     },
+     {
+      "id": "01a240eb-1ce4-74ef-8f52-13e688774cd2",
+      "label": "False"
+     }
+    ],
+    "selectedOptionIds": [],
+    "isCorrect": false
+   }
+  ]
+ },
+ "reviewOff": {
+  "hasCorrect": true,
+  "hasExplanation": false
+ },
+ "previewFlag": "6/6",
+ "quiz": {
+  "nodeId": "01a240eb-1422-710a-a4d5-5c1d5581b56b",
+  "quizId": "01a240eb-1476-76ef-92de-aef7e16ff9a4",
+  "publish": 200
+ }
+}

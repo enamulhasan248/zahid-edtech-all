@@ -1,0 +1,22 @@
+{
+ "r1": 204,
+ "statuses": [
+  204,
+  204,
+  429,
+  429
+ ],
+ "retry": {
+  "code": "RATE_LIMITED",
+  "message": "RATE_LIMITED",
+  "details": {
+   "retryAfterSeconds": 60
+  },
+  "requestId": "0a2caef8-a701-4cc6-bdd0-841dfbd449c4"
+ },
+ "oldLink": [
+  409,
+  "TOKEN_ALREADY_USED"
+ ],
+ "newLink": 200
+}

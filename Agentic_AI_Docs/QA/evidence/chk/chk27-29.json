@@ -1,0 +1,9 @@
+{
+ "formatOk": true,
+ "count": 24,
+ "gaps": [],
+ "list": "My learning\nOrders\nProfile\nOrders\nStatus\nAll statuses\nPending\nPaid\nExpired\nCancelled\nPartially refunded\nRefunded\nOrders\nORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t\nORD-2026-000010\t3 Dec 2026\tUI Test mx6xu0h3\tBDT 900\tPAID\tVALIDATED\tView\nORD-2026-000007\t3 Dec 2026\tDigital Marketing Basics\tBDT 0\tPAID\t—\tView\nORD-2026-000002\t3 Dec 2026\tPython for Beginners\tBDT 2,500\tPAID\tVALIDATED\tView\nORD-2026-000001\t3 Dec 2026\tSpoken English Foundations\tBDT 1,500\tPAID\tVALIDATED\tView",
+ "filtered": "My learning\nOrders\nProfile\nOrders\nStatus\nAll statuses\nPending\nPaid\nExpired\nCancelled\nPartially refunded\nRefunded\nOrders\nORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t\nORD-2026-000010\t3 Dec 2026\tUI Test mx6xu0h3\tBDT 900\tPAID\tVALIDATED\tView\nORD-2026-000007\t3 Dec 2026\tDigital Marketing Basics\tBDT 0\tPAI",
+ "detail": "My learning\nOrders\nProfile\nOrders\n/\nORD-2026-000001\nORD-2026-000001\nPAID\nPrint or save receipt\nCOURSE\nSpoken English Foundations\n\n3 Dec 2026, 00:55 (Asia/Dhaka)\n\nGo to course\nPrice\nBDT 1,500\nTotal\nBDT 1,500\nPayment attempts\nTIME\tAMOUNT\tMETHOD\tPAYMENT\n3 Dec 2026, 00:55\tBDT 1,500\tSTUB-VISA\tVALIDATED\nNeed help? Write to support@shikhi.example. Refunds are possible within 7 days of purchase.",
+ "navVisibleInPrint": false
+}

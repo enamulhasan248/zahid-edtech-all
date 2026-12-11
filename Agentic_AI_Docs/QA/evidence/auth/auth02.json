@@ -1,0 +1,66 @@
+{
+ "api": {
+  "short": {
+   "s": 422,
+   "b": {
+    "code": "VALIDATION_FAILED",
+    "message": "VALIDATION_FAILED",
+    "details": {
+     "fields": {
+      "password": "TOO_SHORT"
+     }
+    },
+    "requestId": "48cee69d-886d-44cc-b661-0f989065965f"
+   }
+  },
+  "common": {
+   "s": 422,
+   "b": {
+    "code": "VALIDATION_FAILED",
+    "message": "VALIDATION_FAILED",
+    "details": {
+     "fields": {
+      "password": "TOO_COMMON"
+     }
+    },
+    "requestId": "84715216-2cd0-48f8-a643-d4ec0e52e001"
+   }
+  },
+  "empty": {
+   "s": 422,
+   "b": {
+    "code": "VALIDATION_FAILED",
+    "message": "VALIDATION_FAILED",
+    "details": {
+     "fields": {
+      "email": "REQUIRED",
+      "password": "REQUIRED",
+      "fullName": "REQUIRED"
+     }
+    },
+    "requestId": "1ee02948-6ed9-48d1-8b75-697478ff22a6"
+   }
+  },
+  "badEmail": {
+   "s": 422,
+   "b": {
+    "code": "VALIDATION_FAILED",
+    "message": "VALIDATION_FAILED",
+    "details": {
+     "fields": {
+      "email": "INVALID"
+     }
+    },
+    "requestId": "d852a615-ccda-4287-b435-fb37beaf77b2"
+   }
+  }
+ },
+ "ui": {
+  "en-empty": "Full name\nEmail\nPassword\n\nAt least 10 characters, not a common password · Too weak\n\nInterface language\nInterface language\nEnglish\nবাংলা\nI agree to the Terms and the Privacy policy\nSign up",
+  "en-meter-short": "Full name\nEmail\nPassword\n\nAt least 10 characters, not a common password · Too weak\n\nInterface language\nInterface language\nEnglish\nবাংলা\nI agree to the Terms and the Privacy policy\nSign up",
+  "en-bad": "Full name\nEmail\nPassword\n\nAt least 10 characters, not a common password · Too weak\n\nInterface language\nInterface language\nEnglish\nবাংলা\nI agree to the Terms and the Privacy policy\nSign up",
+  "bn-empty": "পূর্ণ নাম\nইমেইল\nপাসওয়ার্ড\n\nকমপক্ষে ১০ অক্ষর, সাধারণ পাসওয়ার্ড নয় · খুব দুর্বল\n\nইন্টারফেসের ভাষা\nইন্টারফেসের ভাষা\nEnglish\nবাংলা\nআমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত\nসাইন আপ",
+  "bn-meter-short": "পূর্ণ নাম\nইমেইল\nপাসওয়ার্ড\n\nকমপক্ষে ১০ অক্ষর, সাধারণ পাসওয়ার্ড নয় · খুব দুর্বল\n\nইন্টারফেসের ভাষা\nইন্টারফেসের ভাষা\nEnglish\nবাংলা\nআমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত\nসাইন আপ",
+  "bn-bad": "পূর্ণ নাম\nইমেইল\nপাসওয়ার্ড\n\nকমপক্ষে ১০ অক্ষর, সাধারণ পাসওয়ার্ড নয় · খুব দুর্বল\n\nইন্টারফেসের ভাষা\nইন্টারফেসের ভাষা\nEnglish\nবাংলা\nআমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত\nসাইন আপ"
+ }
+}

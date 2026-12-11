@@ -1,0 +1,83 @@
+{
+ "/en/admin": "Dashboard\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nNET REVENUE\nBDT 16,400\nPAID ORDERS\n23\nNEW SIGNUPS\n86\nVISITS\n274\nPAYMENT FAILURE RATE\n14.8%\nRevenue over time\n2026-12-03\n2026-12-04\n2026-12-03\tBDT 13,400\n2026-12-04\tBDT 3,000\n\nRollups update about 00:30 Dhaka time; last run 4 Dec 2026, 18:05. Today is live.\n\nNeeds attention\nPayments under review\n2\nStuck payments\n12\nOpen refund requests\n1\nFailed background jobs\n2\nLedger differences\n0\nTop courses by revenue\nPython for Beginners\nBDT 5,000\nSpoken E",
+ "/en/admin/audit": "Audit log\nTable\nAction\nWho\nAll\nPeople\nSystem\nDatabase console\nFrom\nPayment · changed\nSystem · 4 Dec 2026, 18:16\nstatus\nPENDING\n→\nVALIDATED\nval_id\nSTUB.EYJ0CMFUSWQIOIJUTVG4WTDCOTEXNEE1RTVCMUFGOTIILCJHBW91BNQ\nbank_tran_id\nSTUB-BANK-TMX8Y7B9114A5E5B1AF92\nvalidated_amount\n1080\nvalidated_currency\nBDT\nstore_amount\n1053\nOrders · changed\nSystem · 4 Dec 2026, 18:16\nstatus\nPENDING\n→\nPAID\npaid_at\n2026-12-04 12:16:44.943000\nEarning · added\nSystem · 4 Dec 2026, 18:16\nEnrollments · added\nSystem · 4 Dec 2026, ",
+ "/en/admin/jobs": "Background jobs\nOUTBOX PENDING\n0\nOLDEST WAITING\n0:00\nOUTBOX FAILED\n0\nFAILED JOBS\n2\nQUEUE\tWAITING\tACTIVE\tDELAYED\tFAILED\tDONE\nemail\t0\t0\t0\t0\t136\npayments\t0\t0\t1\t0\t459\nmedia\t0\t0\t0\t0\t3\nanalytics\t0\t0\t3\t0\t42\nmaintenance\t0\t0\t4\t2\t1000\nFailed jobs\nQUEUE\tJOB\tREASON\tATTEMPTS\tWHEN\t\nmaintenance\torders.expire\tInvalid `prisma.$queryRaw()` invocation: Raw query failed. Code: `45028`. Message: `pool failed to retrieve a connection from pool (pool connections: active=0 idle=0 limit=10)`\t3\t4 Dec 2026, 15:53\tRetry\nma",
+ "/en/admin/monitoring": "Monitoring\nContact messages\nPossible account sharing\nSign-in problems\nEmail delivery\nStatus\nAll\nNew\nHandled\n\nNo messages.",
+ "/en/admin/account": "Profile\nIC\nUpload photo\nOptional · JPG, PNG or WebP up to 10 MB\nFull name\nEmail\n\nChanging your email means you must verify the new one.\n\nInterface language\nInterface language\nEnglish\nবাংলা\nSave\nChange password\nCurrent password\nNew password\n\nAt least 10 characters, not a common password · Too weak\n\nUpdate password\n\nChanging your password signs you out on every other device.",
+ "/en/admin/users?role=TEACHER": "Users\nCreate teacher\nRole\nStudents\nTeachers\nAdmins\nEmail or name\nStatus\nAll\nActive\nSuspended\nDeactivated\nNAME\tEMAIL\tROLE\tSTATUS\tVERIFIED\tLAST LOGIN\tJOINED\nQA Admin Target\tqa.adm.mx8y7a0w5l6i@email.com\tSTUDENT\tACTIVE\tYes\t4 Dec 2026, 18:16\t4 Dec 2026\nQA Admin Target\tqa.adm.mx8y789v92tw@email.com\tSTUDENT\tACTIVE\tYes\t4 Dec 2026, 18:16\t4 Dec 2026\nQA Admin Target\tqa.adm.mx8y74mcptft@email.com\tSTUDENT\tACTIVE\tYes\t4 Dec 2026, 18:16\t4 Dec 2026\nQA Admin Target\tqa.adm.mx8y6ws5o5ng@email.com\tSTUDENT\tACTIVE\tYe",
+ "futureRange": "Dashboard\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nNET REVENUE\nBDT 16,400\nPAID ORDERS\n23\nNEW SIGNUPS\n86\nVISITS\n274\nPAYMENT FAILURE RATE\n14.8%\nRevenue over time\n2026-12-03\n2026-12-04\n2026-12-03\tBDT 13,400\n2026-12-04\tBDT 3,000\n\nRollups update about 00:30 Dhaka time; last run 4 Dec 2026, 18:05. Today",
+ "audit": [
+  {
+   "id": "650",
+   "occurredAt": "2026-12-04T11:47:17.059Z",
+   "table": "platform_settings",
+   "rowId": "order_ttl_minutes",
+   "operation": "UPDATE",
+   "action": "SETTING_CHANGED",
+   "courseId": null,
+   "targetUserId": null,
+   "changedColumns": [
+    "value"
+   ],
+   "oldValues": {
+    "value": 5
+   },
+   "newValues": {
+    "value": 60
+   },
+   "actorType": "USER",
+   "actorUserId": "01a2381c-716b-75e1-a97e-432a1c022947",
+   "actorName": "Imran Chowdhury",
+   "actorRole": "PLATFORM_ADMIN",
+   "reason": "QA CHK-20 restore",
+   "source": "api",
+   "requestId": "e17e0edd-46b5-4055-8887-9793672b6698",
+   "ip": "::1"
+  },
+  {
+   "id": "647",
+   "occurredAt": "2026-12-04T11:47:16.921Z",
+   "table": "platform_settings",
+   "rowId": "order_ttl_minutes",
+   "operation": "UPDATE",
+   "action": "SETTING_CHANGED",
+   "courseId": null,
+   "targetUserId": null,
+   "changedColumns": [
+    "value"
+   ],
+   "oldValues": {
+    "value": 60
+   },
+   "newValues": {
+    "value": 5
+   },
+   "actorType": "USER",
+   "actorUserId": "01a2381c-716b-75e1-a97e-432a1c022947",
+   "actorName": "Imran Chowdhury",
+   "actorRole": "PLATFORM_ADMIN",
+   "reason": "QA CHK-20",
+   "source": "api",
+   "requestId": "078ddc95-84a2-4d10-9d58-e90578829390",
+   "ip": "::1"
+  }
+ ],
+ "dbDirect": "6",
+ "retry": 200,
+ "lastBackup": null,
+ "hide": 200,
+ "show": 200,
+ "reviews": {
+  "before": {
+   "average": 4.5,
+   "count": 2
+  },
+  "afterHide": {
+   "average": 5,
+   "count": 1
+  },
+  "listHidden": false
+ },
+ "contactHandle": 200,
+ "globalSearch": "Users\nCreate teacher\nRole\nStudents\nTeachers\nAdmins\nEmail or name\n\nSearching every role\n\nStatus\nAll\nActive\nSuspended\nDeactivated\nNAME\tEMAIL\tROLE\tSTATUS\tVERIFIED\tLAST LOGIN\tJOINED\nAyesha Rahman\tayesha@email.com\tSTUDENT\tACTIVE\tYes\t4 Dec 2026, 18:16\t3 Dec 2026"
+}

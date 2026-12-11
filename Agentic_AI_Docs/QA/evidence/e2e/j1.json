@@ -1,0 +1,10 @@
+{
+ "preview": "IMAGE lesson\nZoom +\nZoom −\n\nIMAGE caption",
+ "enrolledBeforePay": "0",
+ "result": "Payment successful",
+ "percent": 100,
+ "quizStart": "500 INTERNAL_ERROR",
+ "certificate": 200,
+ "receipt": true,
+ "orderTouch": "qa-j1"
+}

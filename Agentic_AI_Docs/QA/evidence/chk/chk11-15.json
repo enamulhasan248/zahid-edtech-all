@@ -1,0 +1,22 @@
+{
+ "free": {
+  "s": 201,
+  "status": "PAID",
+  "total": "0.00"
+ },
+ "freeEnrollment": "ACTIVE/PURCHASE",
+ "coupon100": {
+  "s": 201,
+  "status": "PAID",
+  "list": "1000.00",
+  "discount": "1000.00",
+  "total": "0.00"
+ },
+ "coupon100Enrollment": "ACTIVE/PURCHASE",
+ "redemptions": "1",
+ "mails": [
+  "Shikhi: receipt ORD-2026-000016",
+  "Shikhi: receipt ORD-2026-000015",
+  "Shikhi: verify your email"
+ ]
+}

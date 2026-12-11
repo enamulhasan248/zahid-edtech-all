@@ -1,0 +1,42 @@
+{
+ "publishLesson": 200,
+ "publishQuiz": 200,
+ "price": 200,
+ "coupon": 201,
+ "publish": 200,
+ "inCatalog": true,
+ "order": "PAID",
+ "history": 26,
+ "earnings": {
+  "teacherId": "01a24116-16f1-7152-b195-0fb98ff25ed3",
+  "fullName": "QA J2 Teacher",
+  "earned": "420.00",
+  "paidOut": "0.00",
+  "balance": "420.00",
+  "shares": [
+   {
+    "courseId": "01a24116-193a-77c2-9ab3-62322bb03313",
+    "courseTitle": "QA J2 Course mx8z7l0lh28k",
+    "sharePercent": "60.00",
+    "effectiveFrom": "2026-12-04T12:44:58.224Z",
+    "effectiveTo": null
+   }
+  ],
+  "earnings": [
+   {
+    "id": "01a24116-25ee-7efe-aab8-755dcd3d15a8",
+    "courseId": "01a24116-193a-77c2-9ab3-62322bb03313",
+    "courseTitle": "QA J2 Course mx8z7l0lh28k",
+    "orderId": "01a24116-2475-7719-81a6-abe5fb5e82a9",
+    "refundId": null,
+    "entryType": "SALE",
+    "baseAmount": "700.00",
+    "sharePercent": "60.00",
+    "amount": "420.00",
+    "note": null,
+    "createdAt": "2026-12-04T12:45:00.270Z"
+   }
+  ],
+  "payouts": []
+ }
+}

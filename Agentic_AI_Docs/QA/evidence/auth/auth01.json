@@ -1,0 +1,7 @@
+{
+ "url": "http://localhost:3000/bn/verify",
+ "h1": "আপনার ইমেইল দেখুন",
+ "mailSubject": "Shikhi: আপনার ইমেইল যাচাই করুন",
+ "mailIsBangla": true,
+ "linkLocale": "bn"
+}

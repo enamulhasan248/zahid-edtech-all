@@ -1,0 +1,53 @@
+{
+ "switch": {
+  "url": "http://localhost:3000/bn/courses?language=bn&price=paid",
+  "profileLocale": "en"
+ },
+ "/fr/courses": {
+  "url": "http://localhost:3000/en/fr/courses",
+  "http": 404,
+  "is404": true
+ },
+ "/xx": {
+  "url": "http://localhost:3000/en/xx",
+  "http": 404,
+  "is404": true
+ },
+ "/de": {
+  "url": "http://localhost:3000/en/de",
+  "http": 404,
+  "is404": true
+ },
+ "font-en": {
+  "lang": "en",
+  "h1": "Archivo, \"Archivo Fallback\", \"Noto Sans Bengali\", \"Noto Sans Bengali Fallback\", system-ui, sans-serif",
+  "body": "Archivo, \"Archivo Fallback\", \"Noto Sans Bengali\", \"Noto Sans Bengali Fallback\", system-ui, sans-serif"
+ },
+ "money-en": [
+  "BDT 1,200",
+  "BDT 800"
+ ],
+ "dates-en": [
+  "ORD-2026-000008\t3 Dec 2026",
+  "ORD-2026-000006\t3 Dec 2026"
+ ],
+ "bnDigits-en": false,
+ "orderTime-en": "3 Dec 2026, 00:55 (Asia/Dhaka)",
+ "font-bn": {
+  "lang": "bn",
+  "h1": "Archivo, \"Archivo Fallback\", \"Noto Sans Bengali\", \"Noto Sans Bengali Fallback\", system-ui, sans-serif",
+  "body": "Archivo, \"Archivo Fallback\", \"Noto Sans Bengali\", \"Noto Sans Bengali Fallback\", system-ui, sans-serif"
+ },
+ "money-bn": [
+  "৳ 1,200",
+  "৳ 800"
+ ],
+ "dates-bn": [
+  "ORD-2026-000008\t3 ডিসে, 2026",
+  "ORD-2026-000006\t3 ডিসে, 2026"
+ ],
+ "bnDigits-bn": false,
+ "orderTime-bn": "3 ডিসে, 2026, 12:55 AM (Asia/Dhaka)",
+ "badgeBnUiEnglishCourse": "English",
+ "orderPaidUtc": "2026-12-02T18:55:36.569Z"
+}

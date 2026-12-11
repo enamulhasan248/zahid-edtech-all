@@ -1,0 +1,24 @@
+{
+ "coupon": {
+  "first429": 11,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "ad437d78-b166-4b96-aa6b-d6fbffd31ec0"
+  }
+ },
+ "contact": {
+  "first429": 6,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "73106384-cfcc-488c-b8d6-0a68301acabf"
+  }
+ }
+}

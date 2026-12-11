@@ -1,0 +1,6 @@
+{
+ "expApi": "TEMP_PASSWORD_EXPIRED",
+ "expUi": "Welcome back\nYour temporary password has expired. Ask the platform administrator for a new one.\nEmail\nPassword\nShow password\nForgot password?\nLog in\n\nNew here? Sign up",
+ "afterLogin": "/en/first-login",
+ "studioWhileTemp": "/en/studio/courses"
+}

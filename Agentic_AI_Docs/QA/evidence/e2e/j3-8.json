@@ -1,0 +1,35 @@
+{
+ "j3": {
+  "order": "REFUNDED",
+  "access": "NOT_ENROLLED",
+  "reversal": "2",
+  "recon": "[true,true,true]",
+  "progressAfterRebuy": 100
+ },
+ "j4": {
+  "before": true,
+  "deleted": false,
+  "restore": 200,
+  "after": true,
+  "request": "RESTORED"
+ },
+ "j5": {
+  "first": "PAID",
+  "source": "PURCHASE",
+  "second": "ALREADY_ENROLLED"
+ },
+ "j6": {
+  "order": "PAID",
+  "enrollments": "1",
+  "duplicate": true,
+  "inTab": true,
+  "refuse": "409 PAYMENT_FINAL"
+ },
+ "j8": {
+  "add": 201,
+  "editA": 200,
+  "editBStale": "409 STALE_WRITE",
+  "remove": 200,
+  "accessAfter": 404
+ }
+}

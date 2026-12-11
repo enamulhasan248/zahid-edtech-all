@@ -1,0 +1,10 @@
+{
+ "before": "/en/account",
+ "apiAfterSuspend": [
+  200,
+  null
+ ],
+ "afterClick": "/en/account",
+ "afterReload": "/en/login",
+ "text": "Skip to content\nS\nShikhi\nEN\nবাংলা\nWelcome back\nEmail\nPassword\nShow password\nForgot password?\nLog in\n\nNew here? Sign up\n\nAa\nক\n∑\n{ }\nNJ\nTA\nLearn something real, one lesson at a time.\nEnglish & বাংলা · pay in BDT · lifetime access"
+}

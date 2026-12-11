@@ -1,0 +1,9 @@
+{
+ "en pending": "Confirming your payment… /  / This usually takes a few seconds. Please keep this page open.",
+ "bn pending": "আপনার পেমেন্ট নিশ্চিত করা হচ্ছে… /  / সাধারণত কয়েক সেকেন্ড লাগে। পৃষ্ঠাটি খোলা রাখুন।",
+ "en paid": "Payment successful /  / Spoken English Foundations · BDT 1,500 · ORD-2026-000001. A receipt was emailed to you.",
+ "bn paid": "পেমেন্ট সফল /  / Spoken English Foundations · ৳ 1,500 · ORD-2026-000001। রসিদ আপনার ইমেইলে পাঠানো হয়েছে।",
+ "expiredOrderId": "01a24090-868e-72e4-b2e7-62775ed7d7b3",
+ "en after 90s": "Waiting for bank confirmation /  / Your payment is received and waiting for bank confirmation. We will email you. You do not need to pay again.",
+ "pollsIn90s": 31
+}

@@ -1,0 +1,51 @@
+{
+ "login": {
+  "n": 12,
+  "throttled": 2,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "2e66681e-2e6c-4762-8f61-aafe6a985684"
+  }
+ },
+ "register": {
+  "n": 7,
+  "throttled": 2,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "ce27b684-8848-4a95-a80c-f249c30a4ccc"
+  }
+ },
+ "forgot": {
+  "n": 7,
+  "throttled": 2,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "49b9fd53-6822-4dda-be0d-03619b554e99"
+  }
+ },
+ "reset": {
+  "n": 12,
+  "throttled": 2,
+  "body": {
+   "code": "RATE_LIMITED",
+   "message": "RATE_LIMITED",
+   "details": {
+    "retryAfterSeconds": 60
+   },
+   "requestId": "d1e444bf-e37f-479a-b9a4-bfd26e6b5ae4"
+  }
+ },
+ "ui": "Welcome back\nToo many attempts. Please wait a moment and try again.\nEmail\nPassword\nShow password\nForgot password?\nLog in\n\nNew here? Sign up"
+}

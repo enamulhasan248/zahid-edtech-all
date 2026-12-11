@@ -1,0 +1,132 @@
+{
+ "free": true,
+ "bdt": true,
+ "language=bn": {
+  "url": "http://localhost:3000/en/courses?language=bn",
+  "apiTotal": 3,
+  "apiSlugs": [
+   "qa-bangla-mx8svc9q9ds7",
+   "course-357db9",
+   "course"
+  ],
+  "uiSlugs": [
+   "qa-bangla-mx8svc9q9ds7",
+   "course-357db9",
+   "course"
+  ],
+  "countText": "3 courses"
+ },
+ "price=free": {
+  "url": "http://localhost:3000/en/courses?price=free",
+  "apiTotal": 2,
+  "apiSlugs": [
+   "qa-free-mx8svc9q9ds7",
+   "digital-marketing-basics"
+  ],
+  "uiSlugs": [
+   "qa-free-mx8svc9q9ds7",
+   "digital-marketing-basics"
+  ],
+  "countText": "2 courses"
+ },
+ "price=paid": {
+  "url": "http://localhost:3000/en/courses?price=paid",
+  "apiTotal": 8,
+  "apiSlugs": [
+   "qa-other-renamed-mx8v8754qm6r",
+   "qa-bangla-mx8svc9q9ds7",
+   "qa-paid-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "course-357db9",
+   "python-for-beginners",
+   "course",
+   "spoken-english-foundations"
+  ],
+  "uiSlugs": [
+   "qa-other-renamed-mx8v8754qm6r",
+   "qa-bangla-mx8svc9q9ds7",
+   "qa-paid-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "course-357db9",
+   "python-for-beginners",
+   "course",
+   "spoken-english-foundations"
+  ],
+  "countText": "8 courses"
+ },
+ "teacher=01a2381c-71ea-70f8-ba6f-60812f632bb4": {
+  "url": "http://localhost:3000/en/courses?teacher=01a2381c-71ea-70f8-ba6f-60812f632bb4",
+  "apiTotal": 1,
+  "apiSlugs": [
+   "course-357db9"
+  ],
+  "uiSlugs": [
+   "course-357db9"
+  ],
+  "countText": "1 course"
+ },
+ "sort=price_asc": {
+  "url": "http://localhost:3000/en/courses?sort=price_asc",
+  "apiTotal": 10,
+  "apiSlugs": [
+   "qa-free-mx8svc9q9ds7",
+   "digital-marketing-basics",
+   "qa-bangla-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "qa-paid-mx8svc9q9ds7",
+   "qa-other-renamed-mx8v8754qm6r",
+   "course",
+   "spoken-english-foundations",
+   "course-357db9",
+   "python-for-beginners"
+  ],
+  "uiSlugs": [
+   "qa-free-mx8svc9q9ds7",
+   "digital-marketing-basics",
+   "qa-bangla-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "qa-paid-mx8svc9q9ds7",
+   "qa-other-renamed-mx8v8754qm6r",
+   "course",
+   "spoken-english-foundations",
+   "course-357db9",
+   "python-for-beginners"
+  ],
+  "countText": "10 courses"
+ },
+ "sort=newest": {
+  "url": "http://localhost:3000/en/courses?sort=newest",
+  "apiTotal": 10,
+  "apiSlugs": [
+   "qa-other-renamed-mx8v8754qm6r",
+   "qa-bangla-mx8svc9q9ds7",
+   "qa-paid-mx8svc9q9ds7",
+   "qa-free-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "digital-marketing-basics",
+   "course-357db9",
+   "python-for-beginners",
+   "course",
+   "spoken-english-foundations"
+  ],
+  "uiSlugs": [
+   "qa-other-renamed-mx8v8754qm6r",
+   "qa-bangla-mx8svc9q9ds7",
+   "qa-paid-mx8svc9q9ds7",
+   "qa-free-mx8svc9q9ds7",
+   "ui-test-mx6xu0h3",
+   "digital-marketing-basics",
+   "course-357db9",
+   "python-for-beginners",
+   "course",
+   "spoken-english-foundations"
+  ],
+  "countText": "10 courses"
+ },
+ "zero": {
+  "text": [
+   "No courses match these filters",
+   "Clear filters"
+  ]
+ }
+}

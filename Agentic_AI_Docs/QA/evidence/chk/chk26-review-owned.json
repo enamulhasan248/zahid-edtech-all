@@ -1,0 +1,11 @@
+{
+ "wrongIpn": 200,
+ "orderAfterWrong": "PENDING",
+ "en afterWrong": "Confirming your payment… / This usually takes a few seconds. Please keep this page open.",
+ "bn afterWrong": "আপনার পেমেন্ট নিশ্চিত করা হচ্ছে… / সাধারণত কয়েক সেকেন্ড লাগে। পৃষ্ঠাটি খোলা রাখুন।",
+ "goodIpn": 200,
+ "dupIpn": 200,
+ "orderFinal": "PAID",
+ "en final": "Payment successful / কিউএ বাংলা কোর্স mx8svc9q9ds7 · BDT 800 · ORD-2026-000032. A receipt was emailed to you. / Start learning / View order",
+ "bn final": "পেমেন্ট সফল / কিউএ বাংলা কোর্স mx8svc9q9ds7 · ৳ 800 · ORD-2026-000032। রসিদ আপনার ইমেইলে পাঠানো হয়েছে। / শেখা শুরু করুন / অর্ডার দেখুন"
+}

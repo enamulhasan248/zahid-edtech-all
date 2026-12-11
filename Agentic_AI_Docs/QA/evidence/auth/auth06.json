@@ -1,0 +1,25 @@
+{
+ "ok": 200,
+ "reused": "TOKEN_ALREADY_USED",
+ "tampered": [
+  422,
+  "TOKEN_EXPIRED"
+ ],
+ "expired": "TOKEN_EXPIRED",
+ "lockSeq": [
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED",
+  "TOKEN_EXPIRED"
+ ],
+ "afterLock": 200,
+ "ui": {
+  "used": "Already verified\n\nYour email was verified earlier.\n\nGo to My learning",
+  "bad": "This link has expired\n\nRequest a new one below.\n\nResend link",
+  "expired": "This link has expired\n\nRequest a new one below.\n\nResend link"
+ }
+}

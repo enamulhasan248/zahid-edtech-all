@@ -1,0 +1,81 @@
+{
+ "patch": 200,
+ "me": {
+  "id": "01a2381c-716b-75e1-a97e-432a1c022947",
+  "role": "PLATFORM_ADMIN"
+ },
+ "latestHistory": [
+  {
+   "id": "271",
+   "occurredAt": "2026-12-03T02:51:28.740Z",
+   "table": "refunds",
+   "rowId": "01a239d0-65d9-75b8-ac8c-7c6df9189a4f",
+   "operation": "UPDATE",
+   "action": "REFUND_REQUESTED",
+   "courseId": "01a2381c-7b8f-75d8-a941-f62339e7ddc0",
+   "targetUserId": "01a2381c-7220-76c0-a8c9-478e389c96d5",
+   "changedColumns": [
+    "status",
+    "external_reference",
+    "processed_by_id",
+    "completed_at"
+   ],
+   "oldValues": {
+    "status": "REQUESTED",
+    "completed_at": null,
+    "processed_by_id": null,
+    "external_reference": null
+   },
+   "newValues": {
+    "status": "COMPLETED",
+    "completed_at": "2026-12-03 02:51:28.740000",
+    "processed_by_id": "01a2381c-716b-75e1-a97e-432a1c022947",
+    "external_reference": "BKASH-TRX-E2E"
+   },
+   "actorType": "USER",
+   "actorUserId": "01a2381c-716b-75e1-a97e-432a1c022947",
+   "actorName": "Imran Chowdhury",
+   "actorRole": "PLATFORM_ADMIN",
+   "reason": "Student asked within 7 days",
+   "source": "api",
+   "requestId": "b01025e0-d4bc-4592-9323-98929b4f9afd",
+   "ip": "::1"
+  },
+  {
+   "id": "270",
+   "occurredAt": "2026-12-03T02:51:28.740Z",
+   "table": "enrollments",
+   "rowId": "01a23841-c730-7da3-b7af-1f6c84e2f86f",
+   "operation": "UPDATE",
+   "action": "REFUND_REQUESTED",
+   "courseId": "01a2381c-7b8f-75d8-a941-f62339e7ddc0",
+   "targetUserId": "01a2381c-7220-76c0-a8c9-478e389c96d5",
+   "changedColumns": [
+    "status",
+    "revoked_at",
+    "revoked_by_id",
+    "revoke_reason"
+   ],
+   "oldValues": {
+    "status": "ACTIVE",
+    "revoked_at": null,
+    "revoke_reason": null,
+    "revoked_by_id": null
+   },
+   "newValues": {
+    "status": "REVOKED",
+    "revoked_at": "2026-12-03 02:51:28.740000",
+    "revoke_reason": "Refund 01a239d0-65d9-75b8-ac8c-7c6df9189a4f",
+    "revoked_by_id": "01a2381c-716b-75e1-a97e-432a1c022947"
+   },
+   "actorType": "USER",
+   "actorUserId": "01a2381c-716b-75e1-a97e-432a1c022947",
+   "actorName": "Imran Chowdhury",
+   "actorRole": "PLATFORM_ADMIN",
+   "reason": "Student asked within 7 days",
+   "source": "api",
+   "requestId": "b01025e0-d4bc-4592-9323-98929b4f9afd",
+   "ip": "::1"
+  }
+ ]
+}

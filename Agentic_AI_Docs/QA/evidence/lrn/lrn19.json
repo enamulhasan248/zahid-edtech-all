@@ -1,0 +1,6 @@
+{
+ "before": "Chapter 1\n\nTemp lesson\n\nTemp body.\n\nPrevious\nMark as complete\nBack to the course",
+ "unpublish": 200,
+ "afterAction": "Temp lesson\n\nTemp body.\n\nPrevious\nCompleted\nBack to the course",
+ "afterReload": "This lesson was removed by the teacher.\nBack to the course"
+}

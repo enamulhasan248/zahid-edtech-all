@@ -1,0 +1,66 @@
+{
+ "studioAdminEvents": "6",
+ "overview": {
+  "status": 200,
+  "keys": [
+   "period",
+   "current",
+   "previous",
+   "revenueByDay",
+   "topCourses",
+   "topSources",
+   "needsAttention",
+   "computedAt"
+  ],
+  "sample": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-04\"},\"current\":{\"visits\":274,\"signups\":86,\"paidOrders\":23,\"revenue\":\"19100.00\",\"refunds\":\"2700.00\",\"netRevenue\":\"16400.00\",\"paymentFailureRate\":14.8},\"previous\":{\"visits\":0,\"signups\":0,\"paidOrders\":0,\"revenue\":\"0.00\",\"refunds\":\"0.00\",\"netRevenue\":\"0.00\",\"paymentFailureRate\":0},\"revenueByDay\":[{\"day\":\"2026-12-03\",\"paidOrders\":10,\"revenue\":\"14900.00\",\"refunds\":\"1500.00\",\"net\":\"13400.00\"},{\"day\":\"2026-12-04\",\"paidOrders\":13,\"revenue\":\"4200.00\",\"refunds\":"
+ },
+ "acquisition": {
+  "status": 200,
+  "keys": [
+   "period",
+   "bySource",
+   "byDay"
+  ],
+  "sample": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-04\"},\"bySource\":[{\"channel\":\"DIRECT\",\"campaign\":\"\",\"visits\":265,\"uniqueVisitors\":205,\"signups\":85,\"checkouts\":40,\"paidOrders\":23,\"revenue\":\"19100.00\",\"adSpend\":\"0.00\",\"signupRate\":41.5,\"costPerAcquisition\":\"0.00\"},{\"channel\":\"GOOGLE_ADS\",\"campaign\":\"qa-chk30\",\"visits\":4,\"uniqueVisitors\":2,\"signups\":0,\"checkouts\":0,\"paidOrders\":0,\"revenue\":\"0.00\",\"adSpend\":\"0.00\",\"signupRate\":0,\"costPerAcquisition\":null},{\"channel\":\"REFERRAL\",\"campaign\":\"\",\"visits\":3,\""
+ },
+ "courses": {
+  "status": 200,
+  "keys": [
+   "period",
+   "courses"
+  ],
+  "sample": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-04\"},\"courses\":[{\"courseId\":\"01a2381c-7b8f-75d8-a941-f62339e7ddc0\",\"title\":\"Spoken English Foundations\",\"timeOnPage\":{\"pageViews\":0,\"avgEngagedSeconds\":0},\"funnel\":{\"views\":0,\"signups\":0,\"checkouts\":4,\"paid\":4,\"viewToPaidRate\":0}},{\"courseId\":\"01a2381c-8ec6-71fc-a9d6-ab26255fa3f4\",\"title\":\"বাংলা ব্যাকরণ ও রচনা\",\"timeOnPage\":{\"pageViews\":0,\"avgEngagedSeconds\":0},\"funnel\":{\"views\":0,\"signups\":0,\"checkouts\":1,\"paid\":1,\"viewToPaidRate\":0}},{\"courseId\":\"01"
+ },
+ "sales": {
+  "status": 200,
+  "keys": [
+   "period",
+   "byCourse",
+   "byDay",
+   "bySource",
+   "payments",
+   "repeatPurchase"
+  ],
+  "sample": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-04\"},\"byCourse\":[{\"courseId\":\"01a2381c-971e-77cb-a5b4-a8d44ccd29f9\",\"title\":\"Python for Beginners\",\"paidOrders\":2,\"revenue\":\"5000.00\",\"refunds\":\"0.00\",\"net\":\"5000.00\"},{\"courseId\":\"01a2381c-7b8f-75d8-a941-f62339e7ddc0\",\"title\":\"Spoken English Foundations\",\"paidOrders\":4,\"revenue\":\"6000.00\",\"refunds\":\"1500.00\",\"net\":\"4500.00\"},{\"courseId\":\"01a2381c-a0c8-75fb-ac2d-38ac477d2737\",\"title\":\"এসএসসি উচ্চতর গণিত\",\"paidOrders\":1,\"revenue\":\"1800.00\",\"refunds\":\"0"
+ },
+ "engagement": {
+  "status": 200,
+  "keys": [
+   "period",
+   "weeklyActiveStudents",
+   "teacherActivity",
+   "searchTerms"
+  ],
+  "sample": "{\"period\":{\"from\":\"2026-12-01\",\"to\":\"2026-12-04\"},\"weeklyActiveStudents\":[{\"weekStarting\":\"2026-11-30\",\"students\":8}],\"teacherActivity\":[{\"teacherId\":\"01a2381c-719c-7261-8231-d6cc5e716794\",\"fullName\":\"Nusrat Jahan\",\"actions\":{\"COURSE_CREATED\":13,\"NODE_CREATED\":63,\"LESSON_PUBLISHED\":56,\"QUIZ_QUESTION_ADDED\":32,\"NODE_PUBLISHED\":23,\"COURSE_PUBLISHED\":10}},{\"teacherId\":\"01a2381c-71d4-7259-ba5f-6e9d5438c55e\",\"fullName\":\"Rafiq Hasan\",\"actions\":{\"COURSE_CREATED\":3,\"NODE_CREATED\":14,\"LESSON_PUBLISHED\":1"
+ },
+ "dbZeroSearches": "'\t4\nnusrat\t3\nfreeze when they have to speak\t3",
+ "dbQuizAttemptsNonPreview": "0",
+ "dbRevenue": "22460.00/2900.00",
+ "dhakaRollupDays": "2026-12-03,2026-12-04",
+ "freshness": null,
+ "ui /en/admin/analytics": "Analytics\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nRollups update at about 00:30 Dhaka time each night; today’s figures are live.\nSIGNUPS\n86\nNET REVENUE\nBDT 16,400\nSIGNUP → PAID\n26.7%\nPAYMENT FAILURE RATE\n14.8%\nAcquisition\nCourse performance\nSales & payments\nEngagement",
+ "ui /en/admin/analytics/acquisition": "Acquisition\n\nVisits without campaign tags count as Direct.\n\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\n2026-12-03\n2026-12-04\n2026-12-03\t89\n2026-12-04\t185\nSOURCE\tCAMPAIGN\tVISITS\tSIGNUPS\tSIGNUP RATE\tPAID\tREVENUE\tAD SPEND\tCOST / SALE\nDIRECT\t—\t265\t85\t41.5%\t23\tBDT 19,100\tBDT 0\tBDT 0\nGOOGLE_ADS\tqa-chk30\t4\t0\t0%\t0\tBDT 0\tBDT 0\t—\nREFERRAL\t—\t3\t0\t0%\t0\tBDT 0\tBDT 0\t—\nFACEBOOK\tqa\t2\t1\t100%\t0\tBDT 0\tBDT 0\t—\nAd spend\nDate\nSource\nFACEBOOK\nINSTAGRAM\nYOUTUBE\nTIKTOK\nGOOGLE_ADS\nLINKEDIN\nEMAIL\nREFERRAL\nORGANIC_SEARCH\nDIRECT\nOTHER\nCampaign\nAmount (BDT)\nAdd\n\nNo ad spend entered.",
+ "ui /en/admin/analytics/sales": "Sales & payments\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nPAYMENT FAILURE RATE\n14.8%\nABANDONED CHECKOUTS\n5%\nREPEAT BUYERS\n33.3%\nBUYERS\n12\nNet revenue by day\n2026-12-03\n2026-12-04\n2026-12-03\tBDT 13,400\n2026-12-04\tBDT 3,000\nBy course\nPython for Beginners\nBDT 5,000\nSpoken English Foundations\nBDT 4,500\nএসএসসি উচ্চতর গণিত\nBDT 1,800\nবাংলা ব্যাকরণ ও রচনা\nBDT 1,200\nQA Other Course mx8svc9q9ds7\nBDT 1,200\nQA Paid Course mx8svc9q9ds7\nBDT 1,000\nUI Test mx6xu0h3\nBDT 900\nকিউএ বাংলা কোর্স mx8svc9q9ds7\nBDT 800\nDigital Marketing Basics\nBDT 0\nQA Free Course mx8svc9q9ds7\nBDT 0\nQA Unpublished Course mx8svc9q9ds",
+ "ui /en/admin/analytics/engagement": "Engagement\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nWeekly active students\n2026-11-30\n2026-11-30\t8\nTeacher activity\nTEACHER\tACTIONS\nNusrat Jahan\t\nCOURSE CREATED: 13\nITEM ADDED: 63\nLESSON PUBLISHED: 56\nQUESTION ADDED: 32\nITEM PUBLISHED: 23\nCOURSE PUBLISHED: 10\n\nRafiq Hasan\t\nCOURSE CREATED: 3\nITEM ADDED: 14\nLESSON PUBLISHED: 10\nITEM PUBLISHED: 5\nQUESTION ADDED: 5\nCOURSE PUBLISHED: 2\n\nTanvir Ahmed\t\nCOURSE CREATED: 1\nITEM ADDED: 7\nLESSON PUBLISHED: 8\nQUESTION ADDED: 2\nITEM PUBLISHED: 3\nCOURSE PUBLISHED: 1\n\nMaliha Rahman\t\nCOURSE CREATED: 1\nITEM ADDED: 4\nLESSON PUBLISHED: 4\nQUESTION ADDED: 2\nITEM ",
+ "ui /en/admin/analytics/courses": "Course performance\nPeriod\nToday\n7 days\n30 days\n90 days\nCustom\nCourse\nAll\nQA Other Course mx8svc9q9ds7\nQA Tree mx8xxebz91ag\nবাংলা শিরোনাম\nQA Latin Title mx8xx865z9ku\nবাংলা শিরোনাম কিউএ\nকিউএ বাংলা কোর্স mx8svc9q9ds7\nQA temp pw course\nSpoken English Foundations\nQA Unpublished Course mx8svc9q9ds7\nQA Draft Course mx8svc9q9ds7\nQA Paid Course mx8svc9q9ds7\nQA Free Course mx8svc9q9ds7\nUI Test mx6xu0h3\nWeb Design with HTML & CSS\nDigital Marketing Basics\nএসএসসি উচ্চতর গণিত\nPython for Beginners\nবাংলা ব্যাকরণ ও রচনা\nCOURSE\tPAGE VIEWS\tAVG. TIME ON PAGE\tVISITORS\tSIGNUPS\tCHECKOUTS\tPAID\tVISITOR → PAID\nSpoken E"
+}

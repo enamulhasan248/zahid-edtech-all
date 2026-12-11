@@ -1,0 +1,14 @@
+{
+ "free": {
+  "url": "http://localhost:3000/en/courses/spoken-english-foundations/preview/01a2381c-7c9f-769f-892f-4f77edd05ce5",
+  "banner": true,
+  "buy": true,
+  "locked": false
+ },
+ "paid": {
+  "url": "http://localhost:3000/en/courses/spoken-english-foundations/preview/01a2381c-8b65-77c3-9886-b7bc1c4cf25a",
+  "locked": true,
+  "leaked": false,
+  "api": "NOT_ENROLLED"
+ }
+}

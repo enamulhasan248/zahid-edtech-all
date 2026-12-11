@@ -1,0 +1,9 @@
+{
+ "client": {
+  "stayed": true,
+  "text": "Full name\nEmail\nPassword\n\nAt least 10 characters, not a common password · Good\n\nInterface language\nInterface language\nEnglish\nবাংলা\nI agree to the Terms and the Privacy policy\nSign up"
+ },
+ "server": {
+  "s": 201
+ }
+}

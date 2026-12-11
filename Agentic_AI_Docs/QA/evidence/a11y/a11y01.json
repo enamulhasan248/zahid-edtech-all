@@ -1,0 +1,124 @@
+{
+ "W1-01 home en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-01 home bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-02 catalog en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-02 catalog bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-04 course en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-04 course bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-08 register en": [
+  "serious label-content-name-mismatch ×1: .gap-2"
+ ],
+ "W1-08 register bn": [
+  "serious label-content-name-mismatch ×1: .gap-2"
+ ],
+ "W1-11 login en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-11 login bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-18 checkout en": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-18 checkout bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-20 result en": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-20 result bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-21 my learning en": [
+  "serious aria-progressbar-name ×4: article:nth-child(1) > .p-4.gap-2\\.5.flex-1 > .gap-2.flex-col.flex > .gap-2\\.5.items-center.flex > .h-2\\.5.min-w-10[role=\"progressbar\"]",
+  "serious label-content-name-mismatch ×2: a[aria-label=\"Shikhi home\"]"
+ ],
+ "W1-21 my learning bn": [
+  "serious aria-progressbar-name ×4: article:nth-child(1) > .p-4.gap-2\\.5.flex-1 > .gap-2.flex-col.flex > .gap-2\\.5.items-center.flex > .h-2\\.5.min-w-10[role=\"progressbar\"]",
+  "serious label-content-name-mismatch ×2: a[aria-label=\"শিখি হোম\"]"
+ ],
+ "W1-23 player en": [],
+ "W1-23 player bn": [],
+ "W1-25 quiz en": [],
+ "W1-25 quiz bn": [],
+ "W2-07 content en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W2-07 content bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"অ্যাকাউন্ট\"]"
+ ],
+ "W2-08 lesson editor en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]",
+  "critical label ×1: input[type=\"file\"]"
+ ],
+ "W2-08 lesson editor bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"অ্যাকাউন্ট\"]",
+  "critical label ×1: input[type=\"file\"]"
+ ],
+ "W2-11 quiz builder en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W2-11 quiz builder bn": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"অ্যাকাউন্ট\"]"
+ ],
+ "W3-01 admin dash en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-01 admin dash bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-03 users en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-03 users bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-04 create teacher en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-04 create teacher bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-10 orders en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-10 orders bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-11 order detail en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-11 order detail bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-12 payments en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-12 payments bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-18 refunds en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-18 refunds bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ],
+ "W3-19 analytics en": [
+  "serious label-content-name-mismatch ×1: a[aria-label=\"Account\"]"
+ ],
+ "W3-19 analytics bn": [
+  "serious label-content-name-mismatch ×2: a[aria-label=\"14টি সতর্কতা\"]"
+ ]
+}

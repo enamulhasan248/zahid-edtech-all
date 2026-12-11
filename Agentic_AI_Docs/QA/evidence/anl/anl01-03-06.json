@@ -1,0 +1,26 @@
+{
+ "cookie": {
+  "name": "anon_id",
+  "httpOnly": false,
+  "sameSite": "Lax",
+  "expiresDays": 365
+ },
+ "touches": [
+  "FACEBOOK|qa-anl01|QAFB|https://l.facebook.com/|/en/courses|64",
+  "FACEBOOK|qa-anl01|QAFB|https://l.facebook.com/|/en/courses|64"
+ ],
+ "noticeShown": true,
+ "noticeAfterDismiss": false,
+ "events": [
+  "page_leave|/en/courses|4",
+  "page_view|/en/courses|",
+  "page_view|/en/courses|",
+  "page_leave|/en/teachers|1",
+  "page_view|/en/teachers|",
+  "page_view|/en/teachers|",
+  "page_view|/en/about|",
+  "page_leave|/en/about|2",
+  "page_view|/en/about|",
+  "page_leave|/en/about|1793"
+ ]
+}

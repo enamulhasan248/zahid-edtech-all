@@ -1,0 +1,60 @@
+{
+ "roundTrip": {
+  "title": "বাংলা পাঠ ক্ষ্ম 😀",
+  "bodyOk": true
+ },
+ "searchBn": 1,
+ "reviewBn": true,
+ "overflow": {
+  "/bn": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/courses": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/courses/spoken-english-foundations": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/checkout/qa-paid-mx8svc9q9ds7": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/account/orders": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/studio/courses/01a2381c-7b8f-75d8-a941-f62339e7ddc0": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান"
+   ]
+  },
+  "/bn/admin/users": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান",
+    "14"
+   ]
+  },
+  "/bn/admin/orders": {
+   "pageScrollX": false,
+   "clipped": [
+    "মূল অংশে যান",
+    "14"
+   ]
+  }
+ }
+}

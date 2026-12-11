@@ -1,0 +1,28 @@
+{
+ "algNone": 401,
+ "roleChanged": 401,
+ "expired": 401,
+ "garbage": 401,
+ "meRole": "422 VALIDATION_FAILED",
+ "meStatus": "422 VALIDATION_FAILED",
+ "courseAdminId": "422 VALIDATION_FAILED",
+ "priceByTeacher": "422 VALIDATION_FAILED",
+ "noLockVersion": "422 VALIDATION_FAILED",
+ "meAfter": "STUDENT",
+ "signedUrl": {
+  "status": 200,
+  "cache": "no-store",
+  "ttl": 300
+ },
+ "bucketList": 403,
+ "traversal": "courses/01a24073-c9ca-71f9-9867-5a470e229dab/01a24108-3b8c-75d1-9aa8-76ba3be236b1/.._.._.._etc_passwd.png",
+ "svg": "422 VALIDATION_FAILED",
+ "logs": {
+  "password": 0,
+  "bearer": 0,
+  "refreshCookie": 0,
+  "amzSig": 0,
+  "storePw": 0,
+  "size": 1046555
+ }
+}

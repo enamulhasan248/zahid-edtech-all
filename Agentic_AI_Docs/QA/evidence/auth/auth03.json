@@ -1,0 +1,8 @@
+{
+ "register": "EMAIL_TAKEN",
+ "loginUpper": 200,
+ "forgotMixed": 204,
+ "forgotMailSent": true,
+ "createTeacher": "EMAIL_TAKEN",
+ "patchMe": "EMAIL_TAKEN"
+}

@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "api": {
+   "chapters": 3,
+   "lessons": 7,
+   "videos": 0,
+   "pdfs": 1,
+   "images": 1,
+   "files": 0,
+   "quizzes": 2
+  },
+  "outlineLessons": 7,
+  "outlineQuizzes": 2,
+  "db": "CHAPTER\t3\nLESSON\t7\nQUIZ\t2"
+ },
+ "visitor": {
+  "buy": 1,
+  "buyHref": "/en/login?returnTo=%2Fcheckout%2Fspoken-english-foundations",
+  "coupon": true,
+  "cont": false,
+  "studio": false,
+  "snippet": "Skip to content\nS\nShikhi\nCourses\nTeachers\nSearch\nEN\nবাংলা\nLog in\nSign up\nCourses\n/\nSpoken English Foundations\nSpoken English Foundations\nENGLISH\n\nSpeak clearly and confidently in everyday situations.\n\n★★★★★\n4.5 average · 2 reviews\nNJ\nNusrat Jahan\nRH\nRafiq Hasan\nThis course includes\nChapters\n3\nLesson"
+ },
+ "sections": {
+  "Breadcrumb": true,
+  "This course includes": true,
+  "Overview": true,
+  "Course outline": true,
+  "Teachers": true,
+  "7-day refund": true,
+  "Student reviews": true
+ },
+ "teacherLinks": 4,
+ "visitorBuyGoesTo": "http://localhost:3000/en/login?returnTo=%2Fcheckout%2Fspoken-english-foundations",
+ "student": {
+  "buy": 0,
+  "buyHref": null,
+  "coupon": false,
+  "cont": true,
+  "studio": false,
+  "snippet": "Skip to content\nS\nShikhi\nCourses\nTeachers\nSearch\nEN\nবাংলা\nMA\nCourses\n/\nSpoken English Foundations\nSpoken English Foundations\nENGLISH\n\nSpeak clearly and confidently in everyday situations.\n\n★★★★★\n4.5 average · 2 reviews\nNJ\nNusrat Jahan\nRH\nRafiq Hasan\nThis course includes\nChapters\n3\nLessons\n7\nVideos\n0"
+ },
+ "nonEnrolled": {
+  "buy": 1,
+  "buyHref": "/en/checkout/spoken-english-foundations",
+  "coupon": true,
+  "cont": false,
+  "studio": false,
+  "snippet": "Skip to content\nS\nShikhi\nCourses\nTeachers\nSearch\nEN\nবাংলা\nQF\nCourses\n/\nSpoken English Foundations\nSpoken English Foundations\nENGLISH\n\nSpeak clearly and confidently in everyday situations.\n\n★★★★★\n4.5 average · 2 reviews\nNJ\nNusrat Jahan\nRH\nRafiq Hasan\nThis course includes\nChapters\n3\nLessons\n7\nVideos\n0"
+ },
+ "teacher": {
+  "buy": 0,
+  "buyHref": null,
+  "coupon": false,
+  "cont": false,
+  "studio": true,
+  "snippet": "Skip to content\nS\nShikhi\nCourses\nTeachers\nSearch\nEN\nবাংলা\nRH\nPreview mode — your progress and quiz attempts are not counted.\nBack to Studio\nCourses\n/\nSpoken English Foundations\nSpoken English Foundations\nENGLISH\n\nSpeak clearly and confidently in everyday situations.\n\n★★★★★\n4.5 average · 2 reviews\nNJ"
+ },
+ "admin": {
+  "buy": 1,
+  "buyHref": "/en/checkout/spoken-english-foundations",
+  "coupon": true,
+  "cont": false,
+  "studio": true,
+  "snippet": "Skip to content\nS\nShikhi\nCourses\nTeachers\nSearch\nEN\nবাংলা\nIC\nPreview mode — your progress and quiz attempts are not counted.\nBack to Admin console\nCourses\n/\nSpoken English Foundations\nSpoken English Foundations\nENGLISH\n\nSpeak clearly and confidently in everyday situations.\n\n★★★★★\n4.5 average · 2 rev"
+ }
+}

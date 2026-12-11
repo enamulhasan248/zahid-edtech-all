@@ -1,0 +1,7 @@
+{
+ "forced": true,
+ "refreshes": 1,
+ "url": "/en/account/orders",
+ "errorShown": false,
+ "text": "My learning\nOrders\nProfile\nOrders\nStatus\nAll statuses\nPending\nPaid\nExpired\nCancelled\nPartially refunded\nRefunded\nOrders\nORDER\tDATE\tCOURSE\tAMOUNT\tORDER STATUS\tPAYMENT\t\nORD-2026-000008\t3 Dec 2026\tSpoken English Foundations\tBDT 1,500\tPAID\tVALIDATED\tView\nORD-2026-000006\t3 Dec 2026\tPython for Beginners\tB"
+}

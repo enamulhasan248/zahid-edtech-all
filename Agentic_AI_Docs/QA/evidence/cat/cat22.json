@@ -1,0 +1,15 @@
+{
+ "addTeam": 201,
+ "suspend": 200,
+ "profile404": true,
+ "unknown404": true,
+ "nusratProfile": {
+  "name": true,
+  "courses": 6
+ },
+ "inDirectory": false,
+ "inSearch": false,
+ "profileApi": 404,
+ "listedOnCourse": true,
+ "reactivate": 200
+}

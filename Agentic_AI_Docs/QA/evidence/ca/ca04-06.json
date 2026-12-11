@@ -1,0 +1,16 @@
+{
+ "price 0": 200,
+ "price 5": "422 PRICE_BELOW_GATEWAY_MIN",
+ "price 10": 200,
+ "price 999.5": 200,
+ "price -1": "422 VALIDATION_FAILED {\"price\":\"INVALID\"}",
+ "price abc": "422 VALIDATION_FAILED {\"price\":\"INVALID\"}",
+ "price 12.345": "422 VALIDATION_FAILED {\"price\":\"INVALID\"}",
+ "price restore": 200,
+ "pct101": "422 VALIDATION_FAILED {\"discountValue\":\"INVALID\"}",
+ "fixedOverPrice": 201,
+ "endBeforeStart": "422 VALIDATION_FAILED {\"endsAt\":\"INVALID\"}",
+ "maxZero": "422 VALIDATION_FAILED {\"maxRedemptions\":\"INVALID\"}",
+ "editUsedValue": "409 COUPON_IN_USE",
+ "lowerBelowUsage": "409 COUPON_LIMIT_BELOW_USAGE"
+}

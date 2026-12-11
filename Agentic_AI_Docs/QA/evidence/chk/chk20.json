@@ -1,0 +1,7 @@
+{
+ "created": "2026-12-04T11:52:16.989Z",
+ "finalStatus": "EXPIRED",
+ "couponCountBefore": "RESERVED",
+ "couponCountAfter": "RELEASED",
+ "payAfter": "ORDER_NOT_PAYABLE"
+}
