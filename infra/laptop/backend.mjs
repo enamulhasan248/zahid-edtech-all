@@ -7,8 +7,15 @@
 // Settings that differ from apps/api/.env live in apps/api/.env.public (DATABASE_URL, REDIS_URL, WEB_ORIGIN…);
 // this script rewrites only API_PUBLIC_URL and S3_ENDPOINT there. Vercel access needs a token in
 // .tmp/vercel-token (one line, gitignored); without it the new address is only written to .tmp/public/address.txt.
+//
+// Mailpit is published too, behind a password: a local proxy on :8026 asks for the user/password stored in
+// .tmp/mailpit-auth.txt ("user:password", generated on first run) and forwards to Mailpit on :8025. Local tools
+// keep using :8025 without a password; the public link is in .tmp/public/address.txt.
 import { spawn, execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 import fs from "node:fs";
+import http from "node:http";
+import net from "node:net";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -19,6 +26,9 @@ const TOKEN_FILE = path.join(ROOT, ".tmp/vercel-token");
 const VERCEL_PROJECT = "shikhi-edtech-frontend-3myc";
 const VERCEL_TEAM = "enamul-hasans-projects";
 const PORT = 4100;
+const MAIL_AUTH_FILE = path.join(ROOT, ".tmp/mailpit-auth.txt");
+const MAILPIT = 8025;
+const MAIL_PROXY = 8026;
 fs.mkdirSync(LOGS, { recursive: true });
 
 const log = (...a) => {
@@ -121,12 +131,92 @@ async function waitReady() {
   return false;
 }
 
-// ---- Vercel ----
-async function updateVercel(apiUrl) {
+// ---- Mailpit behind a password ----
+function mailCredentials() {
+  if (!fs.existsSync(MAIL_AUTH_FILE))
+    fs.writeFileSync(
+      MAIL_AUTH_FILE,
+      `shikhi:${crypto.randomBytes(12).toString("base64url")}\n`,
+    );
+  return fs.readFileSync(MAIL_AUTH_FILE, "utf8").trim();
+}
+function startMailProxy() {
+  const expected = Buffer.from(
+    `Basic ${Buffer.from(mailCredentials()).toString("base64")}`,
+  );
+  const allowed = (req) => {
+    const got = Buffer.from(req.headers.authorization ?? "");
+    return (
+      got.length === expected.length && crypto.timingSafeEqual(got, expected)
+    );
+  };
+  const deny = 'Basic realm="Shikhi mail", charset="UTF-8"';
+  const server = http.createServer((req, res) => {
+    if (!allowed(req)) {
+      res.writeHead(401, {
+        "www-authenticate": deny,
+        "content-type": "text/plain",
+      });
+      return res.end("Login required");
+    }
+    const { authorization, ...headers } = req.headers;
+    const up = http.request(
+      {
+        host: "127.0.0.1",
+        port: MAILPIT,
+        path: req.url,
+        method: req.method,
+        headers,
+      },
+      (r) => (res.writeHead(r.statusCode ?? 502, r.headers), r.pipe(res)),
+    );
+    up.on("error", () =>
+      res.headersSent
+        ? res.destroy()
+        : (res.writeHead(502), res.end("Mailpit is not running")),
+    );
+    req.pipe(up);
+  });
+  // Live updates in the Mailpit UI use a websocket: pass the upgrade through after the same check.
+  server.on("upgrade", (req, socket, head) => {
+    if (!allowed(req))
+      return socket.end(
+        `HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: ${deny}\r\n\r\n`,
+      );
+    const up = net.connect(MAILPIT, "127.0.0.1", () => {
+      const lines = [`${req.method} ${req.url} HTTP/1.1`];
+      for (let i = 0; i < req.rawHeaders.length; i += 2)
+        if (req.rawHeaders[i].toLowerCase() !== "authorization")
+          lines.push(`${req.rawHeaders[i]}: ${req.rawHeaders[i + 1]}`);
+      up.write(lines.join("\r\n") + "\r\n\r\n");
+      up.write(head);
+      socket.pipe(up).pipe(socket);
+    });
+    up.on("error", () => socket.destroy());
+    socket.on("error", () => up.destroy());
+  });
+  server.listen(MAIL_PROXY, "127.0.0.1", () =>
+    log(`mail proxy on :${MAIL_PROXY} (password in .tmp/mailpit-auth.txt)`),
+  );
+}
+
+// ---- Public addresses (for you) ----
+function writeAddresses() {
   fs.writeFileSync(
     path.join(LOGS, "address.txt"),
-    `API_ORIGIN=${apiUrl}\nAPI_INTERNAL_URL=${apiUrl}/api/v1\n`,
+    [
+      apiUrl && `API_ORIGIN=${apiUrl}`,
+      apiUrl && `API_INTERNAL_URL=${apiUrl}/api/v1`,
+      mailUrl &&
+        `MAILPIT=${mailUrl}   (user and password: .tmp/mailpit-auth.txt)`,
+    ]
+      .filter(Boolean)
+      .join("\n") + "\n",
   );
+}
+
+// ---- Vercel ----
+async function updateVercel(apiUrl) {
   if (!fs.existsSync(TOKEN_FILE))
     return log(
       "no .tmp/vercel-token: set Vercel by hand, see .tmp/public/address.txt",
@@ -190,6 +280,7 @@ log("api built");
 
 let apiUrl = "",
   filesUrl = "",
+  mailUrl = "",
   started = false,
   vercelUrl = "",
   busy = Promise.resolve();
@@ -198,6 +289,7 @@ const tunnelUp = () => (busy = busy.then(bringUp));
 const bringUp = async () => {
   if (!apiUrl || !filesUrl) return;
   writeEnv(apiUrl, filesUrl);
+  writeAddresses();
   restartNode();
   if (!(await waitReady()))
     return log("API not ready after 3 minutes; see .tmp/public/main.err.log");
@@ -208,15 +300,21 @@ const bringUp = async () => {
     .then(() => (vercelUrl = apiUrl))
     .catch((e) => log("Vercel update failed:", e.message));
 };
-const keepTunnel = (name, port, set) => {
-  const p = startTunnel(name, port, (url) => (set(url), tunnelUp()));
+const keepTunnel = (name, port, onUrl) => {
+  const p = startTunnel(name, port, onUrl);
   p.on("exit", (code) => {
     log(`${name} tunnel exited (${code}); restarting in 5 s`);
-    setTimeout(() => keepTunnel(name, port, set), 5000);
+    setTimeout(() => keepTunnel(name, port, onUrl), 5000);
   });
 };
-keepTunnel("api", PORT, (u) => (apiUrl = u));
-keepTunnel("files", 8333, (u) => (filesUrl = u));
+keepTunnel("api", PORT, (u) => ((apiUrl = u), tunnelUp()));
+keepTunnel("files", 8333, (u) => ((filesUrl = u), tunnelUp()));
+startMailProxy();
+keepTunnel(
+  "mail",
+  MAIL_PROXY,
+  (u) => ((mailUrl = u), writeAddresses(), log(`mailpit online: ${u}`)),
+);
 
 // A dead quick tunnel can keep its process alive: check the public address every 5 minutes.
 setInterval(async () => {
