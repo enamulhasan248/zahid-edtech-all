@@ -1,8 +1,24 @@
-# Automatic HTTPS (Let's Encrypt) for both hostnames.
-{$API_HOST} {
-	reverse_proxy api:4000
+# Automatic HTTPS (Let's Encrypt) for every hostname below; http redirects to https.
+# Web and API share one domain, so the refresh cookie stays first-party and no CORS is needed.
+{$APP_HOST} {
+	encode zstd gzip
+	handle /api/v1/* {
+		reverse_proxy api:4000
+	}
+	# Uptime monitors
+	handle /healthz {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
 }
 
+www.{$APP_HOST} {
+	redir https://{$APP_HOST}{uri} permanent
+}
+
+# Presigned S3 URLs are signed for this host, so files keep their own subdomain.
 {$FILES_HOST} {
 	request_body {
 		max_size 2GB

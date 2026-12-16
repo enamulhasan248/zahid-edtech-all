@@ -1,0 +1,9 @@
+{
+  "identities": [
+    {
+      "name": "shikhi-api",
+      "credentials": [{ "accessKey": "<same as S3_ACCESS_KEY_ID in .env>", "secretKey": "<same as S3_SECRET_ACCESS_KEY in .env>" }],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

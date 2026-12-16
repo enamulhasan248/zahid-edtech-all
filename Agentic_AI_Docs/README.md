@@ -22,6 +22,7 @@ Condensed context for AI sessions. Source docs live in `Documents/` and win on a
 | `backend-spec.md` | 14 modules, ports, pipeline, errors, worker queues + schedule | Any backend work |
 | `api-contract.md` | Every endpoint: guard, request → response, errors, IDs | Writing or calling an endpoint |
 | `error-codes.md` | DB + API codes → HTTP → `errors.<CODE>` | Error handling, filter, web copy |
+| `hostinger-kvm-plan.md` | Proposed move to one Hostinger KVM VPS (Docker Compose + Caddy) | Hosting, deploy, infra work |
 | `requirements-trace.md` | Req ID → module, endpoint, test, status (master checklist) | Closing a slice, final check |
 
 ## Source documents (`Documents/`)
