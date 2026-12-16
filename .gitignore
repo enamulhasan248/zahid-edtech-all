@@ -29,3 +29,5 @@ node_modules/
 
 # VM storage keys (infra/vm)
 infra/vm/seaweedfs-s3.json
+infra/vm/rclone/
+infra/vm/backups/
