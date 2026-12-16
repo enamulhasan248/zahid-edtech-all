@@ -1,7 +1,15 @@
-# Free test hosting: everything except the web app runs on one VM (web is on Vercel).
+# Production on one VPS (Hostinger KVM, see Agentic_AI_Docs/hostinger-kvm-plan.md): web, API, worker, MySQL, Redis,
+# SeaweedFS (S3) and Caddy. Only Caddy publishes ports (80/443).
 # Run from this folder: docker compose up -d --build   (reads ./.env for values and ${...} below)
+# Staging extras (Mailpit): docker compose --profile staging up -d
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
 x-app: &app
-  build: ../..
+  <<: *logging
+  build: { context: ../.., target: api }
   image: shikhi-api
   env_file: .env
   restart: unless-stopped
@@ -11,6 +19,7 @@ x-app: &app
 
 services:
   mysql:
+    <<: *logging
     image: mysql:8.4
     restart: unless-stopped
     environment:
@@ -21,6 +30,7 @@ services:
       - --collation-server=utf8mb4_unicode_ci
       - --log-bin-trust-function-creators=1
       - --innodb-lock-wait-timeout=10
+      - --innodb-buffer-pool-size=${MYSQL_BUFFER_POOL:-1G}
     volumes: [mysql:/var/lib/mysql]
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
@@ -28,6 +38,7 @@ services:
       retries: 30
 
   redis:
+    <<: *logging
     image: redis:7.4-alpine
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
@@ -39,39 +50,69 @@ services:
 
   # R2 can't be used: uploads are S3 presigned POST, which R2 doesn't support.
   s3:
+    <<: *logging
     image: chrislusf/seaweedfs:4.56
     restart: unless-stopped
     command: ["server", "-s3", "-s3.config=/etc/seaweedfs/s3.json", "-dir=/data"]
     volumes:
-      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro # copy of seaweedfs-s3.example.json with real keys
       - s3:/data
 
-  # Catches outgoing email; open the UI through an SSH tunnel (port 8025), never publicly — it shows reset links.
+  # Staging only. Catches outgoing email; open the UI through an SSH tunnel (port 8025), never publicly — it shows reset links.
   mailpit:
+    <<: *logging
     image: axllent/mailpit:v1.27
     restart: unless-stopped
+    profiles: [staging]
     ports: ["127.0.0.1:8025:8025"]
 
   api:
     <<: *app
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      retries: 5
+      start_period: 30s
 
   worker:
     <<: *app
     command: ["node", "dist/worker.js"]
 
+  web:
+    <<: *logging
+    build: { context: ../.., target: web }
+    image: shikhi-web
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4000/api/v1 # server-side fetches skip Caddy
+      REVALIDATE_SECRET: ${WEB_REVALIDATE_SECRET}
+    depends_on: [api]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/en').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      retries: 5
+      start_period: 30s
+
   caddy:
+    <<: *logging
     image: caddy:2.10
     restart: unless-stopped
-    ports: ["80:80", "443:443"]
+    ports: ["80:80", "443:443", "443:443/udp"]
     environment:
-      API_HOST: ${API_HOST}
+      APP_HOST: ${APP_HOST}
       FILES_HOST: ${FILES_HOST}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy:/data
+      - caddy-config:/config
+    networks:
+      default:
+        # The API talks to S3 at S3_ENDPOINT (the public files host): resolve it to Caddy inside Docker too.
+        aliases: ["${FILES_HOST}"]
 
 volumes:
   mysql:
   redis:
   s3:
   caddy:
+  caddy-config:
