@@ -1,6 +1,6 @@
 # Hosting plan: move to a Hostinger KVM VPS
 
-Status: **R1–R5 approved and done (D-051, 2026-12-16)**, tested locally as a full stack; R6–R9 to be decided later.
+Status: **R1–R5 and R7 done (D-051)**, tested locally; R6, R8, R9 to be decided later.
 It replaces the Arch §10 plan (EC2 + RDS) and the current test setup (Vercel + laptop).
 
 ## 1. Where we are now
@@ -60,7 +60,7 @@ Key choices:
 | R4 | `infra/vm/.env.example` | **Done.** Same-origin values: `WEB_ORIGIN=API_PUBLIC_URL=https://example.com`, `WEB_REVALIDATE_URL=http://web:3000/api/revalidate`, `TRUST_PROXY=1` (only Caddy in front; `2` if Cloudflare proxies it), `S3_ENDPOINT=https://files.example.com`, real `SMTP_URL`, `MAIL_FROM` on the real domain, `SENTRY_DSN`, `API_DOCS=false` in production. |
 | R5 | `infra/vm/seaweedfs-s3.example.json` | **Done.** Was missing: the VM compose mounts `./seaweedfs-s3.json`, but only `infra/local/` has one. Add an example with placeholder keys; the real file is made on the server and is gitignored. |
 | R6 | `infra/vm/backup.sh` + cron | Nightly backup, see §6. No app code change. |
-| R7 | admin bootstrap | There is no production way to create the first `PLATFORM_ADMIN` (`seed:demo` is local only). Add a one-off `scripts/create-admin.mjs` (email + generated password, `mustChangePassword`), run once with `docker compose run --rm api`. |
+| R7 | admin bootstrap | **Done:** `apps/api/scripts/create-admin.mjs <email> "<Full Name>" [en\|bn]` (temp password printed once, 72 h, change at first login; refuses duplicates). Was: no production way to create the first `PLATFORM_ADMIN` (`seed:demo` is local only). Add a one-off `scripts/create-admin.mjs` (email + generated password, `mustChangePassword`), run once with `docker compose run --rm api`. |
 | R8 | retire laptop/Vercel | After cut-over: delete `infra/laptop/backend.mjs` and its scheduled task, take the Vercel project down, delete `apps/api/.env.public`. `next.config.ts` rewrites can stay (they do nothing without `API_ORIGIN`). |
 | R9 | CI (optional, later) | GitHub Actions: `pnpm check` on PRs; on `main`, build images, push to GHCR, SSH in and `docker compose pull && up -d`. Until then: build on the server (§7). |
 
@@ -93,7 +93,7 @@ cd /opt/shikhi/infra/vm
 docker compose build                                   # api/worker + web images
 docker compose up -d mysql redis s3 --wait
 docker compose run --rm api sh -c "cd /app/packages/db && node tools/setup-db.mjs"   # create DB + migrate deploy + collation fix
-docker compose run --rm api node scripts/create-admin.mjs <email>                    # R7
+docker compose run --rm api node scripts/create-admin.mjs <email> "<Full Name>"      # prints a temp password once
 docker compose up -d
 ```
 Each release: `git pull` → `docker compose build` → run `setup-db.mjs` again (it only applies new migrations) → `docker compose up -d`. Rollback: `git checkout <previous tag>` and do the same. Migrations are forward-only, so take a backup (§6) before any release that has a migration.
