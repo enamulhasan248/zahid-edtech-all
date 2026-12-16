@@ -1,6 +1,6 @@
 # Hosting plan: move to a Hostinger KVM VPS
 
-Status: **R1–R5 and R7 done (D-051)**, tested locally; R6, R8, R9 to be decided later.
+Status: **R1–R7 done (D-051)**, tested locally; R8, R9 to be decided later.
 It replaces the Arch §10 plan (EC2 + RDS) and the current test setup (Vercel + laptop).
 
 ## 1. Where we are now
@@ -59,7 +59,7 @@ Key choices:
 | R3 | `infra/vm/Caddyfile` | **Done.** Main domain: `handle /api/v1/* → api:4000`, everything else → `web:3000`; `www` redirects to the main domain; keep the `files.` block (2 GB body limit). |
 | R4 | `infra/vm/.env.example` | **Done.** Same-origin values: `WEB_ORIGIN=API_PUBLIC_URL=https://example.com`, `WEB_REVALIDATE_URL=http://web:3000/api/revalidate`, `TRUST_PROXY=1` (only Caddy in front; `2` if Cloudflare proxies it), `S3_ENDPOINT=https://files.example.com`, real `SMTP_URL`, `MAIL_FROM` on the real domain, `SENTRY_DSN`, `API_DOCS=false` in production. |
 | R5 | `infra/vm/seaweedfs-s3.example.json` | **Done.** Was missing: the VM compose mounts `./seaweedfs-s3.json`, but only `infra/local/` has one. Add an example with placeholder keys; the real file is made on the server and is gitignored. |
-| R6 | `infra/vm/backup.sh` + cron | Nightly backup, see §6. No app code change. |
+| R6 | `infra/vm/backup.sh` + cron | **Done** (+ `rclone` service, `rclone.example.conf`, `BACKUP_REMOTE`). Nightly backup and restore steps in §6. No app code change. |
 | R7 | admin bootstrap | **Done:** `apps/api/scripts/create-admin.mjs <email> "<Full Name>" [en\|bn]` (temp password printed once, 72 h, change at first login; refuses duplicates). Was: no production way to create the first `PLATFORM_ADMIN` (`seed:demo` is local only). Add a one-off `scripts/create-admin.mjs` (email + generated password, `mustChangePassword`), run once with `docker compose run --rm api`. |
 | R8 | retire laptop/Vercel | After cut-over: delete `infra/laptop/backend.mjs` and its scheduled task, take the Vercel project down, delete `apps/api/.env.public`. `next.config.ts` rewrites can stay (they do nothing without `API_ORIGIN`). |
 | R9 | CI (optional, later) | GitHub Actions: `pnpm check` on PRs; on `main`, build images, push to GHCR, SSH in and `docker compose pull && up -d`. Until then: build on the server (§7). |
@@ -76,15 +76,26 @@ Local test (2026-12-16, `localhost`/`files.localhost`): images build in ~5 min (
 5. DNS at the domain registrar: `A example.com`, `A www`, `A files` → VPS IP. If Cloudflare is used, `files` must be **DNS-only (grey cloud)**: the free plan caps uploads at 100 MB.
 6. `git clone` to `/opt/shikhi` with a read-only deploy key; create `infra/vm/.env` and `infra/vm/seaweedfs-s3.json` (secrets: `openssl rand -hex 32`).
 
-## 6. Backups and restore (must work before go-live)
-- The built-in `db.backup` job needs `mysqldump` inside the API image (not installed; Debian's MariaDB client fails on `--set-gtid-purged`) and uploads to the **same** S3 endpoint as media, which would sit on the same VPS. So: leave `BACKUP_BUCKET` unset.
-- Use `infra/vm/backup.sh` from host cron at 02:00 Dhaka instead:
-  1. `docker compose exec -T mysql mysqldump` with the same flags as `dumpArgs()` → gzip.
-  2. `rclone copy` to off-site storage (Backblaze B2, R2 or S3; R2 is fine for backups, the presigned-POST problem only affects uploads).
-  3. `rclone sync` the SeaweedFS media bucket to the same off-site storage.
-  4. Write `ops:last-backup` to Redis (`redis-cli set …`) so the admin monitoring page still shows the last backup.
-  5. Keep 30 daily + 12 monthly copies (rclone/bucket lifecycle).
-- Before launch, **restore once** onto a fresh database and log in; write down the steps in the runbook.
+## 6. Backups and restore (R6 done; must be set up before go-live)
+The in-app `db.backup` job stays off (`BACKUP_BUCKET` empty): its image has no `mysqldump` (Debian's MariaDB client fails on `--set-gtid-purged`) and it would upload to the same VPS. `infra/vm/backup.sh` runs from host cron instead:
+1. `mysqldump` inside the mysql container (same flags as `dumpArgs()`) → `backups/<db>-<time>.sql.gz`, gzip-checked; 7 days kept locally.
+2. Off-site via the `rclone` compose service (`tools` profile): `db/daily/` kept 30 days, the 1st of each month in `db/monthly/` kept a year.
+3. Media: SeaweedFS bucket mirrored to `media/`; files deleted or replaced since the last run go to `media-deleted/<date>/` for 30 days.
+4. Writes `ops:last-backup` to Redis (admin jobs page). Prune errors (e.g. a folder not created yet) are logged and ignored; anything else stops the script with a non-zero exit.
+
+Setup on the VPS: create the off-site bucket + a key limited to it → `cp rclone.example.conf rclone/rclone.conf`, fill in `[offsite]` → `BACKUP_REMOTE=offsite:<bucket>` in `.env` → run `./backup.sh` once by hand → cron line from the script header (`0 20 * * *` UTC = 02:00 Dhaka).
+
+Restore (tested 2026-12-16: tables, views, triggers, routines, migrations, rows and collations identical; triggers fire):
+```
+cd /opt/shikhi/infra/vm
+docker compose run --rm -T -v "$PWD/backups:/dl" rclone copy offsite:<bucket>/db/daily/<file>.sql.gz /dl   # skip if backups/<file> is still local
+docker compose stop api worker
+docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot -e "CREATE DATABASE edtech_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"'
+gunzip -c backups/<file>.sql.gz | docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot edtech_restore'
+# check it, then point DATABASE_URL at edtech_restore (or rename) and: docker compose up -d
+# media: docker compose run --rm -T rclone sync offsite:<bucket>/media media:<S3_BUCKET>
+```
+Before launch, do one restore on the VPS itself and log in against it.
 
 ## 7. Deploy procedure
 First deploy:

@@ -3,7 +3,7 @@ Last updated: 2026-12-16
 
 ## Phase
 Frontend Phase 2 DONE on branch `feat/web-frontend` (D-047): all 76 web pages/variants of Iterations 1–3 + NEW items, on the live API.
-Backend: Slices 0–6 done + NEW-items slice (D-046). Hosting: Hostinger KVM VPS (D-051, `hostinger-kvm-plan.md`); R1–R5 done (Dockerfile api/web targets, `infra/vm` compose + Caddy + env/S3 examples, tested locally); R7 done (`apps/api/scripts/create-admin.mjs`); R6, R8, R9 (backups, retire laptop/Vercel, CI) pending decision.
+Backend: Slices 0–6 done + NEW-items slice (D-046). Hosting: Hostinger KVM VPS (D-051, `hostinger-kvm-plan.md`); R1–R5 done (Dockerfile api/web targets, `infra/vm` compose + Caddy + env/S3 examples, tested locally); R6 done (`infra/vm/backup.sh`, restore tested), R7 done (`apps/api/scripts/create-admin.mjs`); R8, R9 (retire laptop/Vercel, CI) pending decision.
 
 ## Done (this session)
 - Decisions D-044…D-049: live API only (mocks removed), lean UI stack, DB+API for NEW items, branch + per-slice commits, two bug fixes found by browser E2E, demo seed.
