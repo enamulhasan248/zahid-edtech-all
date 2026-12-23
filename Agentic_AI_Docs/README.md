@@ -2,6 +2,8 @@
 
 Condensed context for AI sessions. Source docs live in `Documents/` and win on any conflict.
 
+**Code paths (D-052):** the docs name code as before the repo split. `apps/web` is now `fe/apps/web`; `apps/api`, `packages/db`, `packages/emails` are under `be/`; `packages/shared` exists in both (keep in step).
+
 ## Session protocol
 1. **Start:** read ONLY `README.md` + `state.md`.
 2. **During:** load other files only when the current task needs them.

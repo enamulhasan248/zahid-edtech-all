@@ -1,7 +1,8 @@
 # State
-Last updated: 2026-12-16
+Last updated: 2026-12-24
 
 ## Phase
+**Now (D-052):** code lives in `be/` and `fe/` (submodules of dhruboacademy-be / -fe, branch `staging` = newest). Live on the Hostinger VPS (`be/README.md`). Since 2026-12-16: Dhrubo Academy brand, English only, site pages, menu permissions, home page builder, video player. The rest of this file predates the split.
 Frontend Phase 2 DONE on branch `feat/web-frontend` (D-047): all 76 web pages/variants of Iterations 1–3 + NEW items, on the live API.
 Backend: Slices 0–6 done + NEW-items slice (D-046). Hosting: Hostinger KVM VPS (D-051, `hostinger-kvm-plan.md`); R1–R5 done (Dockerfile api/web targets, `infra/vm` compose + Caddy + env/S3 examples, tested locally); R6 done (`infra/vm/backup.sh`, restore tested), R7 done (`apps/api/scripts/create-admin.mjs`); R8, R9 (retire laptop/Vercel, CI) pending decision.
 
@@ -13,10 +14,7 @@ Backend: Slices 0–6 done + NEW-items slice (D-046). Hosting: Hostinger KVM VPS
 - Browser E2E (playwright-core + system Chrome, scratch scripts, not in repo): purchase via stub gateway, studio build+publish, admin refund/teacher/settings; all pages smoke-tested for console/API errors.
 
 ## How to run (local)
-1. `docker compose up -d --wait`; `pnpm db:setup` (applies migrations).
-2. `pnpm --filter @shikhi/api dev` (+ `dev:worker` for emails, cache busting, analytics rollups).
-3. Once: `pnpm --filter @shikhi/api seed:demo` (password `shikhi-demo-2026`: admin@shikhi.example, nusrat@/rafiq@/tanvir@/maliha@shikhi.example, ayesha@email.com …).
-4. `pnpm --filter @shikhi/web dev` → http://localhost:3000. Web env: `apps/web/.env.local` (copy of `.env.example`).
+See "Local development" in `be/README.md`, then `fe/README.md`.
 
 ## Key facts
 - Analytics pages read rollups: worker runs "today" hourly (:05) and the last 3 days at 00:30 Dhaka; without the worker they show 0.

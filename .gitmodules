@@ -1,0 +1,8 @@
+[submodule "be"]
+	path = be
+	url = https://github.com/enamulhasan248/dhruboacademy-be.git
+	branch = staging
+[submodule "fe"]
+	path = fe
+	url = https://github.com/enamulhasan248/dhruboacademy-fe.git
+	branch = staging

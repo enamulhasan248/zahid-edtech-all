@@ -1,23 +1,32 @@
-# Shikhi — EdTech Platform (Phase 1)
+# Dhrubo Academy — workspace
 
-pnpm + Turborepo monorepo.
+One folder for all the work. The code lives in its own two repos, included here as Git submodules:
 
 | Path | What |
 |---|---|
-| `apps/web` | Next.js 16 web app (`@shikhi/web`) |
-| `apps/api` | NestJS 11 API + worker (`@shikhi/api`) |
-| `packages/db` | Database design: Prisma schema, SQL rules + audit triggers, `withAudit()`, DB edge-case suite ([README](packages/db/README.md)) |
-| `packages/shared` | Contract shared by api + web: error codes + HTTP statuses, DTO types |
-| `infra/` | Local service config (and later prod compose, Caddy) |
-| `Documents/` | Source specs; `Agentic_AI_Docs/` condensed context for AI sessions |
+| `be/` | [dhruboacademy-be](https://github.com/enamulhasan248/dhruboacademy-be): NestJS API, worker, database, server setup ([README](be/README.md)) |
+| `fe/` | [dhruboacademy-fe](https://github.com/enamulhasan248/dhruboacademy-fe): Next.js web app ([README](fe/README.md)) |
+| `Agentic_AI_Docs/` | Condensed context for AI sessions; start with its `README.md` and `state.md` |
+| `Documents/` | Source specs and the prototype |
+| `Content/` | Logos, course thumbnails, design mockups |
+| `infra/` | Older hosting scripts (laptop, single VM); the live server setup is `be/deploy/` |
 
-Local services: `docker compose up -d --wait` → MySQL 8.4 :3307, Redis :6380, S3 (SeaweedFS) :8333, Mailpit :1025 / UI :8025.
-DB suite: `pnpm test:db`. Build all: `pnpm build`.
+## New device
+Needs Git, Node 22, pnpm 12 and Docker.
+```
+git clone --recurse-submodules https://github.com/enamulhasan248/zahid-edtech-all.git
+cd zahid-edtech-all
+git submodule foreach "git switch staging"
+```
+Cloned without `--recurse-submodules`? Run `git submodule update --init`, then the last line above.
 
-## Run locally
-0. After cloning: `pnpm install`, copy `apps/api/.env.example` → `apps/api/.env` and `apps/web/.env.example` → `apps/web/.env.local`, then `pnpm build` (generates the Prisma client and builds the shared packages; build output is not committed)
-1. `docker compose up -d --wait` then `pnpm db:setup`
-2. API: `pnpm --filter @shikhi/api dev` and the worker `pnpm --filter @shikhi/api dev:worker`
-3. Demo data (once): `pnpm --filter @shikhi/api seed:demo` — every demo account uses `shikhi-demo-2026`
-   (admin@shikhi.example · teachers nusrat@/rafiq@/tanvir@/maliha@shikhi.example · students ayesha@email.com, imran.h@email.com …)
-4. Web: `pnpm --filter @shikhi/web dev` → http://localhost:3000
+Then follow "Local development" in `be/README.md`, then in `fe/README.md`. Env files are never committed: copy yours to
+`be/apps/api/.env` and `fe/apps/web/.env.local`, or copy the `.env.example` next to each (enough for local work).
+
+## Daily work
+- **Start:** `git pull`, then `git -C be pull` and `git -C fe pull`.
+- **Code:** commit and push inside `be/` or `fe/` (feature branch → `staging` → `production`).
+- **Docs and content:** commit and push here.
+- **After pushing code:** `git add be fe`, commit and push here, so this repo points at the new code versions.
+
+Never commit `.env*`, `Documents/Credentials.txt` or `Agentic_AI_Docs/Secrets.txt`: all three repos are public.
