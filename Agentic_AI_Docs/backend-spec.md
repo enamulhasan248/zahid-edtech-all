@@ -66,6 +66,7 @@ argon2id (64 MB, t=3), min 10 chars + common-password list · access JWT 15 min 
 | media | provider webhook → READY/FAILED, duration/page count | 3 |
 | analytics | daily rollup, ledger reconcile | 3 |
 | maintenance | orders.expire, logs.purge, media.cleanup, coupon drift | 3 |
+| meta | ORDER_PAID, USER_REGISTERED, CONTACT_RECEIVED → Meta Conversions API (D-060) | 8 |
 Past retries → dead-letter list (BullMQ failed set) + Sentry; admin list + retry endpoint.
 
 | Schedule (Asia/Dhaka, fixed jobIds) | When |
