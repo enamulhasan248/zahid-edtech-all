@@ -63,14 +63,14 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /studio/courses` | TEACHER | → my courses `{status,myRole,students,updatedAt}` | — | T-02 · P
 - `POST /courses` | TEACHER/A | `{title,language,slug?,subtitle?,overview?,thumbnailMediaId?}` → course (creator = CA) | `SLUG_TAKEN`, `COURSE_MUST_START_AS_DRAFT` | T-02 · A
 - `GET /studio/courses/:courseId` | T | → full course + `myRole` + `lockVersion` | — | T-02 · P
-- `PATCH /courses/:courseId` | T (`price`: CA) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,slug?,language?,price?}` → course | `STALE_WRITE`, `SLUG_TAKEN`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
+- `PATCH /courses/:courseId` | T (`price`: CA with `studio.pricing.setPrice`, or A with `admin.courses.setPrice`, D-057; price plus other fields needs both permissions) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,slug?,language?,price?}` → course | `STALE_WRITE`, `SLUG_TAKEN`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
 - `POST /courses/:courseId/publish` · `/unpublish` | CA (unpublish: CA or A) | `{reason?}` → course | `COURSE_HAS_NO_PUBLISHED_LESSONS`; outbox `COURSE_PUBLISHED`; revalidate | CA-02, A-03 · P
 - `DELETE /courses/:courseId` | CA | `{reason}` → 204 (soft) | `COURSE_HAS_ACTIVE_ENROLLMENTS` | CA-02 · P
 - `GET /courses/:courseId/teachers` | T · `POST` | CA | `{userId}` · `DELETE /courses/:courseId/teachers/:userId` | CA | `TEACHER_ROLE_REQUIRED`, `CANNOT_REMOVE_COURSE_ADMIN`; role cache bust | CA-01 · A(POST) P
 - `GET /studio/teachers` | CA | `?q` → active teachers `{id,fullName,email}` (add-teacher search) | — | CA-01 · P
 - `GET /courses/:courseId/history` | CA | `?page&table&actor&from&to` → `Page<AuditRow>` on `course_id` | — | CA-04, X-08 · A
 - `GET /courses/:courseId/enrollments` | T | → summary + `Page<{studentName,progressPercent,enrolledAt,completedAt}>` (names only) | — | T-09 · A
-- `GET/POST /courses/:courseId/coupons` · `PATCH /coupons/:id` | CA | coupon fields → coupon | `COUPON_FORBIDDEN`, `COUPON_IN_USE`, `COUPON_LIMIT_BELOW_USAGE` | CA-03 · A(POST) P
+- `GET/POST /courses/:courseId/coupons` · `PATCH /coupons/:id` | CA with `studio.pricing.*` (off by default, D-057) | coupon fields → coupon | `COUPON_FORBIDDEN`, `COUPON_IN_USE`, `COUPON_LIMIT_BELOW_USAGE` | CA-03 · A(POST) P
 - `GET /studio/earnings` | TEACHER | → own shares, earned, paid, balance, payouts | — | A-08 (W2-19 NEW) · P
 
 ## Studio — content, media, quiz builder (T-03…T-08)
