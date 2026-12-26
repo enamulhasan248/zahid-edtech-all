@@ -26,9 +26,10 @@ Kit: course card, price block, outline tree, progress bar, status badges, data t
 | W1-15 | `/account/profile` | S | Name, email (re-verify warning), language, change password | me | — |
 | W1-16 | `/account/orders` | S | Order list: no., date, course, amount, order + payment badges; filter | my orders | empty; pending → Resume payment |
 | W1-17 | `/account/orders/[id]` | S | Totals, coupon, payment attempts, refunds, Go to course; print NEW | order + payments + refunds | — |
-| W1-18 K | `/checkout/[slug]` | S | Summary, coupon apply/remove, total BDT, consent, Pay / Enroll free | course, coupon check, order | unverified; enrolled; own course; price changed; not on sale; pending exists; coupon errors; total 1–9; attempts exhausted |
+| W1-18 K | `/checkout/[slug]` | S | Summary, coupon apply/remove, total BDT, payment method, consent, Pay / Enroll free | course, coupon check, order | unverified; enrolled; own course; price changed; not on sale; pending exists; coupon errors; total 1–9; attempts exhausted |
+| W1-18b | `/checkout/bkash?order=` | S | bKash number + copy, QR code, amount, instructions; form: number paid from, transaction ID (D-059) | order, payment methods | method off; ID already used; under review; order expired |
 | W1-19 | transient | S | "Taking you to secure payment" | gateway URL | — |
-| W1-20 K | `/checkout/result` | S | Server-polled outcome | order status | confirming / success / pending long / failed / cancelled / review / expired / already owned |
+| W1-20 K | `/checkout/result` | S | Server-polled outcome | order status | confirming / success / pending long / failed / cancelled / review / rejected (with reason) / expired / already owned |
 | W1-21 K | `/account` | S | Continue card, enrolled cards + progress | my courses, last node | empty; refunded = access ended |
 | W1-22 | `/learn/[slug]` | S | Progress, Resume; tabs Content (ticks, quiz badges) / Overview | outline + progress | 100% panel |
 | W1-23 K | `/learn/[slug]/[nodeId]` | S | Outline sidebar/drawer, content by type, attachments, prev / mark complete / next | node, signed URL, progress | processing; link expired; host down; access ended; lesson removed |
@@ -80,7 +81,8 @@ Kit: course card, price block, outline tree, progress bar, status badges, data t
 | W3-08 | `/admin/enrollments` | List, filters, Grant (reason), Revoke | enrollments | — |
 | W3-09 | `/admin/orders` | Table + quick tabs + filters | orders | — |
 | W3-10 K | `/admin/orders/[id]` | Summary, attempts, refunds, enrollment, shares, ledger, raw gateway msgs; Create refund | order detail | — |
-| W3-11 K | `/admin/payments` | Tabs Needs review / Duplicates / Stuck / Failed; detail drawer | payments | — |
+| W3-11 K | `/admin/payments` | Tabs Needs review / Duplicates / Stuck / Failed; student, bKash number and transaction ID; Approve / Reject (reason) | payments | — |
+| W3-11b | `/admin/payment-methods` | Super Admin only: bKash on/off, number, account type, QR code image, instructions; SSLCommerz shown as not connected (D-059) | payment methods | bKash on without a number |
 | W3-12 K | `/admin/refunds` | List; create form (remaining, method, ref, revoke switch, window override) | refunds | window passed |
 | W3-13 | `/admin/coupons` | All coupons, platform coupon form, pause/resume | coupons | — |
 | W3-14 | `/admin/revenue-shares` | Rates per course with history; ≤100% | shares | — |
