@@ -75,7 +75,7 @@ Kit: course card, price block, outline tree, progress bar, status badges, data t
 | W3-03 K | `/admin/users/[id]` | Header; tabs Overview/Courses/Orders/Sign-in/History; suspend, reactivate, reset, grant, deactivate (reason) | user detail | last-admin / teacher-with-courses guards |
 | W3-04 K | `/admin/teachers/new` | Name, email, language, generated temp pw (shown once), bio, welcome switch | — | email used |
 | W3-05 | `/admin/courses` | All courses table, filters, unpublish | courses | — |
-| W3-06 | `/admin/courses/[id]` | Tabs Team/Outline/Students/Orders/Coupons/History; change admin; unpublish | course detail | — |
+| W3-06 | `/admin/courses/[id]` | Tabs Team/Outline/Students/Orders/Pricing and coupons/History; set price; change admin; unpublish | course detail | — |
 | W3-07 | `/admin/deleted` | Deleted batches across courses; Restore (reason) | deleted nodes | parent deleted; sort conflict; not batch root |
 | W3-08 | `/admin/enrollments` | List, filters, Grant (reason), Revoke | enrollments | — |
 | W3-09 | `/admin/orders` | Table + quick tabs + filters | orders | — |
