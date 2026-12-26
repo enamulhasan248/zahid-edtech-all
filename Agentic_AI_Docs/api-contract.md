@@ -80,6 +80,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /nodes/:id/revisions` | T | → `{draft,live}` | — | T-06 · P
 - `POST /nodes/:id/draft` | T | `{lockVersion?,title,contentKind,body?,mediaAssetId?,estimatedMinutes?,attachments?[]}` → draft (upsert single draft) | `STALE_WRITE`, `MEDIA_KIND_MISMATCH`, `MEDIA_FROM_OTHER_COURSE`, `NODE_DELETED` | T-04, T-06 · A
 - `POST /nodes/:id/publish` · `/unpublish` | T | `{}` → node (`sp_publish_lesson` / status for containers & quiz) | `NO_DRAFT_TO_PUBLISH`, `MEDIA_NOT_READY`, `LESSON_NOT_PUBLISHABLE`, `REVISION_EMPTY`, `QUIZ_INVALID`; revalidate | T-06 · A(publish) P
+- `POST /courses/:courseId/nodes/publish` | T | `{nodeIds[]}` (1–5000) → `{published,skipped:[{id,code}]}`; publishes pending items and their parents, each in its own transaction; ids that are deleted or from another course are ignored | per item in `skipped`: same codes as single publish | T-06 · A
 - `DELETE /nodes/:id` | T | → `{deleteBatchId,count}` (`sp_soft_delete_node`) | `NODE_ALREADY_DELETED` | T-06, T-07 · A
 - `GET /courses/:courseId/deleted` | T | → deleted batches | — | T-07 · P
 - `POST /media/uploads` | T | `{courseId,kind,filename,mimeType,sizeBytes}` → `{assetId,upload:{url,fields}\|{providerUploadUrl}}` | type/size → `VALIDATION_FAILED` | T-04 · A
