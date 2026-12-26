@@ -67,7 +67,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `POST /courses/:courseId/publish` · `/unpublish` | CA (unpublish: CA or A) | `{reason?}` → course | `COURSE_HAS_NO_PUBLISHED_LESSONS`; outbox `COURSE_PUBLISHED`; revalidate | CA-02, A-03 · P
 - `DELETE /courses/:courseId` | CA | `{reason}` → 204 (soft) | `COURSE_HAS_ACTIVE_ENROLLMENTS` | CA-02 · P
 - `GET /courses/:courseId/teachers` | T · `POST` | CA | `{userId}` · `DELETE /courses/:courseId/teachers/:userId` | CA | `TEACHER_ROLE_REQUIRED`, `CANNOT_REMOVE_COURSE_ADMIN`; role cache bust | CA-01 · A(POST) P
-- `GET /studio/teachers` | CA | `?q` → active teachers `{id,fullName,email}` (add-teacher search) | — | CA-01 · P
+- `GET /studio/teachers` | CA, A (`admin.courses.changeAdmin`) | `?q` → active teachers `{id,fullName,email}` (add-teacher and change-course-admin search) | — | CA-01 · P
 - `GET /courses/:courseId/history` | CA | `?page&table&actor&from&to` → `Page<AuditRow>` on `course_id` | — | CA-04, X-08 · A
 - `GET /courses/:courseId/enrollments` | T | → summary + `Page<{studentName,progressPercent,enrolledAt,completedAt}>` (names only) | — | T-09 · A
 - `GET/POST /courses/:courseId/coupons` · `PATCH /coupons/:id` | CA with `studio.pricing.*` (off by default, D-057) | coupon fields → coupon | `COUPON_FORBIDDEN`, `COUPON_IN_USE`, `COUPON_LIMIT_BELOW_USAGE` | CA-03 · A(POST) P
