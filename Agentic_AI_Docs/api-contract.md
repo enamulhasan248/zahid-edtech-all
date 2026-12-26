@@ -20,7 +20,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 
 ## Me / users / teachers
 - `GET /me` | Any | → `AuthUser` (+`courseRoles`) | — | S-01 · F P
-- `PATCH /me` | Any | `{fullName?,preferredLocale?,bio?,avatarMediaId?,email?}` → `AuthUser` | `EMAIL_TAKEN`; email change clears verified (DB) + sends verify | S-01 · P
+- `PATCH /me` | Any | `{fullName?,preferredLocale?,bio?,avatarMediaId?,email?}` → `AuthUser` | `EMAIL_TAKEN`; `email`: staff only, a student gets `VALIDATION_FAILED{email:'NOT_ALLOWED'}`; email change clears verified (DB) + sends verify | S-01 · P
 - `GET /teachers` · `GET /teachers/:id` | Pub | → `Page<TeacherProfile>` / `TeacherProfile` (`headline` from `users.headline`) | — | D-046 · F
 - `PATCH /me` also takes `headline` and `avatarMediaId: null` (remove photo); `AuthUser` has `bio`, `headline`, `avatarUrl` | D-046
 - `POST /me/avatar` | Any | `{filename,mimeType,sizeBytes}` (image) → presigned upload · `POST /me/avatar/:id/complete` → `AuthUser` (asset PUBLIC) | `VALIDATION_FAILED{mimeType:FILE_TYPE}` | D-046
@@ -61,9 +61,9 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 
 ## Studio — courses (T-02, CA-01…CA-04, T-09)
 - `GET /studio/courses` | TEACHER | → my courses `{status,myRole,students,updatedAt}` | — | T-02 · P
-- `POST /courses` | TEACHER/A | `{title,language,slug?,subtitle?,overview?,thumbnailMediaId?}` → course (creator = CA) | `SLUG_TAKEN`, `COURSE_MUST_START_AS_DRAFT` | T-02 · A
+- `POST /courses` | TEACHER/A | `{title,language,slug?,subtitle?,overview?,thumbnailMediaId?}` → course (creator = CA) | `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}` (another live course has this name), `COURSE_MUST_START_AS_DRAFT` | T-02 · A
 - `GET /studio/courses/:courseId` | T | → full course + `myRole` + `lockVersion` | — | T-02 · P
-- `PATCH /courses/:courseId` | T (`price`: CA) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,slug?,language?,price?}` → course | `STALE_WRITE`, `SLUG_TAKEN`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
+- `PATCH /courses/:courseId` | T (`price`: CA) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,slug?,language?,price?}` → course | `STALE_WRITE`, `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
 - `POST /courses/:courseId/publish` · `/unpublish` | CA (unpublish: CA or A) | `{reason?}` → course | `COURSE_HAS_NO_PUBLISHED_LESSONS`; outbox `COURSE_PUBLISHED`; revalidate | CA-02, A-03 · P
 - `DELETE /courses/:courseId` | CA | `{reason}` → 204 (soft) | `COURSE_HAS_ACTIVE_ENROLLMENTS` | CA-02 · P
 - `GET /courses/:courseId/teachers` | T · `POST` | CA | `{userId}` · `DELETE /courses/:courseId/teachers/:userId` | CA | `TEACHER_ROLE_REQUIRED`, `CANNOT_REMOVE_COURSE_ADMIN`; role cache bust | CA-01 · A(POST) P
