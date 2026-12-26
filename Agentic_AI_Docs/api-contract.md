@@ -113,6 +113,9 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /admin/orders` · `GET /admin/orders/:id` (payments, refunds, shares, ledger, gateway events) | — | A-05 · A
 - `GET /admin/payments` `?tab=review\|duplicates\|stuck\|failed` · `POST /admin/payments/:id/release\|refuse` | `{note}` | `REVIEW_REQUIRED`, `PAYMENT_INVALID_TRANSITION`, `PAYMENT_FINAL` (already reviewed) | A-05 · A. Rows carry `student`, `method`, `payerAccount`, `transactionId`. Refusing a bKash payment makes it FAILED and emails the note to the student (D-059)
 - `GET /admin/payment-methods` · `PUT /admin/payment-methods/bkash` | Super Admin only (others 404) | `{enabled,number,accountType: PERSONAL\|MERCHANT,qrUrl?,instructions?}` | `VALIDATION_FAILED` | D-059
+- `GET /admin/marketing` · `PUT /admin/marketing` | Super Admin only (others 404) | `{enabled,pixelId,accessToken?,testEventCode,domainCode,googleCode}` → the same with `hasToken` instead of the token; empty token = keep | `VALIDATION_FAILED` | D-060
+- `POST /admin/marketing/test` | Super Admin only | → `{sent,error}`, `error` in Meta's words; needs a saved test event code | `VALIDATION_FAILED` | D-060
+- `GET /marketing` | Public | → `{origin,pixelId,domainCode,googleCode}`; `pixelId` null while off | — | D-060
 - `GET /admin/refunds` · `POST /admin/refunds` (Idem) | `{orderId,amount,reason,method,revokeAccess,overrideWindow?,overrideReason?,externalReference?}` | `REFUND_EXCEEDS_PAID`, `REFUND_WINDOW_CLOSED`, `REFUND_REF_REQUIRED` | A-06 · A
 - `POST /admin/refunds/:id/complete\|cancel` (Idem) | `{externalReference}` (manual) | `REFUND_INVALID_TRANSITION` | A-06 · P
 - `GET/POST /admin/coupons` · `PATCH /admin/coupons/:id` | platform/any-course coupon, pause/resume | `COUPON_*` | A-06 · P

@@ -83,6 +83,7 @@ Kit: course card, price block, outline tree, progress bar, status badges, data t
 | W3-10 K | `/admin/orders/[id]` | Summary, attempts, refunds, enrollment, shares, ledger, raw gateway msgs; Create refund | order detail | — |
 | W3-11 K | `/admin/payments` | Tabs Needs review / Duplicates / Stuck / Failed; student, bKash number and transaction ID; Approve / Reject (reason) | payments | — |
 | W3-11b | `/admin/payment-methods` | Super Admin only: bKash on/off, number, account type, QR code image, instructions; SSLCommerz shown as not connected (D-059) | payment methods | bKash on without a number |
+| W3-11c | `/admin/marketing` | Super Admin only: Meta tracking on/off, Pixel ID, access token, test event code and test button, Meta domain and Google Search codes (D-060) | marketing settings | on without an ID or token; Meta refuses the test; test code left in |
 | W3-12 K | `/admin/refunds` | List; create form (remaining, method, ref, revoke switch, window override) | refunds | window passed |
 | W3-13 | `/admin/coupons` | All coupons, platform coupon form, pause/resume | coupons | — |
 | W3-14 | `/admin/revenue-shares` | Rates per course with history; ≤100% | shares | — |
