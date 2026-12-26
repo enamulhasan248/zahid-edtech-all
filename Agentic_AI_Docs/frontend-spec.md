@@ -10,7 +10,7 @@ Kit: course card, price block, outline tree, progress bar, status badges, data t
 | ID | Route | Roles | Key sections | Data | States |
 |---|---|---|---|---|---|
 | W1-01 K | `/` | V S | Hero+search, all course cards, how-it-works, trust row, FAQ, signup banner; reviews/teachers strip NEW | courses (published) | continue-learning bar (S); no courses yet |
-| W1-02 K | `/courses` | V S | Filters (lang, free/paid, teacher), sort, count, cards | courses | drawer on phone; owned → Continue |
+| W1-02 K | `/courses` | V S | Filters on the left: search, subject, price, mentor, includes, topics (several at once, with counts); sort (newest, price up/down, students), chips, count, cards | courses | sheet on phone; owned → Continue; no courses → no panel |
 | W1-03 | `/search?q=` | V S | Query box, count, cards | search results (logged) | zero results + full catalog |
 | W1-04 K | `/courses/[slug]` | V S T A | Breadcrumb, title, lang badge, price block, includes-counts, overview, outline accordion (lock/play), teachers, refund note, FAQ; sticky buy bar | course, outline, teachers, my enrollment | visitor/student/enrolled/preview-mode variants; unpublished → "no longer on sale" (owners) or 404 |
 | W1-05 | `/courses/[slug]/preview/[nodeId]` | V S | Player layout, preview banner + Buy | node (free), signed media URL | paywall dialog; link expired |
