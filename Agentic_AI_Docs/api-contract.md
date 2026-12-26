@@ -91,7 +91,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 
 ## Brief NEW items (D-046)
 - `GET /reviews` | Pub | `?courseId&minRating&page` → `Page<Review>` (visible only; `author.fullName`) · `CourseDetail.rating` = `{average,count}` or null
-- `GET/PUT /me/reviews/:courseId` | Any (PUT: ACTIVE enrollment) | `{rating 1–5, body?}` → review (one per student, edited in place) | `NOT_ENROLLED`
+- `GET/PUT /me/reviews/:courseId` | Any (PUT: ACTIVE enrollment) | `{rating 1–5, body?}` → review (one per student per course, final once sent) | `NOT_ENROLLED`, `DUPLICATE` (already reviewed)
 - `POST /admin/reviews/:id/hide` `{reason}` · `/show` · `GET /admin/reviews?courseId&status` | A
 - `POST /contact` | Pub, 5/min | `{name,email,message,locale?}` → 204 · `GET /admin/contact-messages?status` · `POST /admin/contact-messages/:id/handle` | A
 - `POST /nodes/:id/restore-request` | T | `{reason?}` → request | `NODE_NOT_DELETED`, `NOT_BATCH_ROOT`, `DUPLICATE` (one open per batch); deleted lists carry `restoreRequest`, `deletedByName`; admin restore closes it; `POST /admin/restore-requests/:id/decline {reason}`
