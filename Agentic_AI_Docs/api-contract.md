@@ -50,7 +50,9 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 ## Checkout (S-02, S-07, X-01, X-02)
 - `POST /coupons/check` | Any, throttle | `{courseId,code}` → `{discountAmount,totalAmount}` | `COUPON_*` (pre-check; DB final at order) | S-02 · A
 - `POST /orders` | Any, Idem | `{courseId,expectedPrice,couponCode?,anonId?}` → `Order` (PAID at once if 0 BDT) | `EMAIL_NOT_VERIFIED`, `ALREADY_ENROLLED`, `OWN_COURSE`, `COURSE_NOT_PURCHASABLE`, `PRICE_MISMATCH`, `COUPON_*`, `ORDER_TOTAL_BELOW_GATEWAY_MIN`; existing PENDING for course → 200 that order | S-02 · A
-- `POST /orders/:id/pay` | Own, Idem | `{}` → `{gatewayUrl}` | `ORDER_EXPIRED`, `ORDER_NOT_PAYABLE`, `PAYMENT_ATTEMPTS_EXCEEDED`, `PAYMENT_AMOUNT_MISMATCH` | X-01 · A
+- `POST /orders/:id/pay` | Own, Idem | `{}` → `{gatewayUrl}` | `PAYMENT_METHOD_UNAVAILABLE` (SSLCommerz off), `ORDER_EXPIRED`, `ORDER_NOT_PAYABLE`, `PAYMENT_ATTEMPTS_EXCEEDED`, `PAYMENT_AMOUNT_MISMATCH` | X-01 · A
+- `GET /payment-methods` | STUDENT | → the methods that are on, with the bKash number, account type, QR link and instructions | — | D-059
+- `POST /orders/:id/bkash` | Own, Idem | `{payerNumber,transactionId}` → order; payment ON_HOLD until reviewed. Bangla digits, spaces, `+88` and small letters are accepted | `PAYMENT_METHOD_UNAVAILABLE`, `TRANSACTION_ID_USED`, `ORDER_EXPIRED`, `ORDER_NOT_PAYABLE`, `PAYMENT_ATTEMPTS_EXCEEDED` | D-059
 - `GET /orders/:id` | Own | → order + payments + refunds + `enrolled` (result page polls) | 404 | S-07, X-02 · P
 - `GET /me/orders` | Any | `?status` → `Page<OrderSummary>` | — | S-07 · A
 
@@ -109,7 +111,8 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /admin/deleted` · `POST /admin/nodes/:id/restore` | `{reason}` (`sp_restore_node`) | `NOT_BATCH_ROOT`, `PARENT_DELETED`, `SORT_KEY_CONFLICT` (move the live sibling first: deleted nodes are frozen), `NODE_NOT_DELETED` | A-03, T-07 · A
 - `GET/POST /admin/enrollments` · `POST /admin/enrollments/:id/revoke` | `{userId,courseId,reason}` / `{reason}` | `GRANT_FORBIDDEN`, `ALREADY_ENROLLED` | A-04 · A
 - `GET /admin/orders` · `GET /admin/orders/:id` (payments, refunds, shares, ledger, gateway events) | — | A-05 · A
-- `GET /admin/payments` `?tab=review\|duplicates\|stuck\|failed` · `POST /admin/payments/:id/release\|refuse` | `{note}` | `REVIEW_REQUIRED`, `PAYMENT_INVALID_TRANSITION` | A-05 · A
+- `GET /admin/payments` `?tab=review\|duplicates\|stuck\|failed` · `POST /admin/payments/:id/release\|refuse` | `{note}` | `REVIEW_REQUIRED`, `PAYMENT_INVALID_TRANSITION`, `PAYMENT_FINAL` (already reviewed) | A-05 · A. Rows carry `student`, `method`, `payerAccount`, `transactionId`. Refusing a bKash payment makes it FAILED and emails the note to the student (D-059)
+- `GET /admin/payment-methods` · `PUT /admin/payment-methods/bkash` | Super Admin only (others 404) | `{enabled,number,accountType: PERSONAL\|MERCHANT,qrUrl?,instructions?}` | `VALIDATION_FAILED` | D-059
 - `GET /admin/refunds` · `POST /admin/refunds` (Idem) | `{orderId,amount,reason,method,revokeAccess,overrideWindow?,overrideReason?,externalReference?}` | `REFUND_EXCEEDS_PAID`, `REFUND_WINDOW_CLOSED`, `REFUND_REF_REQUIRED` | A-06 · A
 - `POST /admin/refunds/:id/complete\|cancel` (Idem) | `{externalReference}` (manual) | `REFUND_INVALID_TRANSITION` | A-06 · P
 - `GET/POST /admin/coupons` · `PATCH /admin/coupons/:id` | platform/any-course coupon, pause/resume | `COUPON_*` | A-06 · P

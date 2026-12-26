@@ -22,6 +22,7 @@ Conventions: ids UUIDv7 `string` (logs/ledger `bigint` → string in JSON); mone
 | DiscountType | PERCENT, FIXED |
 | OrderStatus | PENDING, PAID, CANCELLED, EXPIRED, PARTIALLY_REFUNDED, REFUNDED |
 | PaymentStatus | INITIATED, PENDING, VALIDATED, FAILED, CANCELLED, EXPIRED, ON_HOLD, DUPLICATE, REJECTED |
+| PaymentMethod | SSLCOMMERZ, BKASH |
 | RefundStatus / Method | REQUESTED, PROCESSING, COMPLETED, FAILED, CANCELLED / GATEWAY, MANUAL |
 | EarningType / PayoutStatus | SALE, REVERSAL, ADJUSTMENT / PAID, CANCELLED |
 | PayoutMethod | BANK_TRANSFER, BKASH, NAGAD, ROCKET, CASH, OTHER |
@@ -46,7 +47,7 @@ Conventions: ids UUIDv7 `string` (logs/ledger `bigint` → string in JSON); mone
 | LessonProgress | nodeId, status, positionSeconds, positionPage, timeSpentSeconds, lastViewedAt, completedAt | user, node |
 | Coupon | code, courseId (null = platform), discountType, discountValue, maxDiscountAmount, minOrderAmount, maxRedemptions, perUserLimit, activeRedemptions, startsAt, endsAt, isActive | redemptions |
 | Order | orderNo (`ORD-2026-000123`), status, courseTitle, listPrice, discountAmount, totalAmount, refundedAmount, couponCode, expiresAt, paidAt | payments, refunds, enrollments, redemption |
-| Payment | tranId, amount, status, cardType/Brand, riskLevel, failureReason, requiresReview, reviewNote, initiatedAt, validatedAt, failedAt | order, refunds |
+| Payment | tranId, amount, status, method, payerAccount (bKash number paid from), bankTranId (bKash transaction ID), cardType/Brand, riskLevel, failureReason, requiresReview, reviewNote, initiatedAt, validatedAt, failedAt | order, refunds |
 | Refund | amount, method, status, reason, revokeAccess, overrideWindow, overrideReason, externalReference, requestedAt, completedAt | order, payment |
 | CourseRevenueShare | courseId, teacherId, sharePercent, effectiveFrom, effectiveTo | — |
 | TeacherEarning / TeacherPayout | entryType, baseAmount, sharePercent, amount / amount, status, method, reference, paidAt | teacher |
@@ -82,10 +83,10 @@ Teacher headline · reviews/ratings · restore requests · certificates · conta
 | `v_ledger_balances`, `v_ledger_reconciliation` | per-account balances; 3 checks operational vs ledger | `/admin/ledger`, `ledger.reconcile` | columns must be equal |
 | `v_payments_needing_review` | ON_HOLD, unrefunded DUPLICATE/REJECTED, `requires_review` | `/admin/payments?tab=review` | — |
 | `v_stale_pending_payments` | INITIATED/PENDING > 15 min | `payments.reconcile` | — |
-| `v_orders_to_expire` | PENDING past `expires_at` | `orders.expire` | expiry releases coupon (trigger) |
+| `v_orders_to_expire` | PENDING past `expires_at`, except orders with an ON_HOLD payment (`010_bkash_payments.sql`) | `orders.expire` | expiry releases coupon (trigger) |
 | `v_coupon_counter_drift` | counter ≠ actual redemptions | `ledger.reconcile` | should be empty |
 | `v_possible_account_sharing` | user with > 5 IPs / 7 d on granted URLs | `/admin/monitoring/sharing` | — |
-Trigger-written outbox events: `ORDER_PAID`, `REFUND_COMPLETED`, `PAYMENT_NEEDS_REVIEW`. Settings seed: `order_ttl_minutes` 60, `refund_window_days` 7, `gateway_min_amount` 10, `gateway_max_amount` 500000, `max_payment_attempts` 10, `max_login_failures` 5, `lockout_minutes` 15.
+Trigger-written outbox events: `ORDER_PAID`, `REFUND_COMPLETED`, `PAYMENT_NEEDS_REVIEW`. The API writes `PAYMENT_REJECTED` (bKash). Setting `payment_methods` is written by `/admin/payment-methods`; no row = all off. Settings seed: `order_ttl_minutes` 60, `refund_window_days` 7, `gateway_min_amount` 10, `gateway_max_amount` 500000, `max_payment_attempts` 10, `max_login_failures` 5, `lockout_minutes` 15.
 Session vars set by `withAudit`: `@app_actor_id/_role/_request_id/_ip/_user_agent/_action/_reason/_source`; purge job only: `@app_allow_log_purge = 1`.
 Server: `time_zone +00:00`, `utf8mb4_unicode_ci` (D-032), `log_bin_trust_function_creators 1`. App DB user: SELECT/INSERT/UPDATE/DELETE/EXECUTE only (`tools/grants.sql`).
 Backend-only tables: auth_sessions (family_id, token_hash, rotated_from_id, revoke_reason), verification_tokens (purpose EMAIL_VERIFY/PASSWORD_RESET/EMAIL_CHANGE/PHONE_VERIFY, token_hash, attempts/max_attempts, one live per user+purpose), auth_events (AuthEventType), outbox_events (PENDING/PUBLISHED/FAILED, available_at, dedupe_key), notification_logs (dedupe_key, status), payment_gateway_events (event_type, dedupe_key, signature_valid, processing_outcome), media_access_logs, attribution_touches (anonymous_id, utm_*, click ids, ip_hash), analytics_events (event_uid unique).
