@@ -110,7 +110,7 @@ All P1 cases pass; no open S1/S2; S3 have a user-approved plan; existing suites 
 | Area | Visitor | Student | Teacher (not CA) | CA | Admin |
 |---|---|---|---|---|---|
 | Public `/`, `/courses…`, `/teachers…`, legal | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `/account*`, `/learn/*`, `/checkout/*` | → `/login?returnTo` (account/checkout) | ✓ | ✓ (student view, Q23) | ✓ | ✓ (student view) |
+| `/account*`, `/learn/*`, `/checkout/*` | → `/login?returnTo` (account/checkout) | ✓ | `/account*`, `/checkout*` → `/studio`; `/learn/*` preview (D-055) | as teacher | `/account*`, `/checkout*` → `/admin`; `/learn/*` preview (D-055) |
 | `/studio*` | 404 page | 404 page | ✓ | ✓ | ✓ (teacher view) |
 | Studio CA tabs `…/team|pricing|history|settings` | 404 | 404 | 404 (not drawn, URL → 404) | ✓ | ✓ |
 | `/admin*` | 404 page | 404 page | 404 page | 404 page | ✓ |
@@ -118,7 +118,7 @@ All P1 cases pass; no open S1/S2; S3 have a user-approved plan; existing suites 
 | ID | Case | Expected |
 |---|---|---|
 | RBAC-01 | Run the matrix above (Playwright, all route families from `frontend-spec.md`) | As table; never a 403 page, "no permission" text, or a login redirect for studio/admin URLs |
-| RBAC-02 | Avatar menu, 3 variants | Student: My learning, Orders, Profile, Log out only. Teacher: + Studio, Student view. Admin: + Admin console, Studio view, Student view |
+| RBAC-02 | Avatar menu, 3 variants | Student: My Learning, Orders, Profile, Log out. Teacher: My Studio, Profile, Log out. Admin: Admin Console, Profile, Log out (D-055) |
 | RBAC-03 | Scan all public + student pages' DOM/text (en+bn) for "studio", "admin", "স্টুডিও", "অ্যাডমিন", links to `/studio` or `/admin` | none found; support wording is "our team"/"support" |
 | RBAC-04 | Login page | no "Teacher login" link, no role picker |
 | RBAC-05 | Teacher (not CA) on a course workspace | Team, Pricing, History, Settings tabs and Publish course button **not rendered** (not disabled/hidden by CSS) |
@@ -208,7 +208,7 @@ All P1 cases pass; no open S1/S2; S3 have a user-approved plan; existing suites 
 | CHK-05 | `payments.reconcile` picks up a stuck payment (> 15 min) | becomes VALIDATED/FAILED; result/order pages reflect it |
 | CHK-06 | Unverified student checkout | `EMAIL_NOT_VERIFIED` state with resend link; Pay hidden |
 | CHK-07 | Already enrolled | `ALREADY_ENROLLED` state → "Go to course" |
-| CHK-08 | Teacher buys own course | `OWN_COURSE`; buying another teacher's course works (Q23) |
+| CHK-08 | Teacher or admin buys a course | 404 from the API; no Buy button, `/checkout/*` sends them to their own area (D-055) |
 | CHK-09 | Course not on sale (draft/unpublished) | `COURSE_NOT_PURCHASABLE` state |
 | CHK-10 | Price changed between page load and Pay (CA edits price in other tab) | `PRICE_MISMATCH` → page shows new price and asks to confirm |
 | CHK-11 | Free course (C-FREE) | "Enroll free"; order PAID at once, enrollment source FREE; no gateway |
@@ -317,7 +317,7 @@ All P1 cases pass; no open S1/S2; S3 have a user-approved plan; existing suites 
 | STU-27 | Studio account (W2-20): photo upload/remove, name, bio, headline, language, password | headline shows on teacher profile; avatar non-image → `FILE_TYPE` |
 | STU-28 | Upload guide (W2-21) static | renders both locales |
 | STU-29 | Course switcher + role badge in studio shell | switches course; badge = Teacher / Course admin correctly |
-| STU-30 | Teacher in student view (Q23) buying/learning another course | works; "My learning" shows it |
+| STU-30 | Teacher opens another teacher's course | free preview lessons only; cannot enroll; My Learning sends them to the studio (D-055) |
 
 ### 4.8 CA — course admin (CA-01…CA-04, W2-14…W2-17) — P1/P2
 
