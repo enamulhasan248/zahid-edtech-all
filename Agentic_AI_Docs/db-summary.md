@@ -32,7 +32,8 @@ Conventions: ids UUIDv7 `string` (logs/ledger `bigint` → string in JSON); mone
 | Entity | Key fields | Relations |
 |---|---|---|
 | User | email, emailVerifiedAt, fullName, role, status, statusReason, preferredLocale, bio, avatarMediaId, mustChangePassword, tempPasswordExpiresAt, lockedUntil, lastLoginAt, signupTouchId | courses (admin), teaching, enrollments, orders |
-| Course | slug, title, subtitle, overview (Tiptap JSON), language, thumbnailMediaId, price, currency, status, courseAdminId, publishedAt, deletedAt, lockVersion | teachers, nodes, coupons, orders, enrollments |
+| Course | slug, title, subtitle, overview (Tiptap JSON), language, thumbnailMediaId, subjectId (null = none), offlineStudents (0–100000), extras (JSON `{includes,faq}`, null = never edited), price, currency, status, courseAdminId, publishedAt, deletedAt, lockVersion | teachers, nodes, coupons, orders, enrollments |
+| Subject | slug (unique, never changes), name (40), colour (amber, coral, azure, leaf, cream), art (physics, chemistry, math, biology, ict, other), sortOrder, isActive (hidden, never deleted) | courses |
 | CourseSlugRedirect | old slug → course | course |
 | CourseTeacher | courseId, userId, status, showOnCoursePage, displayOrder, addedAt | course, user |
 | ContentNode | courseId, parentId, nodeType, depth (0–3), sortKey (fractional), title, status, isFreePreview, publishedAt, deletedAt, deleteBatchId, lockVersion | parent/children, revisions, quiz |
@@ -56,6 +57,9 @@ Conventions: ids UUIDv7 `string` (logs/ledger `bigint` → string in JSON); mone
 | AuditLog | occurredAt, tableName, rowId, operation, appAction, courseId, targetUserId, changedColumns, oldValues, newValues, actorType, actorUserId, source | (no FK) |
 | PlatformSetting | key, value (JSON), description | — |
 Also (BE-mostly): AuthSession, VerificationToken, AttributionTouch, AnalyticsEvent, AnalyticsDaily{Source,Course}, Notification{Log,Suppression}, OutboxEvent, AuthEvent, PaymentGatewayEvent, MediaAccessLog, TransactionLog, OrderNumberCounter.
+
+## Subjects and public course details (migration `20261229000000_subjects`, D-062)
+Table `subjects`; `courses` gains `subject_id` (indexed, FK RESTRICT), `offline_students` (unsigned, default 0) and `extras` (JSON). The migration runs the DDL, then the regenerated audit triggers (`002_audit_triggers.sql`, now 27 tables; `subjects` has insert, update and delete triggers), then `012_subjects.sql`: CHECKs on colour, art, offline students ≤ 100000 and extras (object or null); seeds Physics, Chemistry, Higher Math, Biology, ICT; gives each present course a subject by its title, first match in that order (no match = none, shown as "Other"). Seeding is audited with source `migration`, action `SUBJECTS_ADDED`. The API's audit actions: `SUBJECT_CREATED`, `SUBJECT_CHANGED`, `SUBJECTS_REORDERED`, `COURSE_PUBLIC_DETAILS`.
 
 ## Tree rules (UI must mirror)
 CHAPTER at root → SECTION in chapter → SUBSECTION in section; LESSON/QUIZ under any of the three; depth ≤ 3. One DRAFT + one PUBLISHED revision per lesson. Delete = subtree batch; restore = exact batch.

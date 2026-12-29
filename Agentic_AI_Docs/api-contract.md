@@ -30,6 +30,8 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /courses/:slug` | Pub (optional auth) | → `CourseDetail` (`rating:null`); old slug → body has canonical `slug`, web redirects | 404 | V-02 · A F
 - `GET /courses/:slug/outline` | Pub | → `OutlineNode[]` (Redis 10 min) | `v_public_outline` | V-03 · A F
 - `GET /search` | Pub | `?q&…CourseQuery` → `Page<CourseSummary>` | inserts `search_logs` | V-01, #12 · A F
+- `GET /facts` | Pub | → `{refundDays,methods:('bkash'|'sslcommerz')[]}`: the refund period (0 = no refunds; 7 if never set) and only the payment methods that are on; never the bKash number or any other setting | — (web cache tag `site:facts`, dropped when the refund period or payment methods are saved) | D-062
+- Subjects and public details in the catalog answers: `CourseSummary` (also from `/search`, `/me/courses`) has `subject: {id,slug,name,colour,art,sortOrder}|null` (null when unset or hidden); `CourseDetail` also has `offlineStudents` (never part of `studentCount`), `includes: string[]` (`['Lifetime access']` if never edited) and `faq: {q,a}[]`; `TeacherProfile` has `subjects[]` (shown subjects of the teacher's published courses, once each, by `sortOrder`) | D-062
 
 ## Learning (S-03, S-04, S-06, V-04, X-03)
 - `GET /me/courses` | Any | → `MyEnrollment[]` + course summary | `fn_course_progress` | S-03, S-06 · A
@@ -63,9 +65,11 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 
 ## Studio — courses (T-02, CA-01…CA-04, T-09)
 - `GET /studio/courses` | TEACHER | → my courses `{status,myRole,students,updatedAt}` | — | T-02 · P
-- `POST /courses` | TEACHER/A | `{title,language,slug?,subtitle?,overview?,thumbnailMediaId?}` → course (creator = CA) | `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}` (another live course has this name), `COURSE_MUST_START_AS_DRAFT` | T-02 · A
+- `POST /courses` | TEACHER/A | `{title,language,slug?,subtitle?,overview?,thumbnailMediaId?}` → course (creator = CA); takes no `subjectId`, set it with `PATCH` | `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}` (another live course has this name), `COURSE_MUST_START_AS_DRAFT` | T-02 · A
 - `GET /studio/courses/:courseId` | T | → full course + `myRole` + `lockVersion` | — | T-02 · P
-- `PATCH /courses/:courseId` | T (`price`: CA with `studio.pricing.setPrice`, or A with `admin.courses.setPrice`, D-057; price plus other fields needs both permissions) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,slug?,language?,price?}` → course | `STALE_WRITE`, `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
+- Every course answer on the studio and admin routes (studio list and detail, create, `PATCH`, admin list and detail) also has `subjectId` (kept while the subject is hidden), `offlineStudents`, `includes`, `faq` | D-062
+- `GET /studio/subjects` | TEACHER/A with `studio.courses.view` or `admin.courses.view` | → shown subjects `{id,slug,name,colour,art,sortOrder}[]` by `sortOrder` | — | D-062
+- `PATCH /courses/:courseId` | T (`price`: CA with `studio.pricing.setPrice`, or A with `admin.courses.setPrice`, D-057; price plus other fields needs both permissions) | `{lockVersion,title?,subtitle?,overview?,thumbnailMediaId?,subjectId?,slug?,language?,price?}` → course (`subjectId`: a shown subject or the hidden one the course already has; null clears it; needs `studio.courses.update`) | `VALIDATION_FAILED{subjectId:'INVALID'}`, `STALE_WRITE`, `SLUG_TAKEN`, `DUPLICATE{title:'TAKEN'}`, `PRICE_BELOW_GATEWAY_MIN`, `COURSE_FIELD_IMMUTABLE`; revalidate | T-02, CA-03 · A
 - `POST /courses/:courseId/publish` · `/unpublish` | CA (unpublish: CA or A) | `{reason?}` → course | `COURSE_HAS_NO_PUBLISHED_LESSONS`; outbox `COURSE_PUBLISHED`; revalidate | CA-02, A-03 · P
 - `DELETE /courses/:courseId` | CA | `{reason}` → 204 (soft) | `COURSE_HAS_ACTIVE_ENROLLMENTS` | CA-02 · P
 - `GET /courses/:courseId/teachers` | T · `POST` | CA | `{userId}` · `DELETE /courses/:courseId/teachers/:userId` | CA | `TEACHER_ROLE_REQUIRED`, `CANNOT_REMOVE_COURSE_ADMIN`; role cache bust | CA-01 · A(POST) P
@@ -108,8 +112,14 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /admin/users/:id/history` | `?page` → audit on `target_user_id` | — | A-02, X-08 · P
 - `GET /admin/courses` · `GET /admin/courses/:id` | → courses | — | A-03 · P
 - `PUT /admin/courses/:id/admin` | `{userId,reason}` → course | `INVALID_COURSE_ADMIN` | A-03 · A
+- `PUT /admin/courses/:id/public-details` | `admin.courses.editPublic` | `{lockVersion,subjectId,offlineStudents,includes,faq}`, all required, the whole set is replaced: `subjectId` UUID or null; `offlineStudents` whole number 0–100000; `includes` at most 6 lines of 1–80; `faq` at most 10 `{q (1–120), a (1–400)}` → the admin course, as `GET /admin/courses/:id` | `STALE_WRITE`, `VALIDATION_FAILED` (`subjectId:'INVALID'`: unknown, or hidden and not the course's own), `NOT_FOUND` (also a deleted course) | D-062
+- `GET /admin/subjects` | `admin.subjects.view` | → all subjects, hidden too, by `sortOrder`: `{id,slug,name,colour,art,sortOrder,isActive,courseCount}[]` (`courseCount` = courses not deleted) | — | D-062
+- `POST /admin/subjects` | `admin.subjects.update` | `{name (1–40),colour: amber|coral|azure|leaf|cream,art: physics|chemistry|math|biology|ict|other}` → the whole list (added last; the slug is made from the name and never changes) | `DUPLICATE{name:'TAKEN'}` (letter case ignored, hidden ones count), `VALIDATION_FAILED{name:'RESERVED'}` ("Other", "All") | D-062
+- `PATCH /admin/subjects/:id` | `admin.subjects.update` | `{name?,colour?,art?,isActive?}` (null refused) → the whole list; there is no delete, `isActive:false` hides | `NOT_FOUND`, `DUPLICATE{name:'TAKEN'}`, `VALIDATION_FAILED{name:'RESERVED'}` | D-062
+- `PUT /admin/subjects/order` | `admin.subjects.update` | `{ids[]}` (every subject, in the new order) → the whole list | `VALIDATION_FAILED{ids:'INVALID'}` | D-062
 - `GET /admin/deleted` · `POST /admin/nodes/:id/restore` | `{reason}` (`sp_restore_node`) | `NOT_BATCH_ROOT`, `PARENT_DELETED`, `SORT_KEY_CONFLICT` (move the live sibling first: deleted nodes are frozen), `NODE_NOT_DELETED` | A-03, T-07 · A
 - `GET/POST /admin/enrollments` · `POST /admin/enrollments/:id/revoke` | `{userId,courseId,reason}` / `{reason}` | `GRANT_FORBIDDEN`, `ALREADY_ENROLLED` | A-04 · A
+- `GET /admin/enrollments/students` `?q` (2 to 100 characters) → up to 10 active students `{id,fullName,email}` · `GET /admin/enrollments/courses` `?q` (optional, up to 100) → up to 20 courses that are not deleted `{id,title,status}` | need only `admin.enrollments.grant` | `VALIDATION_FAILED` | A-04 · D-063
 - `GET /admin/orders` · `GET /admin/orders/:id` (payments, refunds, shares, ledger, gateway events) | — | A-05 · A
 - `GET /admin/payments` `?tab=review\|duplicates\|stuck\|failed` · `POST /admin/payments/:id/release\|refuse` | `{note}` | `REVIEW_REQUIRED`, `PAYMENT_INVALID_TRANSITION`, `PAYMENT_FINAL` (already reviewed) | A-05 · A. Rows carry `student`, `method`, `payerAccount`, `transactionId`. Refusing a bKash payment makes it FAILED and emails the note to the student (D-059)
 - `GET /admin/payment-methods` · `PUT /admin/payment-methods/bkash` | Super Admin only (others 404) | `{enabled,number,accountType: PERSONAL\|MERCHANT,qrUrl?,instructions?}` | `VALIDATION_FAILED` | D-059
@@ -126,7 +136,7 @@ Common: errors `{code,message,details,requestId}` (`error-codes.md`); lists `Pag
 - `GET /admin/analytics/{overview,acquisition,courses,sales,engagement}` | `?from&to&courseId` → metric series (map in `requirements-trace.md`) | — | A-07, #1–#12 · A
 - `GET /admin/audit` | `?table&actor&from&to&page` | — | X-08 (W3-23) · P
 - `GET /admin/jobs` · `POST /admin/jobs/:queue/:jobId/retry` | → queue counts, DLQ, outbox backlog, last backup | — | Arch §9 (W3-24) · P
-- `GET /admin/settings` · `PATCH /admin/settings/:key` | `{value,reason}` | — | W3-22 NEW · P
+- `GET /admin/settings` · `PATCH /admin/settings/:key` | `{value,reason}`; `value` is a JSON number (text is refused), and a whole number for `refund_window_days` (0–60, 0 = no refunds), `max_payment_attempts`, `max_login_failures` | `VALIDATION_FAILED{value:'INVALID'}` (with `bounds`), `NOT_FOUND` (unknown key) | W3-22 NEW · P · D-062
 - `GET /admin/monitoring/{sharing,sign-ins,emails}` | views / logs | — | W3-25 NEW · P
 
 ## Analytics (X-06, #1–#3)
